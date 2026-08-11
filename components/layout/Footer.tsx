@@ -25,11 +25,11 @@ export function Footer() {
         {/* Brand column */}
         <div className="md:col-span-4 flex flex-col gap-6">
           <Image
-            src="/logos/logo-dark-bg.png"
+            src="/logos/logo-dark-bg-trim.png"
             alt="Nomatic AI"
-            width={160}
-            height={36}
-            className="h-9 w-auto object-contain"
+            width={720}
+            height={107}
+            className="h-10 w-auto object-contain"
           />
           <p className="font-body-md text-white/60 max-w-xs">
             Engineering growth through the perfect marriage of human intelligence

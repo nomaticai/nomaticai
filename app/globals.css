@@ -128,3 +128,23 @@
 .text-balance {
   text-wrap: balance;
 }
+
+/* Fast, smooth mega-menu entrance */
+@keyframes megaIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-mega {
+  animation: megaIn 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-mega {
+    animation: none !important;
+  }
+}
