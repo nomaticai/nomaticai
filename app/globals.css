@@ -1,26 +1,130 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9f9f9;
+  --foreground: #1a1c1c;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Visible focus states using the mint/teal accent (accessibility req) */
+  :focus-visible {
+    outline: 2px solid #8ed2c9;
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Blueprint grid background */
+  .blueprint-bg {
+    background-image:
+      linear-gradient(to right, rgba(234, 246, 243, 0.4) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 246, 243, 0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Ambient navy-tinted shadow */
+  .diffused-shadow {
+    box-shadow: 0 4px 20px rgba(12, 31, 53, 0.06);
+  }
+
+  /* Physics-based lift on hover */
+  .hover-lift {
+    transition:
+      transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(12, 31, 53, 0.1);
+  }
+
+  /* Service card mint outline + icon scale on hover */
+  .service-card {
+    border: 1px solid transparent;
+  }
+  .service-card:hover {
+    border-color: #8ed2c9;
+  }
+  .service-card:hover .service-icon {
+    transform: scale(1.1);
+  }
+  .service-icon {
+    transition: transform 300ms ease;
+  }
+
+  /* Animated mint underline for links */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #8ed2c9;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+
+  /* Dashed roadmap connector line */
+  .roadmap-line {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      #0c1f35 0,
+      #0c1f35 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    opacity: 0.2;
+    z-index: 0;
+  }
+}
+
+/* Reduced-motion: disable all decorative animation globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-blob,
+  .animate-marquee,
+  .animate-pulse-slow {
+    animation: none !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
 }

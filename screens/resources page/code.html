@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resources &amp; Insights | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#364860",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#abefe6",
+                    "on-tertiary-fixed": "#131e1c",
+                    "on-primary-container": "#7687a2",
+                    "inverse-primary": "#b6c8e5",
+                    "background": "#f9f9f9",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#d3e3ff",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#1a1c1c",
+                    "primary": "#000511",
+                    "surface": "#f9f9f9",
+                    "on-secondary-fixed": "#00201d",
+                    "inverse-surface": "#2f3131",
+                    "tertiary-fixed": "#d9e5e2",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "tertiary": "#000605",
+                    "surface-tint": "#4e5f78",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-bright": "#f9f9f9",
+                    "primary-container": "#0c1f35",
+                    "on-background": "#1a1c1c",
+                    "outline-variant": "#c4c6cd",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f3f4",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#16201f",
+                    "surface-dim": "#dadada",
+                    "secondary-container": "#a8ede3",
+                    "secondary": "#216962",
+                    "on-primary-fixed": "#091c32",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "outline": "#74777d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "surface-variant": "#e2e2e2",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "on-secondary-container": "#266d66",
+                    "on-tertiary-container": "#7d8886",
+                    "error": "#ba1a1a",
+                    "surface-container-highest": "#e2e2e2",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f1f1",
+                    "mint-accent": "#EAF6F3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit-lg": "24px",
+                    "gutter": "24px",
+                    "unit-sm": "8px",
+                    "margin-mobile": "20px",
+                    "unit-xl": "48px",
+                    "grid-columns": "12",
+                    "unit-xs": "4px",
+                    "unit-md": "16px",
+                    "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(12, 31, 53, 0.06);
+        }
+        .card-shadow-hover:hover {
+            box-shadow: 0 12px 32px rgba(12, 31, 53, 0.12);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest sticky top-0 z-50 border-b border-outline-variant/10 shadow-sm h-unit-xl flex items-center">
+<nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-unit-md">
+<img alt="Nomatic AI" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxlY99yT8SBxAhzmc8vFpq73SstlxeusNi52zsGqMfKyU-s8pq332QHRzAUCBDt8JhegnR_imAeWMXXwRMorBmQSmmwC34UsBpfIUm41VgPvX5F9Ft2GP9UHfXbXfqhedGIv1FMHXsMh7M-mm9dMfuSHhPedayhNge7oW_drTsJC96CGcNNuAf4yOBm66jVvOrmfmDmCUivbFXoehLCeDJ6oJ4dYdLLWzCYMNegMcg6ddMBR_bTx4xBmja8KO8kt772wE"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">Nomatic AI</span>
+</div>
+<div class="hidden md:flex items-center gap-unit-lg">
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Services</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Case Studies</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">Blog</a>
+<a class="text-primary font-bold border-b-2 border-secondary font-body-md text-body-md" href="#">Resources</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-200 font-body-md text-body-md" href="#">About</a>
+</div>
+<div class="flex items-center gap-unit-md">
+<button class="hidden lg:flex items-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="bg-primary-container text-white px-unit-lg py-unit-sm rounded-lg hover:scale-98 active:scale-95 transition-all duration-200 font-label-sm text-label-sm uppercase tracking-wider">
+                    Get Started
+                </button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Header Section -->
+<section class="bg-surface-container-lowest pt-unit-xl pb-unit-lg px-margin-mobile md:px-margin-desktop">
+<div class="max-w-screen-2xl mx-auto text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl text-primary-container mb-unit-sm">Resources &amp; Insights</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Deep dives into the intersection of technical marketing and creative intelligence. 
+                    Practical AI guides, SEO blueprints, and data-driven performance strategies.
+                </p>
+</div>
+</section>
+<!-- Featured Post -->
+<section class="bg-surface-container-lowest pb-unit-xl px-margin-mobile md:px-margin-desktop">
+<div class="max-w-screen-2xl mx-auto">
+<div class="bg-white card-shadow rounded-xl overflow-hidden flex flex-col md:flex-row hover:translate-y-[-4px] transition-transform duration-300">
+<div class="md:w-3/5 h-64 md:h-auto relative">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A sophisticated, high-tech abstract visualization featuring flowing cyan lines and crystalline geometric shards representing data processing. The background is a crisp, surgical white with subtle blue depth. The lighting is diffused and professional, creating a sense of clarity and advanced technical intelligence. Minimalist aesthetic suitable for a premium tech brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4tlCOqiqsI6_ULNzMi9xQI3bPBlqj21afhw_l8OdJflI6CLN30JJ-C91vx6cTRUmvWBzYjwvbvcyCMV1ZbPd1S04ZTtCWlXo9cHZww0kgtK0PZYxdhwcskXHveUxWc1Y5k19196p-Rwdka76TrV3qLR3CK7c596AF32vXqunRpszfieQXNJlvbgszHnEVJWGGXM9SrFKorY7jzK207iQSO9HR7yLgJesiRIS7rZE1lRGbSci58roiUg')"></div>
+</div>
+<div class="md:w-2/5 p-unit-lg md:p-unit-xl flex flex-col justify-center">
+<span class="inline-block bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-unit-md self-start">Featured • AI &amp; Automation</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-md leading-tight">Implementing LLMs for Personalized Content Marketing at Scale</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-unit-lg">
+                            How we helped a Fortune 500 retailer reduce content production cycles by 40% while increasing engagement through automated semantic clusters and technical fine-tuning.
+                        </p>
+<div class="flex items-center gap-unit-md pt-unit-md border-t border-outline-variant/10">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">JD</div>
+<div>
+<p class="text-on-surface font-bold text-sm leading-none">Julian Deakin</p>
+<p class="text-on-surface-variant text-xs mt-1">12 min read</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Email Signup Banner -->
+<section class="bg-primary-container py-unit-xl px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+
+<div class="max-w-screen-2xl mx-auto relative z-10 flex flex-col lg:flex-row items-center justify-between gap-unit-lg">
+<div class="text-center lg:text-left">
+<h3 class="font-headline-lg text-headline-lg text-white mb-2">Get marketing &amp; AI insights in your inbox</h3>
+<p class="text-on-primary-container font-body-md text-body-md">No spam. Just actionable strategies for technical growth every Tuesday.</p>
+</div>
+<form class="flex w-full max-w-md gap-unit-sm">
+<input class="flex-grow bg-white/10 border border-white/20 rounded-lg px-unit-lg py-3 text-white placeholder:text-on-primary-container focus:outline-none focus:ring-2 focus:ring-secondary-fixed" placeholder="Enter your business email" type="email"/>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-unit-lg py-3 rounded-lg font-bold hover:scale-98 transition-transform whitespace-nowrap" type="submit">
+                        Subscribe
+                    </button>
+</form>
+</div>
+</section>
+<!-- Resource Grid Section -->
+<section class="bg-mint-accent py-unit-xl px-margin-mobile md:px-margin-desktop">
+<div class="max-w-screen-2xl mx-auto">
+<!-- Category Filters -->
+<div class="flex flex-wrap justify-center gap-unit-md mb-unit-xl">
+<button class="px-unit-lg py-2 rounded-full font-bold bg-primary text-white transition-all shadow-md">All</button>
+<button class="px-unit-lg py-2 rounded-full font-medium text-on-surface-variant hover:bg-white/50 transition-all">SEO</button>
+<button class="px-unit-lg py-2 rounded-full font-medium text-on-surface-variant hover:bg-white/50 transition-all">Paid Media</button>
+<button class="px-unit-lg py-2 rounded-full font-medium text-on-surface-variant hover:bg-white/50 transition-all">Content</button>
+<button class="px-unit-lg py-2 rounded-full font-medium text-on-surface-variant hover:bg-white/50 transition-all">AI &amp; Automation</button>
+<button class="px-unit-lg py-2 rounded-full font-medium text-on-surface-variant hover:bg-white/50 transition-all">Case Studies</button>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-unit-lg" id="resource-grid">
+<!-- Card 1 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="An overhead flat-lay of modern digital devices, including a tablet showing a technical analytics dashboard and a sleek laptop, surrounded by minimalist desktop items on a light mint surface. The scene is bright and airy with high-key lighting, emphasizing a clean workspace and professional digital marketing tools." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhL1BKgcibhMwrZxHOQtyM_M6LwzjDEr3tBTk5Ue299LsPVGHyHcrz8ChkYtOpydrfk1VqFtXMlVFuda9h747QY0rJtxiCCNrU1o0fHCiUSebHMDcRAV2mCtWG8b5wYwzCpznrnD9GZ4du9TG13tUoqztKCCFyhLwBYNjxzafv3uuYLyAXBNJX2RlVjlOfKNUexhK4UdOEMvX5DDnMe9dtooQpxndSjSUxY27w85mQiUvLPFt-fLCG8Q')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">SEO • 8 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">Mastering Semantic Search for B2B</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">Optimizing your knowledge graph to dominate intent-based search queries in competitive tech markets.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold">AS</div>
+<span class="text-xs font-semibold text-on-surface">Alex Sterling</span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A close-up shot of a sleek smartphone screen displaying a vibrant data visualization with glowing orange and blue bar charts. The surrounding environment is a modern, slightly dark office setting with soft bokeh background lights, creating a high-end technological atmosphere. The lighting is focused and moody, highlighting the screen content." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyZ5kqVRLHtkriLU7ot3z9MhSIbPNF47rrpW3Thk1TKDygX9_ikHJxh447Os5cwOhlCoIQ0nXZ0qfjfPE84eJ77bxmyZCuEKMjYEDI7ZRRFjVSMvOQhgW6PdQ-wb3xQN4Ywn16TSMEM5XWm1h7o2djISDVoWM2EHTSvCgyzzPzu6xtebzFuaKFSZKtNEefEl2vnMCe78R1ksTLfBIboAbl00O30DdSxneVoznezKec05EI_Obb3Q1A6Q')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">Paid Media • 6 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">Precision Retargeting in a Post-Cookie World</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">Leveraging server-side tracking and first-party data to maintain high conversion rates without traditional pixels.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-[10px] font-bold">ML</div>
+<span class="text-xs font-semibold text-on-surface">Marcus Low</span>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist architectural detail of a glass building reflecting a clear blue sky, symbolizing transparency and structure. The lines are sharp and technical, with a focus on geometric patterns. The color palette is composed of cool blues and silvers, emphasizing a professional, corporate, and trustworthy aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqKI9BWev6BF_jAaK87E3niL3iv1xJjGHw4hapTUhjn5I4A8HUIObWjYvQVVFA0fv9uFDqqM55ZJSc0Ui8kumW_YRbsUSRF0cvM0-pE21vEoX-uc9sUsKuOnhLE9BlomopStFRhe0bFa1779XTtFFbTIIwmmTfF-b-Sg8ZllDJ_NL_N5zHWJAlvaLJ9Pw8SI_yqP4iiQMpspd-THHYYH82bAQJcsAnHfHUhRmGprVSw4wO-uk_VEQlHg')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">Case Study • 15 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">Scale-Up Success: $0 to $10M ARR via Content</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">The complete roadmap of the inbound engine we built for a SaaS unicorn during their Series B growth phase.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-[10px] font-bold">SR</div>
+<span class="text-xs font-semibold text-on-surface">Sarah Reeds</span>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="Abstract futuristic interface with neon light-trails of blue and purple flowing through a dark space, representing the speed of information. The aesthetic is inspired by cyberpunk technical drawing but refined and minimalist. Crisp white text elements are subtly integrated into the background composition." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyFLzM18lxqzEBKS_F3vaz3Fa0FEMs8zl3hxBOEaQDaFJkHjFgVBCEG1zU3M7TCMsh8zDJgVWwEbqGcxwOccVaHxik8Il8N38BN2_VJcW8JjJ0GwUDHoyAAtVFP-I5ERWXwrvNlj8C7A7OKNJ3l7yczC98qpO_D52wKT9eH7RvA7ruHt-AiFwm6juhIX1PD34YVACd1nhkSC6JDm8mozmaYFCWJKJXiVKYEpIzD-jXzeZY5l8qZ-drMA')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">AI &amp; Automation • 10 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">Automating Technical Audit Reports</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">Using Python and GPT-4 to generate massive technical SEO audits that are actually useful for developers.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center text-[10px] font-bold">JD</div>
+<span class="text-xs font-semibold text-on-surface">Julian Deakin</span>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll" style="transition-delay: 100ms;">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A clean, studio-lit photo of a high-end fountain pen resting on a crisp white notebook with a subtle dot grid. A small sprig of eucalyptus adds a touch of natural green. The lighting is soft and directional, creating gentle shadows and emphasizing a focus on creative craftsmanship and strategic planning." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLwyefm6sXTw9xki95LFb4XPVXrLw3SHh7pxlW_zTZeIHyj8d3aPl22U8stE95dk5eiyEUo_QJRN7rqk9p24h3ch4K0802gPQoqF7FZARC0FWex-jIilYfLWsrw5S-Scr_QNn8ikn69au5u7JPVvYCuh5b9B-RL0Bza5nrlbKJ3DxvLU-f2mBETMlB_PLKttrQFOBgEn8gQUv5sjKWbIlIrt8ero2mATE9epQiEL62oM8ZzrKWj5-FLw')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">Content • 7 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">The Art of High-Conversion Copywriting</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">Balancing data requirements with persuasive narrative to create landing pages that convert at 20%+.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold">EM</div>
+<span class="text-xs font-semibold text-on-surface">Elena Moretti</span>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-white rounded-xl card-shadow card-shadow-hover transition-all duration-300 flex flex-col h-full reveal-on-scroll" style="transition-delay: 200ms;">
+<div class="h-48 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="An artistic representation of a neural network with glowing white nodes connected by thin, vibrant turquoise lines against a deep navy blue background. The style is technical yet elegant, resembling a blueprint of artificial intelligence. The composition is balanced and symmetrical, projecting a sense of order and sophisticated technology." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIUsznJ2p1YYJRqloYJu74BJX2CEbqXpoNA3-9hfhxgcYkHf10l3Mi1dF7-aWkf8odt44tmKBS0onGV5kU13sf7M2razLDEAIaZhsxdBHuMVjWid95ekd64zWCnLFBbzHVz-Zfp2eORG5_BjqxHLFnFg5Ewl5aNJcoy9w1marRaRPhijINw8RMZyqefFMd51ix0ILapHRXvi7whP_X2CKmAgWZ_mbxfxsTwNINhmFqS_vEzTHqFn6Spw')"></div>
+</div>
+<div class="p-unit-lg flex flex-col flex-grow">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2">AI &amp; Automation • 5 Min Read</span>
+<h3 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm leading-tight">Agentic Workflows in Marketing Teams</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mb-unit-md">How to deploy AI agents that handle lead qualification, email follow-ups, and calendar management autonomously.</p>
+<div class="mt-auto flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-[10px] font-bold">KB</div>
+<span class="text-xs font-semibold text-on-surface">Kenji Blake</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Load More -->
+<div class="flex justify-center mt-unit-xl">
+<button class="bg-secondary text-white px-unit-xl py-unit-sm rounded-lg font-bold flex items-center gap-2 hover:bg-primary transition-all duration-300 card-shadow">
+                        Load More Articles
+                        <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container text-on-primary py-unit-xl px-margin-mobile md:px-margin-desktop">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4 mb-unit-lg md:mb-0">
+<div class="flex items-center gap-unit-md mb-unit-md">
+<img alt="Nomatic AI" class="h-8 w-auto brightness-0 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABcfwwqZsaZoB-i404zNupFfWQ5kFsBxGidQajeQqBN_EdwwQBjueHjVNHcZV9SImgTCC0BxhZfKGNlm5nDrtVY79Ul1XJa0--7_xTCX80fCjdrpsN3IwBXsxxPA0NZ42o2q7ceZrGY8YDIDx0lYiqAIVadH5dSwgUXXhSQkV5VLwstSILgkS98_--jHs0H1LZ30tP-1piFz-5bGQzZUqYIK87QUiGOci3Pjv29fE4G6II-iVLzKFSemqOcMuCnoBhMzk"/>
+<span class="font-headline-lg text-headline-lg font-bold text-white">Nomatic AI</span>
+</div>
+<p class="text-on-primary-container font-label-sm text-label-sm leading-relaxed max-w-sm">
+                    Technical Marketing &amp; Creative Intelligence for the modern enterprise. We build growth engines fueled by data and refined by design.
+                </p>
+</div>
+<div class="md:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div>
+<h4 class="font-bold text-white mb-unit-md uppercase tracking-widest text-[10px]">Links</h4>
+<ul class="space-y-2">
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">Terms of Service</a></li>
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">Security</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-white mb-unit-md uppercase tracking-widest text-[10px]">Company</h4>
+<ul class="space-y-2">
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">About</a></li>
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">Contact</a></li>
+<li><a class="text-on-primary-container hover:text-white transition-colors text-label-sm font-label-sm" href="#">LinkedIn</a></li>
+</ul>
+</div>
+</div>
+<div class="md:col-span-12 pt-unit-lg border-t border-white/10 mt-unit-lg flex flex-col md:flex-row justify-between items-center gap-unit-md">
+<p class="text-on-primary-container font-label-sm text-label-sm">© 2024 Nomatic AI. Technical Marketing &amp; Creative Intelligence.</p>
+<div class="flex gap-unit-lg">
+<span class="text-on-primary-container text-xs">Based in London &amp; San Francisco</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal on scroll functionality
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Category Filter Reflow Simulation
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.innerText.length < 15 && !btn.closest('nav') && !btn.closest('footer')) { // Simplistic check for filter buttons
+                btn.addEventListener('click', () => {
+                    const grid = document.getElementById('resource-grid');
+                    grid.style.opacity = '0';
+                    grid.style.transform = 'translateY(10px)';
+                    
+                    setTimeout(() => {
+                        grid.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                        grid.style.opacity = '1';
+                        grid.style.transform = 'translateY(0)';
+                        
+                        // Update active state
+                        document.querySelectorAll('.bg-primary').forEach(el => {
+                           if(el.closest('.flex-wrap')) {
+                               el.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                               el.classList.add('text-on-surface-variant');
+                           }
+                        });
+                        btn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                        btn.classList.remove('text-on-surface-variant');
+                    }, 300);
+                });
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#dadada",
+                    "on-tertiary-fixed": "#131e1c",
+                    "surface-container-low": "#f3f3f4",
+                    "on-primary-fixed": "#091c32",
+                    "error": "#ba1a1a",
+                    "surface-container": "#eeeeee",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#d3e3ff",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f1f1",
+                    "on-secondary-container": "#266d66",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "tertiary-fixed": "#d9e5e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-container": "#a8ede3",
+                    "primary-container": "#0c1f35",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#c4c6cd",
+                    "surface": "#f9f9f9",
+                    "on-surface": "#1a1c1c",
+                    "on-primary-fixed-variant": "#364860",
+                    "on-tertiary-container": "#7d8886",
+                    "on-background": "#1a1c1c",
+                    "tertiary-container": "#16201f",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "inverse-primary": "#b6c8e5",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "outline": "#74777d",
+                    "on-secondary-fixed": "#00201d",
+                    "surface-container-high": "#e8e8e8",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2f3131",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "primary": "#000511",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "tertiary": "#000605",
+                    "on-surface-variant": "#44474d",
+                    "surface-tint": "#4e5f78",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e2e2e2",
+                    "secondary-fixed": "#abefe6",
+                    "on-primary-container": "#7687a2",
+                    "secondary": "#216962"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit-xs": "4px",
+                    "unit-md": "16px",
+                    "margin-desktop": "80px",
+                    "margin-mobile": "20px",
+                    "unit-sm": "8px",
+                    "unit-xl": "48px",
+                    "gutter": "24px",
+                    "unit-lg": "24px",
+                    "grid-columns": "12"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; }
+        .font-geist { font-family: 'Geist', sans-serif; }
+        
+        .contact-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(12, 31, 53, 0.08);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .success-checkmark {
+            display: none;
+        }
+        .form-submitted .success-checkmark {
+            display: flex;
+            animation: fadeIn 0.5s ease forwards;
+        }
+        .form-submitted .contact-form-content {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes draw-check {
+            0% { stroke-dashoffset: 48; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #216962;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: draw-check 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-secondary-container">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-background border-b border-outline-variant/10 shadow-sm">
+<nav class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Nomatic AI</div>
+<div class="hidden md:flex items-center gap-unit-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Insights</a>
+<button class="ml-unit-md px-unit-lg py-2.5 bg-primary-container text-on-primary font-semibold rounded-lg hover:opacity-80 transition-opacity">Get Started</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-unit-xl md:py-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column -->
+<div class="lg:col-span-5 space-y-unit-xl">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-unit-md">Get in touch</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        Have a project in mind? We bridge deep-tech intelligence with high-end creative strategy. Reach out and let's build the future.
+                    </p>
+</div>
+<div class="space-y-unit-lg">
+<!-- Email Card -->
+<div class="contact-card bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl flex items-start gap-unit-md shadow-sm">
+<div class="w-12 h-12 bg-secondary-container/30 flex items-center justify-center rounded-full text-secondary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex-1">
+<h3 class="font-geist text-body-lg font-bold text-primary mb-1">Email us</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-md">hello@nomatic.ai</p>
+<a class="inline-flex items-center gap-2 px-unit-md py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-secondary hover:text-white transition-all text-sm" href="mailto:hello@nomatic.ai">
+                                Send Email <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- WhatsApp Card -->
+<div class="contact-card bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl flex items-start gap-unit-md shadow-sm">
+<div class="w-12 h-12 bg-secondary-container/30 flex items-center justify-center rounded-full text-secondary">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div class="flex-1">
+<h3 class="font-geist text-body-lg font-bold text-primary mb-1">WhatsApp</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-md">Available 09:00 - 18:00 EST</p>
+<button class="inline-flex items-center gap-2 px-unit-md py-2 bg-secondary-container text-on-secondary-container font-semibold rounded-lg hover:bg-secondary hover:text-white transition-all text-sm">
+                                Chat on WhatsApp <span class="material-symbols-outlined text-sm">forum</span>
+</button>
+</div>
+</div>
+<!-- Location Card -->
+<div class="contact-card bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl flex items-start gap-unit-md shadow-sm">
+<div class="w-12 h-12 bg-secondary-container/30 flex items-center justify-center rounded-full text-secondary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="flex-1">
+<h3 class="font-geist text-body-lg font-bold text-primary mb-1">Our Studio</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg">New York, NY 10013</p>
+<div class="relative w-full h-32 rounded-lg overflow-hidden border border-outline-variant/20 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="w-full h-full bg-surface-dim" data-location="New York City" style="">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural map of New York City streets, styled in a blueprint aesthetic with fine lines, navy and mint color accents, high-end technical design style, clean and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaNZ1xcC7lbYpoTAuSyJV9jDEB97FbFWkJO6kCDlUGkbNsLUZY9POH08o4ZQQtWOnDNJNkb2-AVIR1U_8PcpHm3e3uk5n0iS-yx0WkklxOF9pv6TGPwxuLGXpQuUDTl0D0rfgrRbUTcM23WemUcGHWve-XIjPqilH4P2ZDpLfvd-VDd9WassrOVvXkrb0sf7vJBJXbVdlQmwwdJDXARsS3fQegYtEpKXwoxKJrAECWA1wmvAZuakEWew"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Social Media -->
+<div class="flex items-center gap-unit-lg pt-unit-md">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">Follow Us</span>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/20 text-primary hover:text-secondary hover:border-secondary transition-all" href="#">
+<span class="material-symbols-outlined">link</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/20 text-primary hover:text-secondary hover:border-secondary transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant/20 text-primary hover:text-secondary hover:border-secondary transition-all" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Right Column - Form -->
+<div class="lg:col-start-7 lg:col-span-6">
+<div class="bg-surface-container-lowest p-unit-lg md:p-12 rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] border border-outline-variant/10" id="contact-form-container">
+<div class="contact-form-content">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-xl">Project Inquiry</h2>
+<form class="space-y-unit-lg" id="project-form" onsubmit="handleFormSubmit(event)">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">FULL NAME</label>
+<input class="w-full bg-white border border-outline-variant/20 rounded-lg px-4 py-3 focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/30" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">EMAIL ADDRESS</label>
+<input class="w-full bg-white border border-outline-variant/20 rounded-lg px-4 py-3 focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/30" placeholder="john@example.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-lg">
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">COMPANY</label>
+<input class="w-full bg-white border border-outline-variant/20 rounded-lg px-4 py-3 focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/30" placeholder="Acme Inc." type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">SERVICE INTERESTED IN</label>
+<select class="w-full bg-white border border-outline-variant/20 rounded-lg px-4 py-3 focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all appearance-none cursor-pointer">
+<option>AI Strategy</option>
+<option>Technical Branding</option>
+<option>Web Engineering</option>
+<option>Creative Direction</option>
+</select>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">TELL US ABOUT YOUR PROJECT</label>
+<textarea class="w-full bg-white border border-outline-variant/20 rounded-lg px-4 py-3 focus:ring-1 focus:ring-secondary focus:border-secondary outline-none transition-all placeholder:text-on-surface-variant/30" placeholder="Briefly describe your objectives..." required="" rows="5"></textarea>
+</div>
+<button class="w-full py-4 bg-secondary text-white font-bold rounded-lg hover:bg-primary-container transition-all shadow-md active:scale-[0.98]" type="submit">
+                                Send Message
+                            </button>
+</form>
+</div>
+<!-- Success State -->
+<div class="success-checkmark flex-col items-center justify-center text-center py-12">
+<svg class="w-24 h-24 mb-6" viewbox="0 0 52 52">
+<circle class="checkmark-circle" cx="26" cy="26" fill="none" r="25"></circle>
+<path class="checkmark-check" d="M14.1 27.2l7.1 7.2 16.7-16.8" fill="none"></path>
+</svg>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Message Received</h2>
+<p class="font-body-lg text-on-surface-variant">Technical precision achieved. We'll get back to you within 24 hours.</p>
+<button class="mt-8 text-secondary font-semibold hover:underline" onclick="resetForm()">Send another message</button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAQ Section -->
+<section class="mt-32 pt-32 border-t border-outline-variant/10">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12 text-center">Frequently Asked Questions</h2>
+<div class="space-y-unit-md">
+<!-- FAQ 1 -->
+<div class="faq-item group border-b border-outline-variant/10 pb-unit-md">
+<button class="w-full flex justify-between items-center text-left py-4 focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-geist text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">What is your typical response time?</span>
+<span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content">
+<p class="pb-6 text-on-surface-variant font-body-md leading-relaxed">
+                                Our technical strategists review every inquiry manually. You can expect a detailed response or a scheduling link for a discovery call within 24 business hours.
+                            </p>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item group border-b border-outline-variant/10 pb-unit-md">
+<button class="w-full flex justify-between items-center text-left py-4 focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-geist text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">Do you work with international clients?</span>
+<span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content">
+<p class="pb-6 text-on-surface-variant font-body-md leading-relaxed">
+                                Yes. Nomatic AI is a global-first agency. We maintain workflows that accommodate time zones across EMEA, APAC, and the Americas to ensure seamless communication.
+                            </p>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item group border-b border-outline-variant/10 pb-unit-md">
+<button class="w-full flex justify-between items-center text-left py-4 focus:outline-none" onclick="toggleFaq(this)">
+<span class="font-geist text-body-lg font-semibold text-primary group-hover:text-secondary transition-colors">Is there a project minimum?</span>
+<span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+</button>
+<div class="faq-content">
+<p class="pb-6 text-on-surface-variant font-body-md leading-relaxed">
+                                To maintain our high standard of technical precision and creative intelligence, we typically engage in partnerships starting at $15k per engagement. We also offer subscription-based advisory for growth-stage startups.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary py-unit-xl mt-32">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto border-t border-white/10 pt-unit-lg">
+<div class="md:col-span-6">
+<div class="font-headline-lg text-headline-lg text-secondary-fixed mb-unit-md">Nomatic AI</div>
+<p class="font-label-sm text-label-sm text-on-primary/70">© 2024 Nomatic AI. Technical Precision, Creative Intelligence.</p>
+</div>
+<div class="md:col-span-6 flex flex-wrap justify-end gap-unit-lg self-center">
+<a class="font-label-sm text-label-sm text-on-primary/70 hover:text-on-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/70 hover:text-on-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-primary/70 hover:text-on-primary transition-colors" href="#">Cookie Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary/70 hover:text-on-primary transition-colors" href="#">Security</a>
+</div>
+</div>
+</footer>
+<script>
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const isActive = item.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const container = document.getElementById('contact-form-container');
+            container.classList.add('form-submitted');
+            
+            // Scroll to the container so they see the success message
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetForm() {
+            const container = document.getElementById('contact-form-container');
+            const form = document.getElementById('project-form');
+            container.classList.remove('form-submitted');
+            form.reset();
+        }
+    </script>
+</body></html>

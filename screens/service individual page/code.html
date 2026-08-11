@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SEO Services | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Geist:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface": "#f9f9f9",
+                    "primary-fixed": "#d3e3ff",
+                    "surface-tint": "#4e5f78",
+                    "tertiary": "#000605",
+                    "inverse-on-surface": "#f0f1f1",
+                    "surface-container-low": "#f3f3f4",
+                    "on-primary-container": "#7687a2",
+                    "on-tertiary": "#ffffff",
+                    "primary-container": "#0c1f35",
+                    "on-tertiary-container": "#7d8886",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#d9e5e2",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary-fixed-variant": "#364860",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-secondary-container": "#266d66",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface": "#1a1c1c",
+                    "on-secondary-fixed": "#00201d",
+                    "error-container": "#ffdad6",
+                    "primary": "#000511",
+                    "surface-dim": "#dadada",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "outline": "#74777d",
+                    "background": "#f9f9f9",
+                    "on-tertiary-fixed": "#131e1c",
+                    "outline-variant": "#c4c6cd",
+                    "on-surface-variant": "#44474d",
+                    "on-background": "#1a1c1c",
+                    "on-primary-fixed": "#091c32",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "secondary-fixed": "#abefe6",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#16201f",
+                    "inverse-surface": "#2f3131",
+                    "surface-container": "#eeeeee",
+                    "inverse-primary": "#b6c8e5",
+                    "secondary": "#216962",
+                    "secondary-container": "#a8ede3",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#e2e2e2",
+                    "surface-bright": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "mint-accent": "#EAF6F3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit-xl": "48px",
+                    "unit-sm": "8px",
+                    "grid-columns": "12",
+                    "margin-mobile": "20px",
+                    "unit-xs": "4px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "unit-md": "16px",
+                    "unit-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .sticky-cta-fade {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .sticky-cta-fade.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .process-line-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 2s linear;
+        }
+        .process-line-draw.active {
+            stroke-dashoffset: 0;
+        }
+        .bento-card:hover {
+            box-shadow: 0 10px 40px -10px rgba(33, 105, 98, 0.2);
+            transform: translateY(-4px);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #216962;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .timeline-dot.active {
+            background-color: #216962;
+            box-shadow: 0 0 0 4px rgba(33, 105, 98, 0.2);
+        }
+        .timeline-content {
+            display: none;
+        }
+        .timeline-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-primary/80 backdrop-blur-md flex justify-between items-center px-margin-desktop py-unit-md max-w-full mx-auto" id="navbar">
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">Nomatic</div>
+<div class="hidden md:flex gap-unit-xl items-center">
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed border-b-2 border-secondary-fixed-dim pb-1" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Careers</a>
+<button class="bg-primary text-on-primary px-unit-lg py-unit-sm rounded-lg hover:opacity-90 transition-opacity scale-95 active:scale-90 transition-transform duration-200">Get Started</button>
+</div>
+<button class="md:hidden material-symbols-outlined text-primary">menu</button>
+</nav>
+<!-- Sticky Right-Side CTA Card -->
+<div class="hidden lg:block fixed right-10 top-1/2 -translate-y-1/2 z-40 sticky-cta-fade" id="stickyCTA">
+<div class="w-72 bg-surface-container-lowest border border-outline-variant/30 p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)]">
+<h4 class="font-headline-lg text-headline-lg text-primary text-[20px] mb-unit-sm">Boost Your SEO</h4>
+<p class="text-on-surface-variant text-label-sm mb-unit-lg">Ready to see compounding organic growth? Let's talk.</p>
+<button class="w-full bg-secondary-container text-on-secondary-container py-unit-md rounded-lg font-bold hover:opacity-90 transition-all mb-unit-sm">Book Free Audit</button>
+<button class="w-full border border-primary text-primary py-unit-md rounded-lg font-medium hover:bg-primary/5 transition-all text-label-sm">View Case Studies</button>
+</div>
+</div>
+<!-- Hero Section -->
+<header class="pt-[160px] pb-unit-xl px-margin-desktop max-w-7xl mx-auto text-center md:text-left grid grid-cols-1 md:grid-cols-2 gap-unit-xl items-center">
+<div>
+<div class="flex items-center gap-unit-md mb-unit-md justify-center md:justify-start">
+<span class="bg-secondary-container text-on-secondary-container px-unit-md py-unit-xs rounded-full font-label-sm text-label-sm inline-block">Service</span>
+<div class="flex items-center gap-1 text-secondary font-bold font-label-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="counter" data-target="214" id="heroCounter">+0%</span> Compounding Growth
+            </div>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-unit-lg leading-tight">SEO That Compounds, <br/><span class="text-secondary">Not Just Ranks</span></h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-unit-xl max-w-xl">We build technical authority and content ecosystems that turn search engines into your most predictable customer acquisition channel.</p>
+<div class="flex flex-col sm:flex-row gap-unit-md">
+<button class="bg-secondary text-on-primary px-unit-xl py-unit-md rounded-lg font-bold hover:opacity-90 transition-all shadow-sm">Book a Free SEO Audit</button>
+<button class="border border-outline text-primary px-unit-xl py-unit-md rounded-lg font-medium hover:bg-surface-container-low transition-all">How it works</button>
+</div>
+</div>
+<div class="relative hidden md:block">
+<div class="absolute -inset-4 bg-secondary/5 rounded-full blur-3xl"></div>
+<div class="bg-white p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] relative border border-outline-variant/20">
+<div class="flex items-center justify-between mb-unit-lg">
+<span class="text-label-sm font-bold text-primary uppercase">Organic Performance</span>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="h-48 w-full flex items-end gap-2">
+<div class="bg-primary/10 w-full h-1/4 rounded-t-sm"></div>
+<div class="bg-primary/10 w-full h-1/3 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-1/2 rounded-t-sm"></div>
+<div class="bg-secondary w-full h-2/3 rounded-t-sm"></div>
+<div class="bg-secondary w-full h-5/6 rounded-t-sm"></div>
+<div class="bg-secondary-fixed-dim w-full h-[95%] rounded-t-sm"></div>
+</div>
+<div class="mt-unit-md pt-unit-md border-t border-outline-variant/10 flex justify-between">
+<div>
+<p class="text-[10px] text-outline uppercase tracking-wider">Compounding Growth</p>
+<p class="text-headline-lg font-bold text-primary">+214%</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-outline uppercase tracking-wider">Visibility Score</p>
+<p class="text-headline-lg font-bold text-secondary">98.4</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- SEO ROI & Revenue Modeler -->
+<section class="py-[120px] px-margin-desktop bg-mint-accent">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-unit-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">SEO as a Financial Asset</h2>
+<p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">Stop looking at rankings. Start looking at ARR.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-unit-xl items-center">
+<!-- Sliders -->
+<div class="space-y-unit-xl">
+<div>
+<div class="flex justify-between mb-unit-sm">
+<label class="font-bold text-primary">Monthly Organic Traffic</label>
+<span class="text-secondary font-bold" id="trafficVal">50,000</span>
+</div>
+<input class="w-full h-2 bg-outline-variant/30 rounded-lg appearance-none cursor-pointer accent-secondary" id="trafficSlider" max="200000" min="5000" step="5000" type="range" value="50000"/>
+</div>
+<div>
+<div class="flex justify-between mb-unit-sm">
+<label class="font-bold text-primary">Average Order Value ($)</label>
+<span class="text-secondary font-bold" id="aovVal">500</span>
+</div>
+<input class="w-full h-2 bg-outline-variant/30 rounded-lg appearance-none cursor-pointer accent-secondary" id="aovSlider" max="5000" min="50" step="50" type="range" value="500"/>
+</div>
+<div>
+<div class="flex justify-between mb-unit-sm">
+<label class="font-bold text-primary">Conversion Rate (%)</label>
+<span class="text-secondary font-bold" id="convVal">2.0%</span>
+</div>
+<input class="w-full h-2 bg-outline-variant/30 rounded-lg appearance-none cursor-pointer accent-secondary" id="convSlider" max="10" min="0.1" step="0.1" type="range" value="2"/>
+</div>
+</div>
+<!-- Results Card -->
+<div class="bg-primary p-unit-xl rounded-2xl shadow-2xl relative overflow-hidden text-white backdrop-blur-md bg-opacity-95">
+<div class="absolute top-0 right-0 p-unit-lg">
+<span class="material-symbols-outlined opacity-20 text-[80px]">payments</span>
+</div>
+<div class="relative z-10">
+<p class="text-label-sm uppercase tracking-widest opacity-70 mb-unit-sm">Projected 12-Month Organic Revenue</p>
+<h3 class="text-[56px] font-bold text-secondary-fixed leading-none mb-unit-xl" id="projectedRev">$1,200,000</h3>
+<div class="grid grid-cols-2 gap-unit-lg mb-unit-xl">
+<div>
+<p class="text-label-sm opacity-70">Break-even Month</p>
+<p class="text-headline-lg font-bold">Month 4</p>
+</div>
+<div>
+<p class="text-label-sm opacity-70">ROI Multiplier</p>
+<p class="text-headline-lg font-bold text-secondary-fixed">12.4x</p>
+</div>
+</div>
+<div class="space-y-unit-md">
+<div class="flex items-center gap-unit-md">
+<div class="flex-1">
+<div class="flex justify-between text-[10px] mb-1">
+<span>PPC Cost (Estimated)</span>
+<span>$450k</span>
+</div>
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[80%]"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-unit-md">
+<div class="flex-1">
+<div class="flex justify-between text-[10px] mb-1">
+<span>Nomatic SEO Cost</span>
+<span>$120k</span>
+</div>
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[25%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Proof Layer (Bento Grid) -->
+<section class="py-[120px] px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-unit-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">The Technical Proof Layer</h2>
+<p class="text-body-md text-on-surface-variant max-w-2xl mx-auto">We don't just "do SEO." We engineer organic ecosystems with clinical precision.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- SERP Visualizer -->
+<div class="md:col-span-8 bento-card p-unit-xl bg-surface-container-low border border-outline-variant/10 rounded-2xl transition-all duration-300">
+<div class="flex items-center justify-between mb-unit-lg">
+<h3 class="font-headline-lg text-[24px] text-primary">SERP Optimization Visualizer</h3>
+<span class="text-label-sm bg-secondary/10 text-secondary px-2 py-1 rounded">High CTR Snippets</span>
+</div>
+<div class="bg-white p-unit-lg rounded-lg border border-outline-variant/20 shadow-sm max-w-2xl mx-auto">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-8 h-8 rounded-full bg-surface-variant"></div>
+<div class="space-y-1">
+<div class="h-2 w-24 bg-surface-variant rounded"></div>
+<div class="h-2 w-16 bg-surface-variant/50 rounded"></div>
+</div>
+</div>
+<p class="text-[#1a0dab] text-xl mb-1 hover:underline cursor-pointer">Best Enterprise SEO Services for High-Growth Tech Brands 2026</p>
+<p class="text-[#006621] text-sm mb-1">nomatic.ai › services › seo</p>
+<p class="text-on-surface-variant text-sm line-clamp-2">Nomatic's technical framework focuses on compounding organic revenue. Achieve 214% growth with Core Web Vital optimization and data-driven content sprints...</p>
+<div class="flex gap-4 mt-2">
+<span class="text-xs text-secondary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">bolt</span> Performance Focused</span>
+<span class="text-xs text-secondary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span> Verified Results</span>
+</div>
+</div>
+<p class="mt-unit-lg text-on-surface-variant text-sm">We optimize every pixel of your search presence to capture 3x more clicks than standard snippets.</p>
+</div>
+<!-- Tech Stack -->
+<div class="md:col-span-4 bento-card p-unit-xl bg-primary text-white border border-primary rounded-2xl transition-all duration-300">
+<h3 class="font-headline-lg text-[20px] mb-unit-lg">Proprietary Stack</h3>
+<div class="grid grid-cols-2 gap-unit-md opacity-80">
+<div class="bg-white/5 p-unit-md rounded border border-white/10 flex flex-col items-center justify-center">
+<span class="text-xs font-bold">Ahrefs</span>
+</div>
+<div class="bg-white/5 p-unit-md rounded border border-white/10 flex flex-col items-center justify-center">
+<span class="text-xs font-bold">GSC Enterprise</span>
+</div>
+<div class="bg-white/5 p-unit-md rounded border border-white/10 flex flex-col items-center justify-center">
+<span class="text-xs font-bold">ScreamingFrog</span>
+</div>
+<div class="bg-secondary/20 p-unit-md rounded border border-secondary/30 flex flex-col items-center justify-center">
+<span class="text-xs font-bold text-secondary-fixed">Nomatic AI</span>
+</div>
+</div>
+<p class="mt-unit-xl text-sm opacity-70">Leveraging enterprise-grade tools paired with our internal AI agents for real-time indexing.</p>
+</div>
+<!-- Technical Audit -->
+<div class="md:col-span-5 bento-card p-unit-xl bg-white border border-outline-variant/20 rounded-2xl transition-all duration-300 relative overflow-hidden group">
+<h3 class="font-headline-lg text-[22px] text-primary mb-unit-md">Deep Technical Audit</h3>
+<div class="relative">
+<img alt="Blurred Audit Preview" class="w-full rounded-lg filter blur-md grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-ixnhsZBrqCEx1ZVA4XhvoHJMXtNtuJBEbCmflUCud25twHzov8_CtTVLUpRHsPqvI3qXDW7g9jL6o1_Ybfb7O4uVT2IP9EtGTvJtazE1EB_LV4u0Sx782LAiSTf5pCeUZsODHGIolGRpqgHleiXQvqsRl1Qtm5rb4ePmNLc4Qs7KpOZTPhJYyUk9MzaG-QpX8zqCWRXDSjRU-Ju8KUXzHa1ylOjsaYV_lKCS9TqYBBqe6b2-Isxwgw"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-primary text-on-primary px-unit-lg py-unit-sm rounded-lg shadow-xl font-bold">See Yours</button>
+</div>
+</div>
+<p class="mt-unit-lg text-on-surface-variant text-sm">Our 142-point audit covers architecture, CWV, schema, and crawl budgets.</p>
+</div>
+<!-- Feature Summary Grid -->
+<div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter">
+<div class="bento-card p-unit-lg bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-secondary mb-2">speed</span>
+<h4 class="font-bold text-primary mb-1">Core Web Vitals</h4>
+<p class="text-xs text-on-surface-variant">Clinical performance tuning for LCP, FID, and CLS scores.</p>
+</div>
+<div class="bento-card p-unit-lg bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-secondary mb-2">hub</span>
+<h4 class="font-bold text-primary mb-1">Content Ecosystems</h4>
+<p class="text-xs text-on-surface-variant">Topical authority mapping for semantic search dominance.</p>
+</div>
+<div class="bento-card p-unit-lg bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-secondary mb-2">database</span>
+<h4 class="font-bold text-primary mb-1">Semantic Schema</h4>
+<p class="text-xs text-on-surface-variant">Hard-coded JSON-LD that search engines trust explicitly.</p>
+</div>
+<div class="bento-card p-unit-lg bg-surface-container-low rounded-2xl">
+<span class="material-symbols-outlined text-secondary mb-2">monitoring</span>
+<h4 class="font-bold text-primary mb-1">Revenue Attribution</h4>
+<p class="text-xs text-on-surface-variant">Closed-loop tracking from search click to CRM conversion.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Strategic Process -->
+<section class="py-[120px] bg-mint-accent px-margin-desktop overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl text-primary text-center mb-unit-xl">Our Strategic Process</h2>
+<div class="relative pt-unit-xl">
+<div class="hidden lg:block absolute top-[5.25rem] left-0 w-full h-[2px] bg-outline-variant/30 z-0">
+<svg class="absolute top-0 left-0 w-full h-[2px]" preserveaspectratio="none">
+<line class="process-line-draw" id="processLine" stroke="#216962" stroke-width="2" x1="0" x2="100%" y1="1" y2="1"></line>
+</svg>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-unit-xl relative z-10">
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mx-auto mb-unit-lg relative z-20 group-hover:scale-110 transition-transform">1</div>
+<h4 class="font-headline-lg text-headline-lg text-[20px] text-primary mb-unit-sm">Audit</h4>
+<p class="text-label-sm text-on-surface-variant">Identifying technical blockers and untapped potential.</p>
+</div>
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mx-auto mb-unit-lg relative z-20 group-hover:scale-110 transition-transform">2</div>
+<h4 class="font-headline-lg text-headline-lg text-[20px] text-primary mb-unit-sm">Strategy</h4>
+<p class="text-label-sm text-on-surface-variant">Custom roadmap focused on high-ROI outcomes.</p>
+</div>
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mx-auto mb-unit-lg relative z-20 group-hover:scale-110 transition-transform">3</div>
+<h4 class="font-headline-lg text-headline-lg text-[20px] text-primary mb-unit-sm">Implementation</h4>
+<p class="text-label-sm text-on-surface-variant">Executing technical and content work sprints.</p>
+</div>
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mx-auto mb-unit-lg relative z-20 group-hover:scale-110 transition-transform">4</div>
+<h4 class="font-headline-lg text-headline-lg text-[20px] text-primary mb-unit-sm">Reporting</h4>
+<p class="text-label-sm text-on-surface-variant">Analysis of traffic quality and lead generation.</p>
+</div>
+<div class="text-center group">
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold mx-auto mb-unit-lg relative z-20 group-hover:scale-110 transition-transform">5</div>
+<h4 class="font-headline-lg text-headline-lg text-[20px] text-primary mb-unit-sm">Iterate</h4>
+<p class="text-label-sm text-on-surface-variant">Optimizing based on real data for compounding wins.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 1. Radical Transparency Roadmap (NEW) -->
+<section class="py-[120px] bg-primary text-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-margin-desktop">
+<div class="text-center mb-unit-xl">
+<h2 class="font-headline-xl text-headline-xl mb-unit-sm">The First 90 Days: Radical Transparency</h2>
+<p class="text-body-md text-white/70 max-w-2xl mx-auto">We dismantle the SEO "black box" with clinical output tracking from Day 1.</p>
+</div>
+<div class="relative mb-unit-xl">
+<!-- Timeline Track -->
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2 hidden lg:block"></div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-unit-xl relative">
+<!-- Month 1 -->
+<div class="relative group cursor-pointer timeline-trigger" data-month="1">
+<div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 -top-4 w-8 h-8 rounded-full border border-white/20 bg-primary items-center justify-center z-10 timeline-dot active" id="dot-1">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+</div>
+<div class="bg-white/5 border border-white/10 p-unit-lg rounded-xl hover:bg-white/10 transition-all">
+<div class="text-secondary-fixed font-bold mb-2">MONTH 1</div>
+<h4 class="text-xl font-bold mb-unit-sm">Technical Foundations &amp; Entity Mapping</h4>
+<p class="text-sm opacity-70">Infrastructure cleanup and defining your semantic graph.</p>
+</div>
+</div>
+<!-- Month 2 -->
+<div class="relative group cursor-pointer timeline-trigger" data-month="2">
+<div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 -top-4 w-8 h-8 rounded-full border border-white/20 bg-primary items-center justify-center z-10 timeline-dot" id="dot-2">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+</div>
+<div class="bg-white/5 border border-white/10 p-unit-lg rounded-xl hover:bg-white/10 transition-all">
+<div class="text-secondary-fixed font-bold mb-2">MONTH 2</div>
+<h4 class="text-xl font-bold mb-unit-sm">Information Gain &amp; Semantic Architecture</h4>
+<p class="text-sm opacity-70">Deploying unique insights that AI can't replicate.</p>
+</div>
+</div>
+<!-- Month 3 -->
+<div class="relative group cursor-pointer timeline-trigger" data-month="3">
+<div class="hidden lg:flex absolute left-1/2 -translate-x-1/2 -top-4 w-8 h-8 rounded-full border border-white/20 bg-primary items-center justify-center z-10 timeline-dot" id="dot-3">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed"></div>
+</div>
+<div class="bg-white/5 border border-white/10 p-unit-lg rounded-xl hover:bg-white/10 transition-all">
+<div class="text-secondary-fixed font-bold mb-2">MONTH 3</div>
+<h4 class="text-xl font-bold mb-unit-sm">Scale &amp; Revenue Attribution</h4>
+<p class="text-sm opacity-70">Full-funnel tracking and aggressive authority building.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Content Area -->
+<div class="bg-white/5 border border-white/10 rounded-2xl p-unit-xl mt-unit-xl">
+<div class="timeline-content active" id="content-1">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-xl">
+<div>
+<h5 class="text-secondary-fixed font-bold uppercase tracking-widest text-xs mb-unit-md">Critical Outputs</h5>
+<ul class="space-y-4">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> 142-Point Deep Infrastructure Audit</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Google Entity Identification &amp; Mapping</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Search Intent Discrepancy Matrix</li>
+</ul>
+</div>
+<div class="bg-primary-container p-unit-lg rounded-lg border border-white/5">
+<div class="flex items-center gap-2 mb-2 text-white/50 text-xs uppercase font-bold">Strategy Highlight</div>
+<p class="text-sm">We don't just fix 404s. We restructure your site's hierarchy to align with how Google's LLMs understand topical authority.</p>
+</div>
+</div>
+</div>
+<div class="timeline-content" id="content-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-xl">
+<div>
+<h5 class="text-secondary-fixed font-bold uppercase tracking-widest text-xs mb-unit-md">Critical Outputs</h5>
+<ul class="space-y-4">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Information Gain Content Sprints</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Proprietary Semantic Schema Injection</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Internal Link Graph Optimization</li>
+</ul>
+</div>
+<div class="bg-primary-container p-unit-lg rounded-lg border border-white/5">
+<div class="flex items-center gap-2 mb-2 text-white/50 text-xs uppercase font-bold">Strategy Highlight</div>
+<p class="text-sm">We leverage "Information Gain" metrics to ensure every piece of content provides value that doesn't already exist on the SERP.</p>
+</div>
+</div>
+</div>
+<div class="timeline-content" id="content-3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-unit-xl">
+<div>
+<h5 class="text-secondary-fixed font-bold uppercase tracking-widest text-xs mb-unit-md">Critical Outputs</h5>
+<ul class="space-y-4">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Revenue-First Attribution Dashboard</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> High-Authority Digital PR Placement</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-fixed text-sm">check_circle</span> Conversion Rate Optimization (CRO) Phase 1</li>
+</ul>
+</div>
+<div class="bg-primary-container p-unit-lg rounded-lg border border-white/5">
+<div class="flex items-center gap-2 mb-2 text-white/50 text-xs uppercase font-bold">Strategy Highlight</div>
+<p class="text-sm">We connect your search traffic directly to your CRM (Salesforce/Hubspot) to prove ROI in dollars, not just clicks.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Proven Results -->
+<section class="py-[120px] px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-xl">Proven Results</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="reveal-on-scroll bg-surface-container-low rounded-xl overflow-hidden group">
+<div class="h-48 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-ixnhsZBrqCEx1ZVA4XhvoHJMXtNtuJBEbCmflUCud25twHzov8_CtTVLUpRHsPqvI3qXDW7g9jL6o1_Ybfb7O4uVT2IP9EtGTvJtazE1EB_LV4u0Sx782LAiSTf5pCeUZsODHGIolGRpqgHleiXQvqsRl1Qtm5rb4ePmNLc4Qs7KpOZTPhJYyUk9MzaG-QpX8zqCWRXDSjRU-Ju8KUXzHa1ylOjsaYV_lKCS9TqYBBqe6b2-Isxwgw')"></div>
+</div>
+<div class="p-unit-lg">
+<div class="flex gap-2 mb-unit-md">
+<span class="text-[10px] bg-white border border-outline-variant px-2 py-1 rounded text-primary font-bold">SAAS</span>
+<span class="text-[10px] bg-white border border-outline-variant px-2 py-1 rounded text-primary font-bold">B2B</span>
+</div>
+<p class="text-display-lg text-[40px] font-bold text-secondary mb-unit-xs counter" data-target="214">0%</p>
+<h5 class="font-bold text-primary mb-unit-md">Organic Traffic Growth</h5>
+<p class="text-label-sm text-on-surface-variant mb-unit-lg">For a Series B Fintech startup within the first 6 months of implementation.</p>
+<a class="inline-flex items-center text-primary font-bold group-hover:gap-2 transition-all" href="#">View Case Study <span class="material-symbols-outlined ml-1 text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="reveal-on-scroll bg-surface-container-low rounded-xl overflow-hidden group" style="transition-delay: 150ms;">
+<div class="h-48 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiCnejKiqVQ9BrcbQ-zB15gZ7g5hSTEtY9uAImQBRRQodYm0j-XTnuCPfz4X_AC-Kyl8YDnWG9DPYaktopZ5Rop_A_A_mstoJc6ZPibt2ZQ8noPb6z8TJBHAij_2Lo8uitU5lk-eiBVS-Z2fPfltjpJcr3JiHf8xQAN7dNE82HHGFmStYZiMNYpi5SrCI-gk1AzJ9bSbRmdt2kWgsOVshJFXqM71bC9Z9YExaeiIuvrvUHkV15UZkqYQ')"></div>
+</div>
+<div class="p-unit-lg">
+<div class="flex gap-2 mb-unit-md">
+<span class="text-[10px] bg-white border border-outline-variant px-2 py-1 rounded text-primary font-bold">E-COMMERCE</span>
+</div>
+<p class="text-display-lg text-[40px] font-bold text-secondary mb-unit-xs counter" data-target="150">0%</p>
+<h5 class="font-bold text-primary mb-unit-md">Revenue from Search</h5>
+<p class="text-label-sm text-on-surface-variant mb-unit-lg">Direct attribution growth for a global luxury apparel brand's digital storefront.</p>
+<a class="inline-flex items-center text-primary font-bold group-hover:gap-2 transition-all" href="#">View Case Study <span class="material-symbols-outlined ml-1 text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="reveal-on-scroll bg-surface-container-low rounded-xl overflow-hidden group" style="transition-delay: 300ms;">
+<div class="h-48 relative overflow-hidden">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJvnQX_xM3kbtVraLXCjbvaeg0-GILxI-TIf2XuqQpwTwQxwC8Q-DTebN63ogjLt9TChkamir8wsZa3gVlUEbuBoyQIYnHM5ZdzMRodQh_dVJwr9Lyx2xZf85j58BZgUw-o18kcgsLJGBAcszwarHOskTRNWq54A5Mhdz_Aill5uTn3_JgfsMZ0ilijJKo7fe151KDIiMFdTseD7Su9qUbvItKJW3rmB2atnLTY1tkPEY1NoxgsyD8bw')"></div>
+</div>
+<div class="p-unit-lg">
+<div class="flex gap-2 mb-unit-md">
+<span class="text-[10px] bg-white border border-outline-variant px-2 py-1 rounded text-primary font-bold">ENTERPRISE</span>
+</div>
+<p class="text-display-lg text-[40px] font-bold text-secondary mb-unit-xs counter" data-target="82">0%</p>
+<h5 class="font-bold text-primary mb-unit-md">Cost Per Acquisition Drop</h5>
+<p class="text-label-sm text-on-surface-variant mb-unit-lg">Reduced reliance on paid ads by scaling organic technical authority.</p>
+<a class="inline-flex items-center text-primary font-bold group-hover:gap-2 transition-all" href="#">View Case Study <span class="material-symbols-outlined ml-1 text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. AI vs Nomatic Comparison (NEW) -->
+<section class="py-[120px] bg-mint-accent px-margin-desktop">
+<div class="max-w-5xl mx-auto">
+<div class="text-center mb-unit-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">AI vs. Nomatic Engineering</h2>
+<p class="text-body-md text-on-surface-variant">The "Information Gain" edge that keeps you ahead of search algorithm shifts.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/30 border border-outline-variant/30 rounded-2xl overflow-hidden shadow-sm">
+<!-- Standard AI SEO -->
+<div class="bg-white p-unit-xl">
+<div class="flex items-center gap-2 text-error mb-unit-lg">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-bold uppercase tracking-widest text-xs">Standard AI SEO</span>
+</div>
+<ul class="space-y-6">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">close</span>
+<div>
+<p class="font-bold text-primary">Regurgitated Content</p>
+<p class="text-xs text-on-surface-variant">High volume, zero uniqueness. Vulnerable to Google's helpful content updates.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">close</span>
+<div>
+<p class="font-bold text-primary">Hallucination Risk</p>
+<p class="text-xs text-on-surface-variant">Unchecked technical errors and factual inaccuracies that tank authority.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-error mt-0.5">close</span>
+<div>
+<p class="font-bold text-primary">Generic Intent Mapping</p>
+<p class="text-xs text-on-surface-variant">One-size-fits-all strategy that misses high-intent buyer keywords.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Nomatic Engineered SEO -->
+<div class="bg-primary p-unit-xl text-white relative">
+<div class="absolute top-4 right-4 bg-secondary text-on-primary text-[10px] font-bold px-2 py-1 rounded">2025 STANDARD</div>
+<div class="flex items-center gap-2 text-secondary-fixed mb-unit-lg">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-bold uppercase tracking-widest text-xs">Nomatic Engineering</span>
+</div>
+<ul class="space-y-6">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed mt-0.5">check_circle</span>
+<div>
+<p class="font-bold">Information Gain Metrics</p>
+<p class="text-xs text-white/70">Human-led insights + proprietary data that search engines can't find elsewhere.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed mt-0.5">check_circle</span>
+<div>
+<p class="font-bold">Proprietary Entity Mapping</p>
+<p class="text-xs text-white/70">Hard-coded Knowledge Graph signals for enterprise dominance.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed mt-0.5">check_circle</span>
+<div>
+<p class="font-bold">Revenue-First Logic</p>
+<p class="text-xs text-white/70">AI-augmented speed combined with 100% human-led strategy focus.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- The Anti-Service (Qualification) -->
+<section class="py-[120px] px-margin-desktop bg-surface">
+<div class="max-w-6xl mx-auto border-[10px] border-primary p-unit-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-primary/20">
+<div class="pb-unit-xl md:pb-0 md:pr-unit-xl">
+<h3 class="font-headline-xl text-[32px] text-primary mb-unit-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+                    Who We Are For
+                </h3>
+<ul class="space-y-unit-md">
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full mt-2"></span>
+<p class="font-bold">High-growth SaaS &amp; Tech Platforms</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full mt-2"></span>
+<p class="font-bold">Technical Enterprise Organizations</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full mt-2"></span>
+<p class="font-bold">Data-Driven Marketing Teams</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full mt-2"></span>
+<p class="font-bold text-on-surface-variant/80">Brands looking for long-term compounding assets, not quick vanity spikes.</p>
+</li>
+</ul>
+</div>
+<div class="pt-unit-xl md:pt-0 md:pl-unit-xl">
+<h3 class="font-headline-xl text-[32px] text-primary mb-unit-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-error">cancel</span>
+                    Who We Are NOT For
+                </h3>
+<ul class="space-y-unit-md">
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-error rounded-full mt-2"></span>
+<p class="font-bold">Short-term growth hack seekers</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-error rounded-full mt-2"></span>
+<p class="font-bold">'Black hat' or risky link-building needs</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-error rounded-full mt-2"></span>
+<p class="font-bold">Low-transparency agency preferences</p>
+</li>
+<li class="flex items-start gap-3">
+<span class="w-1.5 h-1.5 bg-error rounded-full mt-2"></span>
+<p class="font-bold text-on-surface-variant/80">Companies that treat SEO as a 'set and forget' checklist item.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- SEO FAQ -->
+<section class="py-[120px] px-margin-desktop bg-surface">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-xl text-headline-xl text-primary text-center mb-unit-xl">SEO FAQ</h2>
+<div class="space-y-unit-md">
+<div class="border-b border-outline-variant/30 pb-unit-md faq-item">
+<button class="w-full flex items-center justify-between text-left py-unit-md group">
+<span class="font-bold text-primary text-lg">How long until we see results?</span>
+<span class="material-symbols-outlined text-secondary group-hover:rotate-180 transition-transform">expand_more</span>
+</button>
+<div class="faq-content hidden pt-unit-xs text-on-surface-variant">
+                    Typically, technical gains are seen within 4-8 weeks, while content and authority building start showing significant compounding returns after 3-6 months.
+                </div>
+</div>
+<div class="border-b border-outline-variant/30 pb-unit-md faq-item">
+<button class="w-full flex items-center justify-between text-left py-unit-md group">
+<span class="font-bold text-primary text-lg">Do you handle content production?</span>
+<span class="material-symbols-outlined text-secondary group-hover:rotate-180 transition-transform">expand_more</span>
+</button>
+<div class="faq-content hidden pt-unit-xs text-on-surface-variant">
+                    Yes, we have a network of technical writers and strategists who produce SEO-optimized, brand-aligned content.
+                </div>
+</div>
+<div class="border-b border-outline-variant/30 pb-unit-md faq-item">
+<button class="w-full flex items-center justify-between text-left py-unit-md group">
+<span class="font-bold text-primary text-lg">How do you track success?</span>
+<span class="material-symbols-outlined text-secondary group-hover:rotate-180 transition-transform">expand_more</span>
+</button>
+<div class="faq-content hidden pt-unit-xs text-on-surface-variant">
+                    Our KPIs are focused on organic revenue, lead quality, and market share within your industry niche.
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Closing CTA: 3. Zero-Friction Conversion Audit (REPLACED/ENHANCED) -->
+<section class="py-[160px] px-margin-desktop bg-primary-container text-on-primary">
+<div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-unit-xl items-center relative overflow-hidden p-unit-xl rounded-2xl">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-secondary/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 text-center md:text-left">
+<h2 class="font-headline-xl text-headline-xl text-white mb-unit-lg">Claim Your 5-Minute <br/>Custom Video Audit</h2>
+<p class="text-body-lg text-white/70 mb-unit-xl max-w-xl">No sales call needed yet. We'll send a screen-share teardown of your technical blockers and entity mapping gaps within 24 hours.</p>
+<div class="flex flex-col sm:flex-row gap-unit-md justify-center md:justify-start">
+<button class="bg-secondary-container text-on-secondary-container px-unit-xl py-unit-md rounded-lg font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">video_camera_front</span> Get My Free Video Audit
+                </button>
+<button class="bg-white/10 backdrop-blur-md text-white border border-white/20 px-unit-xl py-unit-md rounded-lg font-medium hover:bg-white/20 transition-all">Talk to a Strategist</button>
+</div>
+</div>
+<div class="relative z-10 hidden md:block">
+<div class="relative group cursor-pointer">
+<img alt="Audit Preview" class="rounded-xl border border-white/20 opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJvnQX_xM3kbtVraLXCjbvaeg0-GILxI-TIf2XuqQpwTwQxwC8Q-DTebN63ogjLt9TChkamir8wsZa3gVlUEbuBoyQIYnHM5ZdzMRodQh_dVJwr9Lyx2xZf85j58BZgUw-o18kcgsLJGBAcszwarHOskTRNWq54A5Mhdz_Aill5uTn3_JgfsMZ0ilijJKo7fe151KDIiMFdTseD7Su9qUbvItKJW3rmB2atnLTY1tkPEY1NoxgsyD8bw"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-[40px] fill-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 bg-primary/80 backdrop-blur-sm p-3 rounded-lg border border-white/10">
+<p class="text-xs font-bold text-secondary-fixed">RECENT AUDIT</p>
+<p class="text-[10px] text-white/70 italic">"This teardown was more valuable than our last 3 agency pitches combined." — Series B Founder</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-primary-container border-t border-outline-variant/10 text-on-primary-container py-unit-xl px-margin-desktop">
+<div class="max-w-full mx-auto grid grid-cols-12 gap-gutter">
+<div class="col-span-12 lg:col-span-4 mb-unit-xl lg:mb-0">
+<div class="font-headline-lg text-headline-lg font-bold text-primary-fixed mb-unit-md">Nomatic</div>
+<p class="text-body-md text-on-primary-container/80 max-w-sm">The precision marketing engine for high-growth tech enterprises.</p>
+</div>
+<div class="col-span-6 md:col-span-3 lg:col-span-2">
+<h5 class="font-bold text-white mb-unit-lg">Services</h5>
+<ul class="space-y-unit-sm text-on-primary-container/80">
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">SEO</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">Paid Ads</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">Analytics</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-3 lg:col-span-2">
+<h5 class="font-bold text-white mb-unit-lg">Company</h5>
+<ul class="space-y-unit-sm text-on-primary-container/80">
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">About</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">Case Studies</a></li>
+<li><a class="hover:text-secondary-fixed transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-4 mt-unit-xl lg:mt-0">
+<h5 class="font-bold text-white mb-unit-lg">Newsletter</h5>
+<div class="flex gap-2">
+<input class="bg-white/5 border border-white/10 rounded px-unit-md py-2 w-full focus:outline-none focus:border-secondary" placeholder="Email address" type="email"/>
+<button class="bg-secondary text-on-primary px-4 py-2 rounded font-bold">Join</button>
+</div>
+</div>
+</div>
+<div class="mt-[80px] pt-unit-lg border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-unit-md">
+<p class="text-label-sm opacity-60">© 2024 Nomatic AI. All rights reserved.</p>
+</div>
+</footer>
+<script>
+    // Scroll Reveal Animation
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, observerOptions);
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+    // Sticky CTA Visibility
+    const stickyCTA = document.getElementById('stickyCTA');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 800) stickyCTA.classList.add('visible');
+        else stickyCTA.classList.remove('visible');
+    });
+
+    // Process Line Drawing
+    const processObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) document.getElementById('processLine').classList.add('active'); });
+    }, { threshold: 0.5 });
+    if(document.querySelector('.bg-mint-accent')) processObserver.observe(document.querySelector('.bg-mint-accent'));
+
+    // Counter Animation
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                const target = parseInt(entry.target.getAttribute('data-target'));
+                let count = 0;
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        entry.target.innerText = (entry.target.id === 'heroCounter' ? '+' : '') + Math.floor(count) + '%';
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        entry.target.innerText = (entry.target.id === 'heroCounter' ? '+' : '') + target + '%';
+                        entry.target.classList.add('counted');
+                    }
+                };
+                updateCount();
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-item button').forEach(button => {
+        button.addEventListener('click', () => {
+            const content = button.nextElementSibling;
+            const isOpen = !content.classList.contains('hidden');
+            document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.faq-item span.material-symbols-outlined').forEach(i => i.classList.remove('rotate-180'));
+            if (!isOpen) {
+                content.classList.remove('hidden');
+                button.querySelector('span.material-symbols-outlined').classList.add('rotate-180');
+            }
+        });
+    });
+
+    // ROI Calculator Logic
+    const trafficS = document.getElementById('trafficSlider');
+    const aovS = document.getElementById('aovSlider');
+    const convS = document.getElementById('convSlider');
+    const projectedRevEl = document.getElementById('projectedRev');
+
+    function updateROI() {
+        const traffic = parseInt(trafficS.value);
+        const aov = parseInt(aovS.value);
+        const conv = parseFloat(convS.value) / 100;
+        
+        document.getElementById('trafficVal').innerText = traffic.toLocaleString();
+        document.getElementById('aovVal').innerText = aov.toLocaleString();
+        document.getElementById('convVal').innerText = (conv * 100).toFixed(1) + '%';
+        
+        const annualRev = (traffic * 1.5 * conv * aov * 12); 
+        projectedRevEl.innerText = '$' + Math.floor(annualRev).toLocaleString();
+    }
+
+    [trafficS, aovS, convS].forEach(s => s.addEventListener('input', updateROI));
+    updateROI();
+
+    // Timeline Interaction Logic
+    document.querySelectorAll('.timeline-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const month = trigger.getAttribute('data-month');
+            
+            // Update dots
+            document.querySelectorAll('.timeline-dot').forEach(dot => dot.classList.remove('active'));
+            document.getElementById(`dot-${month}`).classList.add('active');
+            
+            // Update contents
+            document.querySelectorAll('.timeline-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`content-${month}`).classList.add('active');
+        });
+    });
+</script>
+</body></html>

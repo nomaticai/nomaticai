@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nomatic AI - Marketing Engineered for Growth</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-fixed": "#d3e3ff",
+                      "surface-container-high": "#e8e8e8",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#3e4947",
+                      "secondary-container": "#a8ede3",
+                      "primary-fixed-dim": "#b6c8e5",
+                      "secondary-fixed": "#abefe6",
+                      "inverse-on-surface": "#f0f1f1",
+                      "primary": "#000511",
+                      "background": "#f9f9f9",
+                      "outline": "#74777d",
+                      "primary-container": "#0c1f35",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#7687a2",
+                      "on-secondary-container": "#266d66",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#44474d",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#131e1c",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#364860",
+                      "on-primary-fixed": "#091c32",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#e2e2e2",
+                      "surface-container-low": "#f3f3f4",
+                      "inverse-primary": "#b6c8e5",
+                      "surface-dim": "#dadada",
+                      "secondary": "#216962",
+                      "tertiary-container": "#16201f",
+                      "on-secondary-fixed-variant": "#00504a",
+                      "tertiary-fixed": "#d9e5e2",
+                      "secondary-fixed-dim": "#8fd3ca",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#bdc9c6",
+                      "on-secondary-fixed": "#00201d",
+                      "on-tertiary-container": "#7d8886",
+                      "inverse-surface": "#2f3131",
+                      "outline-variant": "#c4c6cd",
+                      "surface-container": "#eeeeee",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary": "#000605",
+                      "on-surface": "#1a1c1c",
+                      "surface-tint": "#4e5f78",
+                      "nomatic-navy": "#0c1f35",
+                      "nomatic-mint": "#8ED2C9",
+                      "nomatic-mint-light": "#EAF6F3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit-xl": "48px",
+                      "unit-md": "16px",
+                      "margin-desktop": "80px",
+                      "unit-xs": "4px",
+                      "gutter": "24px",
+                      "margin-mobile": "20px",
+                      "grid-columns": "12",
+                      "unit-lg": "24px",
+                      "unit-sm": "8px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Geist"
+                      ],
+                      "label-sm": [
+                              "Geist"
+                      ],
+                      "display-lg": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Geist"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "72px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              },
+              "animation": {
+                'blob': 'blob 10s infinite alternate',
+                'marquee': 'marquee 25s linear infinite',
+                'fade-up': 'fadeUp 0.8s ease-out forwards',
+                'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              },
+              "keyframes": {
+                blob: {
+                  '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                  '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                  '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                  '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                },
+                marquee: {
+                  '0%': { transform: 'translateX(0%)' },
+                  '100%': { transform: 'translateX(-100%)' },
+                },
+                fadeUp: {
+                  '0%': { opacity: '0', transform: 'translateY(20px)' },
+                  '100%': { opacity: '1', transform: 'translateY(0)' },
+                }
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .blueprint-bg {
+            background-image: 
+                linear-gradient(to right, rgba(234, 246, 243, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(234, 246, 243, 0.4) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .diffused-shadow {
+            box-shadow: 0 4px 20px rgba(12,31,53,0.06);
+        }
+        .hover-lift {
+            transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), color 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(12,31,53,0.1);
+        }
+        
+        .fade-up-initial {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .service-card {
+            border: 1px solid transparent;
+        }
+        .service-card:hover {
+            border-color: #8ED2C9;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+        }
+        .service-icon {
+            transition: transform 300ms ease;
+        }
+
+        .link-underline {
+            position: relative;
+        }
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #8ED2C9;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .link-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .testimonial-fade {
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Roadmap line */
+        .roadmap-line {
+            position: absolute;
+            top: 24px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(to right, #0c1f35 0, #0c1f35 10px, transparent 10px, transparent 20px);
+            opacity: 0.2;
+            z-index: 0;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white shadow-sm no-border">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit-md max-w-full mx-auto">
+<div class="flex items-center gap-2">
+<img alt="Nomatic AI Logo" class="h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDfhYE7TsBUmOWiBhDh7C30CDmV_V6SqBST8TtfOoPXHzQxOYk_sL9Um4DkTOk1SUdNovjxpLE8CHL-eFm-SmpINNBsi8_Hm2YdWhREZIYTBNUhrzxjRCiX4H4p5rlo5n7gQHnUnIXtmfC7y9oNN4Hl_Ld5orGciX7TPAUaBMBmN9gMYzirqHC1ldPQJsUhvihwtDa_t5wuYwNEz_WEuINsu2xFyApryVpLt45bGnOWTN23FqaxA262AmgpUsXh_fOriU"/>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="font-body-md text-body-md text-nomatic-navy hover:text-nomatic-mint transition-colors duration-200 font-semibold" href="#">Services</a>
+<a class="font-body-md text-body-md text-nomatic-navy hover:text-nomatic-mint transition-colors duration-200 font-semibold" href="#">AI Tools</a>
+<a class="font-body-md text-body-md text-nomatic-navy hover:text-nomatic-mint transition-colors duration-200 font-semibold" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-nomatic-navy hover:text-nomatic-mint transition-colors duration-200 font-semibold" href="#">Resources</a>
+<a class="font-body-md text-body-md text-nomatic-navy hover:text-nomatic-mint transition-colors duration-200 font-semibold" href="#">About</a>
+<button aria-label="Toggle Dark Mode" class="p-2 rounded-full hover:bg-surface-variant transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined text-nomatic-navy">dark_mode</span>
+</button>
+<button class="bg-nomatic-mint text-nomatic-navy px-6 py-2 rounded-lg font-label-sm hover:bg-nomatic-navy hover:text-white transition-colors duration-300 font-semibold">Book a Call</button>
+</div>
+<button class="md:hidden p-2 text-nomatic-navy">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col justify-center items-center pt-40 pb-16 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-nomatic-mint-light rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob -z-10 translate-x-1/3 -translate-y-1/3"></div>
+<div class="max-w-4xl text-center z-10 mb-16">
+<h1 class="font-display-lg text-display-lg font-bold text-nomatic-navy mb-6 animate-fade-up" id="hero-headline">Marketing Engineered for Growth. Built with AI.</h1>
+<p class="font-body-lg text-body-lg text-nomatic-navy/80 mb-10 max-w-3xl mx-auto animate-fade-up" id="hero-subhead" style="animation-delay: 0.1s;">Full-stack agency services across SEO, paid media, content, dev, and AI automation for global brands.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-up" id="hero-ctas" style="animation-delay: 0.2s;">
+<button class="bg-nomatic-mint text-nomatic-navy px-8 py-3 rounded-lg font-label-sm font-semibold hover-lift hover:bg-nomatic-navy hover:text-white transition-colors duration-300">Book a Strategy Call</button>
+<button class="bg-transparent border border-nomatic-navy text-nomatic-navy px-8 py-3 rounded-lg font-label-sm font-semibold hover-lift hover:bg-nomatic-navy hover:text-white transition-colors duration-300">Explore Free AI Tools</button>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 z-10 animate-fade-up" id="hero-stats" style="animation-delay: 0.3s;">
+<div class="bg-white p-6 rounded-xl diffused-shadow border-t-2 border-nomatic-mint flex flex-col items-center justify-center text-center">
+<span class="font-display-lg text-headline-xl font-bold text-nomatic-navy mb-2"><span class="stat-number" data-target="25">25</span>+</span>
+<span class="font-body-md text-nomatic-navy/70 font-semibold">Active Clients</span>
+</div>
+<div class="bg-white p-6 rounded-xl diffused-shadow border-t-2 border-nomatic-mint flex flex-col items-center justify-center text-center">
+<span class="font-display-lg text-headline-xl font-bold text-nomatic-navy mb-2"><span class="stat-number" data-target="4">4</span></span>
+<span class="font-body-md text-nomatic-navy/70 font-semibold">Countries</span>
+</div>
+<div class="bg-white p-6 rounded-xl diffused-shadow border-t-2 border-nomatic-mint flex flex-col items-center justify-center text-center">
+<span class="font-display-lg text-headline-xl font-bold text-nomatic-navy mb-2"><span class="stat-number" data-target="10">10</span>+</span>
+<span class="font-body-md text-nomatic-navy/70 font-semibold">AI Tools Built</span>
+</div>
+<div class="bg-white p-6 rounded-xl diffused-shadow border-t-2 border-nomatic-mint flex flex-col items-center justify-center text-center">
+<span class="font-display-lg text-headline-xl font-bold text-nomatic-navy mb-2"><span class="stat-number float-stat" data-target="3.2">3.2</span>x</span>
+<span class="font-body-md text-nomatic-navy/70 font-semibold">Avg ROAS</span>
+</div>
+</div>
+</section>
+<!-- Client Logo Strip -->
+<section class="bg-nomatic-mint-light py-8 overflow-hidden flex border-y border-nomatic-mint/20">
+<div class="flex animate-marquee whitespace-nowrap min-w-full">
+<div class="flex items-center gap-16 px-8 text-nomatic-navy/40 font-bold text-2xl uppercase tracking-widest">
+<span class="">Global Brand 1</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Tech Innovators</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Enterprise Solutions</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Future Corp</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">AI Systems</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+</div>
+<div class="flex items-center gap-16 px-8 text-nomatic-navy/40 font-bold text-2xl uppercase tracking-widest">
+<span class="">Global Brand 1</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Tech Innovators</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Enterprise Solutions</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">Future Corp</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+<span class="">AI Systems</span>
+<span class="w-2 h-2 rounded-full bg-nomatic-mint"></span>
+</div>
+</div>
+</section><section class="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-6">Global Strategy. <br/>Local Impact.</h2>
+<p class="text-body-lg text-nomatic-navy/80 mb-8">We partner with enterprise leadership teams to navigate the complex landscape of AI transformation. From boardroom strategy to technical deployment, our consultants ensure your brand stays ahead of the curve.</p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-10 h-10 rounded-full border-2 border-white bg-nomatic-mint"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-nomatic-navy"></div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-nomatic-mint-light"></div>
+</div>
+<span class="text-sm font-bold text-nomatic-navy/60 uppercase tracking-wider">Trusted by Fortune 500 Leaders</span>
+</div>
+</div>
+<div class="relative scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<div class="rounded-2xl overflow-hidden diffused-shadow">
+<img alt="Nomatic AI Technical Strategists" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHP0p1NhQC8vq_LtP51w_ATdUybPj2wB3lsvw408-f4-kzot9GLKYytNytdxj7MbdTDy3EfsDFnFjywdneCPV4CmMGYBG26fNr3fYzweKe-Nt6CczGB4tttTsbATZyZ_cXbNPHo9GDSBOp_qqhhv6Hot0jrEO7xS3EpTkgvmYQ7SR-jpwDSsoKLkEbfBBUvz9aDug_6lmtB-A-MIWdMfsWMPmHmx1Zb8QVwV9z0F9HPhE_87AAWmYWTg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Overview -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">Everything a modern brand needs to grow</h2>
+<p class="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">Integrated marketing and technology solutions designed to scale your business.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full scroll-reveal animate-fade-up" style="animation-delay: 0.1s;">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-6 service-icon">search_insights</span>
+<h3 class="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">SEO</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Data-driven search strategies that capture high-intent demand.</p>
+<a class="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-6 service-icon">campaign</span>
+<h3 class="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">Paid Media</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Precision targeting across platforms to maximize ROAS.</p>
+<a class="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full scroll-reveal animate-fade-up" style="animation-delay: 0.3s;">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-6 service-icon">edit_document</span>
+<h3 class="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">Content Marketing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Compelling narratives that engage and convert your audience.</p>
+<a class="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full scroll-reveal animate-fade-up" style="animation-delay: 0.4s;">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-6 service-icon">code_blocks</span>
+<h3 class="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">Web/App Dev</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">High-performance digital experiences built for scale.</p>
+<a class="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full scroll-reveal animate-fade-up" style="animation-delay: 0.5s;">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-6 service-icon">smart_toy</span>
+<h3 class="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">AI Automation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Streamlined workflows and intelligent customer interactions.</p>
+<a class="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors" href="#">Learn more <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Free AI Tools Hub -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">Try the tools we build for our clients — free</h2>
+<p class="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">Experience the power of real-world AI systems customized for marketing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift flex flex-col scroll-reveal animate-fade-up" style="animation-delay: 0.1s;">
+<div class="flex items-start justify-between mb-6">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy">movie</span>
+</div>
+<h3 class="font-headline-lg-mobile text-2xl font-semibold text-nomatic-navy mb-3">Reel Script Generator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Create engaging short-form video scripts optimized for TikTok and Instagram Reels in seconds.</p>
+<button class="bg-nomatic-mint text-nomatic-navy w-full py-3 rounded-lg font-semibold hover:bg-nomatic-navy hover:text-white transition-colors duration-300">Try it free</button>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift flex flex-col relative border-2 border-nomatic-mint scroll-reveal animate-fade-up" style="animation-delay: 0.3s; transform: translateY(-20px);">
+<div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-nomatic-mint text-nomatic-navy px-4 py-1 rounded-full text-sm font-bold animate-pulse-slow">
+Most Popular
+</div>
+<div class="flex items-start justify-between mb-6 mt-2">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy">calculate</span>
+</div>
+<h3 class="font-headline-lg-mobile text-2xl font-semibold text-nomatic-navy mb-3">Google Ads Budget Calculator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Forecast your return on ad spend and determine the optimal budget for your campaigns.</p>
+<button class="bg-nomatic-mint text-nomatic-navy w-full py-3 rounded-lg font-semibold hover:bg-nomatic-navy hover:text-white transition-colors duration-300">Try it free</button>
+</div>
+<div class="bg-white p-8 rounded-xl diffused-shadow hover-lift flex flex-col scroll-reveal animate-fade-up" style="animation-delay: 0.5s;">
+<div class="flex items-start justify-between mb-6">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy">troubleshoot</span>
+</div>
+<h3 class="font-headline-lg-mobile text-2xl font-semibold text-nomatic-navy mb-3">SEO Website Auditor</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">Instantly analyze your website's technical SEO and get actionable recommendations.</p>
+<button class="bg-nomatic-mint text-nomatic-navy w-full py-3 rounded-lg font-semibold hover:bg-nomatic-navy hover:text-white transition-colors duration-300">Try it free</button>
+</div>
+</div>
+<div class="text-center">
+<a class="font-body-md font-semibold text-nomatic-navy inline-flex items-center gap-1 link-underline" href="#">View all 12 tools <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- Case Studies Preview -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">Results, not promises.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<div class="bg-white rounded-xl diffused-shadow hover-lift overflow-hidden flex flex-col scroll-reveal animate-fade-up" style="animation-delay: 0.1s;">
+<div class="h-2 w-full bg-nomatic-mint"></div>
+<div class="p-8 flex flex-col flex-grow">
+<span class="text-xs font-bold text-nomatic-navy/60 uppercase tracking-wider mb-4">E-Commerce Brand</span>
+<div class="font-display-lg text-5xl font-bold text-nomatic-mint mb-4 flex items-end gap-1">
+<span class="stat-number float-stat" data-target="3.2">3.2</span>x <span class="text-lg text-nomatic-navy font-semibold pb-1">ROAS in 90 days</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8 flex-grow">Scaled paid media campaigns while simultaneously reducing CPA through AI-driven creative testing.</p>
+<a class="text-nomatic-navy font-semibold flex items-center gap-1 hover:text-nomatic-mint transition-colors mt-auto" href="#">Read case study <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="bg-white rounded-xl diffused-shadow hover-lift overflow-hidden flex flex-col scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<div class="h-2 w-full bg-nomatic-navy"></div>
+<div class="p-8 flex flex-col flex-grow">
+<span class="text-xs font-bold text-nomatic-navy/60 uppercase tracking-wider mb-4">SaaS Startup</span>
+<div class="font-display-lg text-5xl font-bold text-nomatic-navy mb-4 flex items-end gap-1">
++<span class="stat-number" data-target="150">150</span>% <span class="text-lg text-nomatic-navy font-semibold pb-1">Org. Traffic</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8 flex-grow">Dominated technical search intent with a programmatic SEO strategy and targeted content clusters.</p>
+<a class="text-nomatic-navy font-semibold flex items-center gap-1 hover:text-nomatic-mint transition-colors mt-auto" href="#">Read case study <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+<div class="bg-white rounded-xl diffused-shadow hover-lift overflow-hidden flex flex-col scroll-reveal animate-fade-up" style="animation-delay: 0.3s;">
+<div class="h-2 w-full bg-nomatic-mint"></div>
+<div class="p-8 flex flex-col flex-grow">
+<span class="text-xs font-bold text-nomatic-navy/60 uppercase tracking-wider mb-4">Enterprise B2B</span>
+<div class="font-display-lg text-5xl font-bold text-nomatic-mint mb-4 flex items-end gap-1">
+<span class="stat-number" data-target="40">40</span>hrs <span class="text-lg text-nomatic-navy font-semibold pb-1">Saved/Week</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-8 flex-grow">Implemented a custom AI workflow automating lead qualification and CRM data entry.</p>
+<a class="text-nomatic-navy font-semibold flex items-center gap-1 hover:text-nomatic-mint transition-colors mt-auto" href="#">Read case study <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial Strip -->
+<section class="bg-nomatic-mint-light py-16 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-4xl mx-auto text-center relative h-48 flex items-center justify-center">
+<div class="absolute inset-0 flex flex-col items-center justify-center testimonial-fade opacity-0" id="testimonial-1">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-4 opacity-50">format_quote</span>
+<p class="font-headline-lg-mobile text-2xl font-medium text-nomatic-navy mb-6 italic">"Nomatic AI completely transformed our lead generation. They didn't just run ads; they built a system."</p>
+<div class="flex flex-col items-center">
+<span class="font-bold text-nomatic-navy">Sarah Jenkins</span>
+<span class="text-sm text-nomatic-navy/70">CMO, TechInnovate</span>
+</div>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center testimonial-fade opacity-100" id="testimonial-2">
+<span class="material-symbols-outlined text-4xl text-nomatic-navy mb-4 opacity-50">format_quote</span>
+<p class="font-headline-lg-mobile text-2xl font-medium text-nomatic-navy mb-6 italic">"The AI tools they developed for our internal team saved us countless hours and significantly boosted ROI."</p>
+<div class="flex flex-col items-center">
+<span class="font-bold text-nomatic-navy">David Chen</span>
+<span class="text-sm text-nomatic-navy/70">VP of Marketing, Global Retail</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Human Intelligence, AI Speed (Philosophy Section) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1 scroll-reveal animate-fade-up" style="animation-delay: 0.1s;">
+<div class="relative w-full aspect-square bg-nomatic-mint-light rounded-2xl flex items-center justify-center p-12 diffused-shadow"><img alt="Senior AI Engineer at Nomatic AI" class="w-full h-full object-cover rounded-2xl shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH8fquuwlgW4oiDEP11SYLS8A9IwlK6pK_JbG_enDKqW4QMOaq965IGNl3HEgcqPSTlOwpWZ2JpYAL5Lsnmkq9nJ7865MhW8BC5o3AHPZRi0OS4scmHwhKlAP3_EBqPCQqNqslF95Cz42aQHni0eTmxCJPqj95P0rDvcMgZT7dYQdJbz9C007j2OAqJpwytufnQplVso8xR5OuRpxHPhXQPph1gUZvKLAqlLIX7IpRdigqDnauwXGnRQ"/><div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-lg border border-nomatic-mint/20 shadow-sm">
+<p class="text-sm font-medium text-nomatic-navy">
+<span class="font-bold text-nomatic-mint">Human-Led. AI-Augmented.</span> Every Nomatic output is verified by senior engineers to ensure technical accuracy and strategic alignment.
+  </p>
+</div></div>
+</div>
+<div class="order-1 md:order-2 scroll-reveal animate-fade-up" style="animation-delay: 0.3s;">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-8">AI is the engine. <br/><span class="text-nomatic-mint">Humans</span> are the driver.</h2>
+<div class="space-y-6">
+<p class="text-body-lg text-nomatic-navy/80">
+                    At Nomatic AI, we believe that <span class="text-nomatic-mint font-semibold">artificial intelligence</span> is most powerful when it amplifies human creativity rather than attempting to replace it. We don't just "hit run" on automated tools.
+                </p>
+<p class="text-body-lg text-nomatic-navy/80">
+                    Our team of expert strategists uses AI to handle the <span class="text-nomatic-mint font-semibold">computational heavy lifting</span>—processing millions of data points and automating repetitive tasks—freeing up our experts to focus on the high-level strategy and nuanced storytelling that drives real brand growth.
+                </p>
+<p class="text-body-lg text-nomatic-navy/80">
+                    It’s the perfect marriage of <span class="text-nomatic-mint font-semibold">human empathy</span> and machine efficiency.
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- The Nomatic Roadmap (Process Section) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16 scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">The Nomatic Roadmap</h2>
+<p class="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">Our proven 4-step framework for delivering predictable, scalable growth.</p>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="hidden md:block roadmap-line"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center md:items-start text-center md:text-left scroll-reveal animate-fade-up" style="animation-delay: 0.1s;">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-nomatic-mint flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-nomatic-navy">search</span>
+</div>
+<div class="font-bold text-nomatic-mint text-sm mb-2 uppercase tracking-widest">Step 01</div>
+<h3 class="font-headline-lg-mobile text-xl font-bold text-nomatic-navy mb-3">Discovery</h3>
+<p class="text-body-md text-on-surface-variant">We deep-dive into your data, tech stack, and competitors to find untapped opportunities.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center md:items-start text-center md:text-left scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-nomatic-mint flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-nomatic-navy">architecture</span>
+</div>
+<div class="font-bold text-nomatic-mint text-sm mb-2 uppercase tracking-widest">Step 02</div>
+<h3 class="font-headline-lg-mobile text-xl font-bold text-nomatic-navy mb-3">Strategy</h3>
+<p class="text-body-md text-on-surface-variant">A custom-tailored marketing and AI integration plan designed to hit your specific KPIs.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center md:items-start text-center md:text-left scroll-reveal animate-fade-up" style="animation-delay: 0.3s;">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-nomatic-mint flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-nomatic-navy">rocket_launch</span>
+</div>
+<div class="mb-4 rounded-lg overflow-hidden border border-nomatic-mint/20 shadow-sm"><img alt="Nomatic AI Strategic Roadmap" class="w-full h-32 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN3OE3gG1l1DbsshzwSUYLQpqoXQ2hFHv17ivXirZFxLa9hDAlGykp7QD4RcBUU-wHbZfikY3pfydFM3oKzJI2RRYdF4Exjn__FNCLwpk03ZbyNhl1N19RUXDbIQcXl2s74z0tNO7Uz8KmEyFlTTIY5AQaEd7MwxPmSMm0PG7UqnVD_8QPo13K1f7JL7QwBDt4K4PWrl1mZzLEGtDZGBg6vP1zwBdBuNPthQfHcolE8b-h3LMRC6FO1A"/></div><div class="font-bold text-nomatic-mint text-sm mb-2 uppercase tracking-widest">Step 03</div>
+<h3 class="font-headline-lg-mobile text-xl font-bold text-nomatic-navy mb-3">Implementation</h3>
+<p class="text-body-md text-on-surface-variant">Rapid deployment of campaigns, content, and automation workflows by our cross-functional team.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center md:items-start text-center md:text-left scroll-reveal animate-fade-up" style="animation-delay: 0.4s;">
+<div class="w-12 h-12 rounded-full bg-white border-2 border-nomatic-mint flex items-center justify-center mb-6 shadow-sm">
+<span class="material-symbols-outlined text-nomatic-navy">query_stats</span>
+</div>
+<div class="font-bold text-nomatic-mint text-sm mb-2 uppercase tracking-widest">Step 04</div>
+<h3 class="font-headline-lg-mobile text-xl font-bold text-nomatic-navy mb-3">Optimization</h3>
+<p class="text-body-md text-on-surface-variant">Continuous testing and AI-driven refining to ensure long-term, compounding returns.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- What happens when you book a call? (Trust Section) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-16 scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">What happens when you book a call?</h2>
+<p class="font-body-lg text-body-lg text-nomatic-navy/80">No gatekeeping, no fluff. Just a direct line to growth experts.</p>
+</div>
+<div class="grid grid-cols-1 gap-4 mb-12 scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-nomatic-mint/10 flex items-center justify-center">
+<span class="font-bold text-nomatic-navy text-xl">1</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-nomatic-navy text-lg mb-1">15-min Fit Assessment</h4>
+<p class="text-body-md text-on-surface-variant">A quick conversation to understand your goals and see if our expertise aligns with your needs.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-nomatic-mint/10 flex items-center justify-center">
+<span class="font-bold text-nomatic-navy text-xl">2</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-nomatic-navy text-lg mb-1">Technical Audit Overview</h4>
+<p class="text-body-md text-on-surface-variant">We'll provide high-level feedback on your current search presence and tech stack efficiency.</p>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-nomatic-mint/10 flex items-center justify-center">
+<span class="font-bold text-nomatic-navy text-xl">3</span>
+</div>
+<div class="flex-grow">
+<h4 class="font-bold text-nomatic-navy text-lg mb-1">Custom Growth Roadmap</h4>
+<p class="text-body-md text-on-surface-variant">A specific breakdown of exactly how we'd scale your brand, including projected timelines and ROI.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-center scroll-reveal animate-fade-up" style="animation-delay: 0.4s;">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nomatic-mint-light border border-nomatic-mint/30 mb-8">
+<span class="material-symbols-outlined text-nomatic-mint text-sm">verified_user</span>
+<span class="text-sm font-bold text-nomatic-navy">No-pressure, no-sales-pitch guarantee</span>
+</div>
+<button class="bg-nomatic-mint text-nomatic-navy px-10 py-4 rounded-lg font-bold text-lg hover-lift hover:bg-nomatic-navy hover:text-white transition-colors duration-300 diffused-shadow">
+                Book Your Growth Session
+            </button>
+</div>
+</div>
+</section><section class="py-24 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="scroll-reveal animate-fade-up">
+<h2 class="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-6">The Architecture of Growth</h2>
+<h3 class="font-headline-lg text-2xl font-semibold text-nomatic-navy mb-4">Proprietary Growth Engines</h3>
+<p class="text-body-lg text-nomatic-navy/80 mb-8">We don't just use AI; we build it. Our internal R&amp;D lab develops custom growth engines that process millions of data points to find your next 10x opportunity.</p>
+</div>
+<div class="relative scroll-reveal animate-fade-up" style="animation-delay: 0.2s;">
+<div class="rounded-2xl overflow-hidden diffused-shadow">
+<img alt="Proprietary Growth Engine Visualization" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK5sj6zQfEBY9mbEpkVOQmxN0VjRUnJsTgIf0PLLFKmY7en310OxjoFwYRunm7OXWRkH686h3oEzcea2V42gWlUPaRZubKsOfmkm8OdrZKU0z--YPr8YUTFE0yVHnZVYNzzMkOg2Y73P4j9AagUscwhWDNd-uAwA9xZf0cberkvVXTRFCzYk27gqhhNvsK9-fIyvzOQEDIyIBAxCLy6Do4rfj5_Y_LvUTW1wLoQaDKZeSffkuuulwB5A"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<section class="relative py-unit-xl px-margin-mobile md:px-margin-desktop min-h-[60vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Nomatic AI Technical Strategists in Conference Room" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwDdAZLoZzp2dZs4pfktdkJhTjZLG1TBGUV9dNwLJHLKqWfuExWOLWzjGVDkBYJQf9wfK2U6MctJq3VNKfglWXA75NmsEIltyXDqWckD-xCAH5M8WyIk8b7P_BGgQ-dx6OkHHy8zKHZNXroLxFJ-BOaWQTdIiwuvxgGavTt81ehMFkDaivcVeE67YSnceq2SiAaIRK71VHOtpVlDAUQt-kjGQMJ9iCZQzo883J9wv0xN21aOyYMQ1OQg"/>
+<div class="absolute inset-0 bg-nomatic-navy/60"></div>
+</div>
+<div class="relative z-10 max-w-4xl text-center">
+<h2 class="font-headline-xl text-headline-xl font-bold text-white mb-6">Meet Our Strategists</h2>
+<p class="font-body-lg text-xl text-white/90">Expertise at Scale. Our technical strategists bridge the gap between complex AI systems and your business objectives.</p>
+</div>
+</section><footer class="w-full block bg-nomatic-navy py-24 border-t border-outline-variant/10">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop py-unit-xl max-w-full mx-auto"><div class="md:col-span-12 mb-16 border-b border-white/10 pb-16"><div class="max-w-2xl"><h3 class="font-headline-lg text-headline-lg font-bold text-white mb-4">Join the Nomatic AI Newsletter</h3><p class="font-body-md text-white/70 mb-8">Weekly insights on marketing automation, SEO, and the tools we're building.</p><form class="flex flex-col sm:flex-row gap-4"><input class="flex-grow px-6 py-3 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none focus:border-nomatic-mint" placeholder="Enter your email" required="" type="email"/><button class="bg-nomatic-mint text-nomatic-navy px-8 py-3 rounded-lg font-bold hover:bg-white transition-colors" type="submit">Subscribe</button></form></div></div><div class="md:col-span-4 flex flex-col gap-6"><span class="font-headline-lg text-headline-lg font-bold text-nomatic-mint">Nomatic AI</span><p class="font-body-md text-white/60 max-w-xs">Engineering growth through the perfect marriage of human intelligence and AI speed.</p><p class="font-body-md text-white/40 mt-auto">© 2024 Nomatic AI. All rights reserved.</p></div><div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8"><div class="flex flex-col gap-4"><h4 class="font-bold text-white uppercase tracking-wider text-sm">Services</h4><nav class="flex flex-col gap-2"><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">SEO</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Paid Media</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Content</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Web/App Dev</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">AI Automation</a></nav></div><div class="flex flex-col gap-4"><h4 class="font-bold text-white uppercase tracking-wider text-sm">Tools</h4><nav class="flex flex-col gap-2"><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Budget Calculator</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Script Generator</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">SEO Auditor</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Tool Hub</a></nav></div><div class="flex flex-col gap-4"><h4 class="font-bold text-white uppercase tracking-wider text-sm">Company</h4><nav class="flex flex-col gap-2"><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">About</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Case Studies</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Careers</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Contact</a></nav></div><div class="flex flex-col gap-4"><h4 class="font-bold text-white uppercase tracking-wider text-sm">Legal</h4><nav class="flex flex-col gap-2"><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Privacy Policy</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Terms of Service</a><a class="text-white/60 hover:text-nomatic-mint transition-colors" href="#">Cookies</a></nav></div></div></div>
+</footer>
+<script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const icon = themeToggle.querySelector('span');
+            icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        });
+
+        window.addEventListener('load', () => {
+            const fadeElements = document.querySelectorAll('.fade-up-initial:not(.scroll-reveal)');
+            fadeElements.forEach(el => {
+                el.classList.remove('fade-up-initial');
+                el.classList.add('animate-fade-up');
+            });
+        });
+
+        const animateValue = (obj, start, end, duration, isFloat) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentVal = progress * (end - start) + start;
+                obj.innerHTML = isFloat ? currentVal.toFixed(1) : Math.floor(currentVal);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const scrollObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statElements = entry.target.querySelectorAll('.stat-number');
+                    statElements.forEach(el => {
+                        const target = parseFloat(el.getAttribute('data-target'));
+                        const isFloat = el.classList.contains('float-stat');
+                        animateValue(el, 0, target, 2000, isFloat);
+                    });
+                    
+                    if (entry.target.classList.contains('scroll-reveal')) {
+                        entry.target.classList.remove('fade-up-initial');
+                        entry.target.classList.add('animate-fade-up');
+                    }
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSections = document.querySelectorAll('#hero-stats, .bg-white .grid-cols-1.md\\:grid-cols-3, section');
+        statsSections.forEach(section => {
+            if (section) {
+                scrollObserver.observe(section);
+            }
+        });
+
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        scrollRevealElements.forEach(el => {
+            scrollObserver.observe(el);
+        });
+
+        const t1 = document.getElementById('testimonial-1');
+        const t2 = document.getElementById('testimonial-2');
+        let currentT = 1;
+
+        if (t1 && t2) {
+            setInterval(() => {
+                if (currentT === 1) {
+                    t1.classList.remove('opacity-100');
+                    t1.classList.add('opacity-0');
+                    t2.classList.remove('opacity-0');
+                    t2.classList.add('opacity-100');
+                    currentT = 2;
+                } else {
+                    t2.classList.remove('opacity-100');
+                    t2.classList.add('opacity-0');
+                    t1.classList.remove('opacity-0');
+                    t1.classList.add('opacity-100');
+                    currentT = 1;
+                }
+            }, 6000);
+        }
+    </script>
+</body></html>

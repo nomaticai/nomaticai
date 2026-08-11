@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Study: Organic Traffic Growth | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#131e1c",
+                    "primary-container": "#0c1f35",
+                    "surface": "#f9f9f9",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#b6c8e5",
+                    "tertiary": "#000605",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#a8ede3",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#d3e3ff",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-primary-fixed": "#091c32",
+                    "surface-dim": "#dadada",
+                    "background": "#f9f9f9",
+                    "tertiary-container": "#16201f",
+                    "on-tertiary-container": "#7d8886",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e2e2e2",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "inverse-surface": "#2f3131",
+                    "secondary-fixed": "#abefe6",
+                    "on-secondary-fixed": "#00201d",
+                    "on-surface-variant": "#44474d",
+                    "on-primary-container": "#7687a2",
+                    "surface-variant": "#e2e2e2",
+                    "primary": "#000511",
+                    "tertiary-fixed": "#d9e5e2",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "surface-bright": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-on-surface": "#f0f1f1",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#4e5f78",
+                    "on-background": "#1a1c1c",
+                    "surface-container-low": "#f3f3f4",
+                    "on-surface": "#1a1c1c",
+                    "secondary": "#216962",
+                    "outline-variant": "#c4c6cd",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "outline": "#74777d",
+                    "on-secondary-container": "#266d66",
+                    "on-primary-fixed-variant": "#364860"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit-sm": "8px",
+                    "unit-lg": "24px",
+                    "margin-desktop": "80px",
+                    "unit-md": "16px",
+                    "grid-columns": "12",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "unit-xs": "4px",
+                    "unit-xl": "48px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        
+        #progress-bar {
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.1s ease-out;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pull-quote {
+            transition: border-left-width 0.3s ease-in-out;
+        }
+        
+        .pull-quote:hover {
+            border-left-width: 8px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Reading Progress Bar -->
+<div class="fixed top-0 left-0 w-full h-[3px] bg-outline-variant/20 z-[100]">
+<div class="h-full bg-secondary-fixed shadow-[0_0_10px_rgba(171,239,230,0.8)]" id="progress-bar"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="bg-surface sticky top-0 z-[90] border-b border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit-md max-w-screen-2xl mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Nomatic AI</div>
+<div class="hidden md:flex gap-unit-lg items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">Case Studies</a>
+<a class="text-primary font-semibold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Insights</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+</div>
+<button class="bg-primary text-on-primary px-unit-lg py-unit-sm rounded-lg hover:opacity-80 transition-all duration-200 active:scale-95">Get Started</button>
+</div>
+</nav>
+<!-- Main Content Container -->
+<main class="max-w-screen-2xl mx-auto px-margin-mobile md:px-margin-desktop py-unit-xl">
+<!-- Blog Header -->
+<header class="max-w-4xl mx-auto text-center mb-unit-xl">
+<span class="inline-block px-3 py-1 bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm rounded-full mb-unit-md uppercase tracking-widest">Case Study</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-unit-md">How We Grew a D2C Brand's Organic Traffic 214% in 6 Months</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Implementing a high-performance semantic SEO architecture and technical schema integration for scale-stage consumer electronics.</p>
+<div class="flex items-center justify-center gap-unit-md mt-unit-xl">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex-shrink-0 overflow-hidden border-2 border-secondary-fixed">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a person named Alex Sterling, a technical SEO expert with a minimalist aesthetic, softly lit in a modern bright office environment with neutral tones and clean lines, high-end photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADvLe-9J3kG8wsOF5VF4iRFhAoOxP20661vNQPYHzV8Mm4p0uWfpFlTodh3-QaK7zlV8PoLaI6nt-3v57C_6iZk9h-IUdOhBRL53U0Fqd4nGV_7O1RZk7lRCGeKF7gveiudbdotW8EquF8tsKkdQaZXEF5XsVyhQCfva8eW4jrNkDuJGKSj-q1PFyO0WIYrwAXMTe9fnIBmCiFs8yojWjPUXPDIKjFA7w69qD7IcXDCe1R4M_HC2Otng"/>
+</div>
+<div class="text-left">
+<div class="font-semibold text-primary">Alex Sterling</div>
+<div class="text-label-sm font-label-sm text-outline flex items-center gap-2">
+                        Head of SEO <span class="w-1 h-1 rounded-full bg-outline"></span> Oct 24, 2024 <span class="w-1 h-1 rounded-full bg-outline"></span> 8 min read
+                    </div>
+</div>
+</div>
+</header>
+<!-- Hero Image -->
+<div class="w-full h-[614px] rounded-xl overflow-hidden mb-unit-xl shadow-xl">
+<img class="w-full h-full object-cover" data-alt="A high-fidelity technical data visualization representing explosive growth in organic traffic. Abstract 3D line charts and glowing data nodes in a sophisticated palette of deep navy and vibrant mint greens. The lighting is focused and professional, echoing a high-end tech brand aesthetic like Linear or Vercel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuFV7j_MnvaIkSkqT_P1SoSbO6qyT-P7um2N_FcFP9Kht1GGR9lkaZkGcjP_Dqste_ONjuoyIIBTBORNB7hA-V5yih8uFMcHstlIHm_mSfFBiFYBEN9rbbUeu2lq-qWjRfATw4yexzRFglYi-aCVjrsjzy3KRtK_oFUpBjLeKxC2YOiyA_DirfREyLGi96L8hi5Xlk-jhcyhhqsVVvfT_yss01vWf3STbiRC96GcMIxQl5vEcxDq-Q0w"/>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Side Navigation Shell (Desktop Only) -->
+<aside class="hidden lg:block col-span-3">
+<div class="sticky top-unit-xl h-fit flex flex-col gap-unit-md w-64">
+<div class="mb-unit-sm">
+<h4 class="font-headline-lg text-headline-lg text-primary mb-1">Table of Contents</h4>
+<p class="text-label-sm font-label-sm text-outline uppercase tracking-wider">Blog Navigation</p>
+</div>
+<nav class="flex flex-col gap-unit-md">
+<a class="nav-item text-primary font-bold border-l-2 border-primary pl-4 hover:translate-x-1 transition-all" href="#introduction">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Introduction</span>
+</a>
+<a class="nav-item text-outline pl-4 hover:text-on-surface hover:translate-x-1 transition-all" href="#technical-framework">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Technical Framework</span>
+</a>
+<a class="nav-item text-outline pl-4 hover:text-on-surface hover:translate-x-1 transition-all" href="#market-impact">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Market Impact</span>
+</a>
+<a class="nav-item text-outline pl-4 hover:text-on-surface hover:translate-x-1 transition-all" href="#conclusion">
+<span class="text-label-sm font-label-sm uppercase tracking-wider">Conclusion</span>
+</a>
+</nav>
+<!-- Sidebar CTA Card -->
+<div class="mt-unit-xl p-unit-md bg-secondary-container/20 border border-secondary-fixed rounded-xl shadow-sm">
+<p class="font-semibold text-primary mb-unit-md">Want results like this?</p>
+<p class="text-body-md mb-unit-lg text-on-surface-variant">Get a deep-dive audit of your brand's organic performance from our specialists.</p>
+<button class="w-full bg-primary text-on-primary py-2 rounded font-medium hover:opacity-90 transition-opacity">Schedule Audit</button>
+</div>
+</div>
+</aside>
+<!-- Main Body Content -->
+<article class="col-span-12 lg:col-span-8 lg:col-start-5 space-y-unit-lg text-on-surface-variant leading-relaxed">
+<section class="scroll-mt-32 reveal" id="introduction">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-unit-md">The Challenge: Breaking a Plateau</h2>
+<p class="text-body-lg font-body-lg mb-unit-md">
+                        In the competitive Direct-to-Consumer (D2C) landscape, growth often hits a structural ceiling. Our client, a high-growth audio equipment brand, saw their organic traffic stagnate despite a steady content output. The issue wasn't the quality of the content, but the <strong>semantic infrastructure</strong> supporting it.
+                    </p>
+<p class="text-body-lg font-body-lg">
+                        Traditional SEO tactics focus on keywords; our approach focuses on entities. By restructuring their data models to better reflect user intent, we paved the way for a 214% surge in high-intent traffic within two quarters.
+                    </p>
+</section>
+<blockquote class="pull-quote border-l-4 border-secondary-fixed bg-secondary-fixed/10 p-unit-lg rounded-r-xl italic reveal">
+<p class="text-headline-lg font-headline-lg text-primary leading-snug">
+                        "Precision in SEO isn't just about what you say, it's about how clearly the search engine understands your structural relationships."
+                    </p>
+<cite class="block mt-unit-sm font-label-sm text-label-sm text-secondary not-italic">— Alex Sterling, Head of SEO</cite>
+</blockquote>
+<section class="scroll-mt-32 reveal" id="technical-framework">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-unit-md">Phase 1: Technical Framework Rebuild</h2>
+<p class="text-body-lg font-body-lg mb-unit-md">
+                        We began by auditing the site’s crawl efficiency. With over 2,000 SKUs, the crawl budget was being wasted on low-value pagination and duplicate variant pages.
+                    </p>
+<h3 class="text-xl font-bold text-primary mb-unit-sm">1. JSON-LD Entity Injection</h3>
+<p class="text-body-md font-body-md mb-unit-md">
+                        We moved beyond standard breadcrumb schema to implement a complex nested entity map. This allowed Google to understand the relationship between "noise-canceling headphones," "professional studio gear," and the client's specific sub-brand lines.
+                    </p>
+<figure class="my-unit-xl reveal">
+<div class="rounded-xl overflow-hidden border border-outline-variant/30 shadow-lg">
+<img class="w-full h-auto" data-alt="A clean, minimalist UI screenshot of a technical SEO dashboard showing a spider graph of keyword relationships and entity clusters. The interface is light-mode with thin borders, subtle shadows, and a sophisticated color palette of light grays and mint accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANJJJVa_1BJNmbABZLRgLVoSW0qJfNqWfz1Nv-rOJqAlQ-rLUDwtuZTotiYzODbsY6lEuPV68tzwePSJpzpRALe8DVA7d8cZANlFq_N8LR3kUwGNHGm5Lvktx1bYGnvsqQd1gWggi0ECIZEcW2Sxonyt-q9c3-HsQ0LMy-CdNitKGJmjJKyWzdw6FAGuX7rLMPpheQt9XCm1_VyHsfeQnqCMPehC0ReyVTv--qvR_LtOXVle3oangoRQ"/>
+</div>
+<figcaption class="text-center text-label-sm font-label-sm text-outline mt-unit-sm italic">Our proprietary entity mapping dashboard during the initial audit phase.</figcaption>
+</figure>
+<h3 class="text-xl font-bold text-primary mb-unit-sm">2. Core Web Vitals Optimization</h3>
+<p class="text-body-md font-body-md">
+                        Speed is a table stake. We optimized the React-based frontend to achieve a Largest Contentful Paint (LCP) of 0.8s, ensuring that technical friction never stood in the way of rankings.
+                    </p>
+</section>
+<section class="scroll-mt-32 reveal" id="market-impact">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-unit-md">Market Impact &amp; Scalability</h2>
+<p class="text-body-lg font-body-lg mb-unit-md">
+                        The results were immediate. Within 90 days, we saw a 45% increase in top-of-funnel rankings. By month 6, the compounded effect of technical precision and semantic relevance resulted in:
+                    </p>
+<ul class="grid grid-cols-1 md:grid-cols-2 gap-unit-md list-none p-0">
+<li class="p-unit-md bg-surface-container-low rounded-lg border border-outline-variant/10">
+<span class="block text-3xl font-bold text-secondary">+214%</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Organic Traffic Growth</span>
+</li>
+<li class="p-unit-md bg-surface-container-low rounded-lg border border-outline-variant/10">
+<span class="block text-3xl font-bold text-secondary">1.2s</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Avg. LCP Improvement</span>
+</li>
+<li class="p-unit-md bg-surface-container-low rounded-lg border border-outline-variant/10">
+<span class="block text-3xl font-bold text-secondary">82%</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">Search Intent Accuracy</span>
+</li>
+<li class="p-unit-md bg-surface-container-low rounded-lg border border-outline-variant/10">
+<span class="block text-3xl font-bold text-secondary">310%</span>
+<span class="text-label-sm font-label-sm uppercase tracking-wider text-outline">ROI on SEO Spend</span>
+</li>
+</ul>
+</section>
+<section class="scroll-mt-32 reveal" id="conclusion">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-unit-md">Final Thoughts</h2>
+<p class="text-body-lg font-body-lg">
+                        SEO is no longer a marketing task; it is a technical data architecture task. Brands that treat their web presence as a structured data set will continue to outperform those who treat it as a collection of pages.
+                    </p>
+</section>
+<!-- Social Share -->
+<div class="pt-unit-xl border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-unit-md">
+<div class="flex items-center gap-unit-md">
+<span class="text-label-sm font-label-sm uppercase text-outline">Share this insight</span>
+<div class="flex gap-unit-sm">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined">share</span></button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all"><span class="material-symbols-outlined">alternate_email</span></button>
+</div>
+</div>
+<div class="flex gap-unit-sm">
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm text-on-surface-variant">#SEO</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm text-on-surface-variant">#D2C</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-label-sm font-label-sm text-on-surface-variant">#CaseStudy</span>
+</div>
+</div>
+<!-- Author Bio Card -->
+<div class="mt-unit-xl p-unit-lg bg-primary-container text-on-primary-container rounded-2xl flex flex-col md:flex-row gap-unit-lg items-center">
+<div class="w-24 h-24 rounded-full bg-surface-container-highest flex-shrink-0 overflow-hidden border-4 border-on-primary-container/10">
+<img class="w-full h-full object-cover" data-alt="Alex Sterling portrait in black and white, professional, technical visionary style, minimalist studio background, high contrast lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9iVxySwNIP6tTht9zJZEtNzPmHTBJrrBShcVTt7bsAr9ksrL88bsBU1TgGF5v_PSq_hdMOhn96hO9tp-Z-ndisn3FLnLrf0IFgCF7-IeBt_i_e8YlFiHS5A0wpN7vO5gPVFWjHlzWG60QJjTARgZwXFUQuW2jC9AMpl5JQPZuTTwMcWJMNkODhDJBXiXC7V3GnvRySXw6X6BlYncuyiPRtHGgVIFmSBSv19KB7N0hEaEp1MHHS0bv2w"/>
+</div>
+<div>
+<h4 class="text-xl font-bold text-white mb-2">About Alex Sterling</h4>
+<p class="text-on-primary-container/80 text-body-md mb-unit-md">Alex leads the Technical SEO team at Nomatic AI. With a background in computer science and digital psychology, he specializes in architectural SEO for high-growth technical enterprises.</p>
+<a class="text-secondary-fixed font-semibold hover:underline flex items-center gap-1" href="#">View all posts <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</article>
+</div>
+<!-- Related Content Section -->
+<section class="mt-unit-xl py-unit-xl border-t border-outline-variant/20">
+<h3 class="text-headline-lg font-headline-lg text-primary mb-unit-xl">Related Insights</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Related Card 1 -->
+<div class="reveal flex flex-col gap-unit-md group cursor-pointer">
+<div class="aspect-video rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic digital graphic representing technical architecture and scale, clean minimalist tech aesthetic with navy and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7hAoETQ7gHiFUJ2GEeiVgRFJEQLY1k6bp-KevAVK2oc8UbFrlwMyKamnqBfTgJNWLhwBbGSUo2prH7BKRMZXlbT6Ch_yZa5yQ0XvxP2Yc8NX2nWM5A_m285UVqKDTC3COe26GPZgw01AxJQVx3y5WbbdFak_jFAQ8_rTwY-CAIsQtsSZo7YcHSKtFizP4I76vqDpwpoZmirTjSlMNc722OUG-QyPGa4qY97vhPWMZNUytW_m2dfhBXA"/>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Technical Guide</span>
+<h4 class="text-xl font-bold text-primary mt-2 group-hover:text-secondary transition-colors">The Future of Semantic Entity Mapping in 2025</h4>
+<p class="text-body-md text-on-surface-variant mt-2 line-clamp-2">How AI search engines are redefining the way web content is crawled and indexed.</p>
+</div>
+</div>
+<!-- Related Card 2 -->
+<div class="reveal flex flex-col gap-unit-md group cursor-pointer" style="transition-delay: 100ms;">
+<div class="aspect-video rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract visualization of high performance metrics, glowing thin lines and graphs against a light mint background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZgjTJW610EeWhKUrwLXAK6vMOkXK4CEbJ42CflU9tQ0rmfROXV2H1mN4oBkv3bmD-Ep0qFFoAkrjr6k8tmysBcbKyBk8aAcLV7a9BEj9SjKTGt6855FyFbSjd5Q8fEaoMQakw2yp_pqeGVivSStXxHRfksP_rr3DAubSlduL3m9pzmrSM4PMk9TYWQCQulwsfsaSJVrNHVGnTxhqoXXKCJGwV6Yo9VvsML6nFxUfgsJaKHqpiQxWG8Q"/>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Case Study</span>
+<h4 class="text-xl font-bold text-primary mt-2 group-hover:text-secondary transition-colors">Optimizing Core Web Vitals for Headless Shopify</h4>
+<p class="text-body-md text-on-surface-variant mt-2 line-clamp-2">How a custom frontend increased conversion rates by 18% for a luxury retailer.</p>
+</div>
+</div>
+<!-- Related Card 3 -->
+<div class="reveal flex flex-col gap-unit-md group cursor-pointer" style="transition-delay: 200ms;">
+<div class="aspect-video rounded-xl overflow-hidden shadow-sm relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist design workspace with high-end tech gear, clean and productive atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6qXYblavKUJ1gXe11w9asVuzjJb0I9KWfnK_ByPr7IGlcvr1t9HOr3zrfysvxZ7SyPGnMRESuexMjncQtJn6I3MB_ZJ9H6QaS_IE6A9qyuZ2iF-nQqeNYVobbNlonilBa5DE78gvGGSWBKYume7wCrIqr4pWJi2v_MbTxhbirhZO_Qxq7y8aZ5-ZSMG0zfdpqE9J4utC_z02NZR0mUBLcfqYsEW1D59uCFQmcxqZRZx87aJ6G2_6Dyw"/>
+</div>
+<div>
+<span class="text-label-sm font-label-sm text-secondary uppercase tracking-widest">Agency Update</span>
+<h4 class="text-xl font-bold text-primary mt-2 group-hover:text-secondary transition-colors">Nomatic AI Wins "Best Tech SEO Agency" 2024</h4>
+<p class="text-body-md text-on-surface-variant mt-2 line-clamp-2">Recognizing our commitment to technical excellence and client growth.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary w-full rounded-none">
+<div class="grid grid-cols-12 gap-gutter px-margin-desktop py-unit-xl w-full max-w-screen-2xl mx-auto">
+<div class="col-span-12 md:col-span-4 mb-unit-lg md:mb-0">
+<div class="font-headline-lg text-headline-lg text-on-tertiary font-bold mb-4">Nomatic AI</div>
+<p class="text-on-tertiary-fixed-variant max-w-xs">© 2024 Nomatic AI. Precision Marketing for Technical Leaders.</p>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h5 class="font-bold mb-4 uppercase text-label-sm tracking-widest text-secondary-fixed">Company</h5>
+<div class="flex flex-col gap-2">
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary transition-colors" href="#">Services</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h5 class="font-bold mb-4 uppercase text-label-sm tracking-widest text-secondary-fixed">Resources</h5>
+<div class="flex flex-col gap-2">
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary transition-colors" href="#">API Docs</a>
+<a class="text-on-tertiary-fixed-variant hover:text-on-tertiary transition-colors" href="#">Contact</a>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 mt-unit-lg md:mt-0">
+<h5 class="font-bold mb-4 uppercase text-label-sm tracking-widest text-secondary-fixed">Stay Technical</h5>
+<div class="flex">
+<input class="bg-tertiary-container border-none text-on-tertiary px-4 py-2 rounded-l-lg w-full focus:ring-1 focus:ring-secondary-fixed outline-none" placeholder="Email" type="email"/>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-6 py-2 rounded-r-lg font-bold">Join</button>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Reading Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 1;
+            document.getElementById("progress-bar").style.transform = "scaleX(" + scrolled + ")";
+            
+            // Handle Scroll Reveal
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                const revealPoint = 150;
+                if (revealTop < window.innerHeight - revealPoint) {
+                    reveal.classList.add('active');
+                }
+            });
+
+            // Table of Contents Highlighting
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('text-primary', 'font-bold', 'border-l-2', 'border-primary');
+                item.classList.add('text-outline');
+                if (item.getAttribute('href').substring(1) === current) {
+                    item.classList.remove('text-outline');
+                    item.classList.add('text-primary', 'font-bold', 'border-l-2', 'border-primary');
+                }
+            });
+        };
+
+        // Smooth scroll for nav items
+        document.querySelectorAll('.nav-item').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Initial trigger for reveal elements
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body></html>

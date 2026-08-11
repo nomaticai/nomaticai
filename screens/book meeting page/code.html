@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book a Meeting | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#d9e5e2",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "surface-container-high": "#e8e8e8",
+                    "on-primary-fixed-variant": "#364860",
+                    "surface-tint": "#4e5f78",
+                    "inverse-primary": "#b6c8e5",
+                    "primary-container": "#0c1f35",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary-fixed": "#d3e3ff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "primary": "#000511",
+                    "on-tertiary-container": "#7d8886",
+                    "on-surface": "#1a1c1c",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#abefe6",
+                    "outline": "#74777d",
+                    "on-primary-fixed": "#091c32",
+                    "on-secondary-container": "#266d66",
+                    "outline-variant": "#c4c6cd",
+                    "on-primary-container": "#7687a2",
+                    "tertiary": "#000605",
+                    "surface-variant": "#e2e2e2",
+                    "surface-dim": "#dadada",
+                    "background": "#f9f9f9",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f3f3f4",
+                    "surface-container": "#eeeeee",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#44474d",
+                    "surface-bright": "#f9f9f9",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1a1c1c",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#2f3131",
+                    "secondary": "#216962",
+                    "tertiary-container": "#16201f",
+                    "secondary-container": "#a8ede3",
+                    "surface": "#f9f9f9",
+                    "on-tertiary-fixed": "#131e1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "unit-md": "16px",
+                    "margin-desktop": "80px",
+                    "unit-sm": "8px",
+                    "grid-columns": "12",
+                    "unit-xs": "4px",
+                    "unit-lg": "24px",
+                    "unit-xl": "48px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mint-soft { background-color: #EAF6F3; }
+        .text-navy { color: #0C1F35; }
+        .border-navy-10 { border-color: rgba(12, 31, 53, 0.1); }
+        .shadow-custom { shadow: 0 4px 20px rgba(12,31,53,0.06); }
+        
+        .transition-all-custom { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scale-active:active { transform: scale(0.98); }
+        
+        .fade-slide-up {
+            animation: fadeSlideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calendar-day-active {
+            background-color: #0C1F35;
+            color: white;
+        }
+        .time-pill-selected {
+            background-color: #abefe6;
+            border-color: #216962;
+            color: #00201d;
+        }
+
+        /* Testimonial scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop py-unit-md max-w-[1440px] mx-auto">
+<div class="flex items-center gap-unit-sm">
+<img alt="Nomatic Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBICyQQcsJ46rnFeEg3TGPfb6P-FVOw1N8AIsP45VTw05RRH1EMOlt5enNC9n-JuW-HbzAH0giIATvuWzVATBeYDn3rmERZ4GzNH65LwG043O9sgEzzVYMsq30Q0E6d3harFHx4JWY3llMlmd56SuXubi1q5vPD3W51OI-1BeTCERei4dMGvL2Rog00vapB-t8GZ7djxIX_F-pAtKNY3vXBCGCUN0V6-eUxivxxrMaGJmCnf9VEgca_d5Q8OOURRFfVgAw"/>
+<span class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed tracking-tight">Nomatic</span>
+</div>
+<div class="hidden md:flex items-center gap-unit-xl">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Platform</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Solutions</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Case Studies</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-unit-md">
+<button class="hidden md:block font-body-md text-on-surface-variant hover:text-primary px-unit-md py-unit-sm transition-all duration-200">Login</button>
+<button class="bg-primary-container text-on-primary-container px-unit-lg py-unit-sm rounded hover:opacity-90 transition-all scale-active font-semibold">Get Started</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-[1440px] mx-auto px-margin-desktop py-unit-xl md:py-32">
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Column (40%) -->
+<div class="col-span-12 md:col-span-5 flex flex-col gap-unit-lg pr-0 md:pr-12">
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight font-bold">
+                    Let's talk about your growth
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    30 minutes, no pitch deck — just your goals and whether we're a fit.
+                </p>
+<ul class="space-y-4 my-4">
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+</div>
+<span class="font-body-md text-on-surface font-medium">Technical Audit</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+</div>
+<span class="font-body-md text-on-surface font-medium">Growth Strategy</span>
+</li>
+<li class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-secondary">check</span>
+</div>
+<span class="font-body-md text-on-surface font-medium">AI Implementation Roadmap</span>
+</li>
+</ul>
+<div class="pt-8 border-t border-outline-variant/30 mt-4">
+<p class="text-label-sm font-label-sm uppercase tracking-widest text-outline mb-4">Trusted Presence</p>
+<div class="flex flex-wrap items-center gap-6 opacity-60">
+<p class="text-body-md font-semibold text-primary">25+ clients</p>
+<div class="h-1 w-1 rounded-full bg-outline-variant"></div>
+<p class="text-body-md font-semibold text-primary">4 countries</p>
+</div>
+<div class="flex gap-8 mt-6 grayscale opacity-40">
+<img class="h-6 w-auto" data-alt="A clean, minimalist logo of a modern tech enterprise company, monochromatic charcoal grey, high resolution vector style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJZVSL1UXbmDKk9KWUGL1rXIDMJs4kwEfysjhq_T3fYJ4DEweoJo0qmF_5_cR9s_DZlksIyPQzSpNEEqQdZcdmch3_IC1UuaiDz15WJKwOARWDY3bHE8No7js9lhNCcMCmM8OtojlZRArvwr8ATHMtUed-Pz4sB8sEWvr5rxQ1HgxBy7QKu7IM0R70c6JzhToGYCOTXC-wJAmo2MhuyYU-_aPzOJhQSHJsLLFBcG7oYhUWPo4wPKLNAA"/>
+<img class="h-6 w-auto" data-alt="A geometric abstract logo for a global logistics firm, sophisticated line art, monochromatic charcoal grey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP2yCRhLAheaEItFf1rCOMiD98JUWobeZzBfOCMbT-GHRtA-GgYQjYEEuGm36MHBHUwxNmG7dqUMjxtqhtqhn8QKrPZsD5OBHSIAc-FUQNVkSd7e967buyPfij-ticEIQcvpArzLkGkUYanEXtC6uTOjBtvzVUtN4kIElstsc-5yIt5Ah_7Z6dK-LTTxBPuTy8g4SV4Gw2xiZ6ChOoOF9ayxE8QvLdC6njCJn_XZwQ6cDofSDCKeC5VQ"/>
+<img class="h-6 w-auto" data-alt="A sleek sans-serif typography logo for a high-growth fintech startup, charcoal grey on a transparent background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAro7zEI8KRCLn5A0iu2Fbdlb6z6zDYgI0cHCGRGd8XnjMonZOvkNXzxqlyvM9-NAcaaj15IELiQTBSkP4kINa65EEHufN3tFLWHN-n1Z6eOo6xU0mD3uhLYZcs_KAnLOZ-KBd1658Nk3du3sguAMvMjP1G1CfyWENOQqI1gWYPbBU_wCMGKxU1bShh1B3jEuMuZ1M4whZLbWNxxp-dFHnYQB2rgMwpT4w3FXhRfxXuxejwCEmqb8I5qw"/>
+</div>
+</div>
+</div>
+<!-- Right Column (60%) -->
+<div class="col-span-12 md:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_rgba(12,31,53,0.08)] border border-outline-variant/30 overflow-hidden min-h-[580px] flex flex-col transition-all duration-500">
+<!-- Calendar Header -->
+<div class="p-unit-lg border-b border-outline-variant/30 bg-surface-container-low flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-[20px] font-bold text-primary">Discovery Call</h3>
+<p class="text-label-sm font-label-sm text-outline">30 min • Video Call</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Step Container -->
+<div class="relative flex-1 overflow-hidden">
+<!-- Step 1: Selection -->
+<div class="flex flex-col md:flex-row h-full transition-all duration-500 transform" id="step-selection">
+<!-- Date Picker Mockup -->
+<div class="w-full md:w-1/2 p-unit-lg border-r border-outline-variant/30">
+<p class="font-body-md font-semibold text-primary mb-6">Select Date</p>
+<div class="grid grid-cols-7 gap-2 text-center text-label-sm mb-4 text-outline font-medium">
+<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+</div>
+<div class="grid grid-cols-7 gap-2">
+<div class="py-2 text-outline-variant">28</div>
+<div class="py-2 text-outline-variant">29</div>
+<div class="py-2 text-outline-variant">30</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">1</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">2</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">3</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">4</div>
+<!-- Selected state example -->
+<div class="py-2 calendar-day-active rounded shadow-sm font-bold" onclick="selectDate(this)">5</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">6</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">7</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">8</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">9</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">10</div>
+<div class="py-2 hover:bg-secondary-container cursor-pointer rounded transition-all font-medium" onclick="selectDate(this)">11</div>
+</div>
+</div>
+<!-- Time Slot Selection -->
+<div class="w-full md:w-1/2 p-unit-lg bg-surface-container-lowest" id="time-slots">
+<p class="font-body-md font-semibold text-primary mb-6">Available Time Slots</p>
+<div class="space-y-3 max-h-[350px] overflow-y-auto pr-2 custom-scrollbar">
+<button class="w-full py-3 px-4 border border-outline-variant hover:border-secondary hover:bg-secondary-container/30 rounded-lg text-primary font-medium transition-all-custom text-left flex justify-between items-center group" onclick="selectSlot('9:00 AM')">
+                                        9:00 AM
+                                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-4 border border-outline-variant hover:border-secondary hover:bg-secondary-container/30 rounded-lg text-primary font-medium transition-all-custom text-left flex justify-between items-center group" onclick="selectSlot('10:30 AM')">
+                                        10:30 AM
+                                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-4 border border-outline-variant hover:border-secondary hover:bg-secondary-container/30 rounded-lg text-primary font-medium transition-all-custom text-left flex justify-between items-center group" onclick="selectSlot('1:00 PM')">
+                                        1:00 PM
+                                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-4 border border-outline-variant hover:border-secondary hover:bg-secondary-container/30 rounded-lg text-primary font-medium transition-all-custom text-left flex justify-between items-center group" onclick="selectSlot('3:30 PM')">
+                                        3:30 PM
+                                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="w-full py-3 px-4 border border-outline-variant hover:border-secondary hover:bg-secondary-container/30 rounded-lg text-primary font-medium transition-all-custom text-left flex justify-between items-center group" onclick="selectSlot('4:00 PM')">
+                                        4:00 PM
+                                        <span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Step 2: Confirmation (Initially Hidden) -->
+<div class="absolute inset-0 translate-x-full bg-surface-container-lowest transition-all duration-500 p-unit-lg flex flex-col" id="step-confirmation">
+<button class="flex items-center gap-2 text-label-sm text-outline hover:text-primary mb-8 group" onclick="goBack()">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                                Change date or time
+                            </button>
+<h4 class="font-headline-lg text-headline-lg text-primary font-bold mb-2">Confirm Your Meeting</h4>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-md mb-8">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span id="display-date">October 5th, 2024</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span id="display-time">10:30 AM</span>
+</div>
+</div>
+<form class="space-y-6 flex-1" onsubmit="handleSubmit(event)">
+<div class="space-y-2">
+<label class="block text-label-sm font-semibold text-primary uppercase">Full Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all outline-none" placeholder="Jane Doe" required="" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-semibold text-primary uppercase">Business Email</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all outline-none" placeholder="jane@company.com" required="" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="block text-label-sm font-semibold text-primary uppercase">Anything we should know?</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 focus:ring-2 focus:ring-secondary-container focus:border-secondary transition-all outline-none" placeholder="Briefly describe your goals..." rows="3"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold hover:shadow-lg transition-all transform scale-active" type="submit">
+                                    Confirm Booking
+                                </button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Trust Strip -->
+<section class="bg-mint-soft py-unit-xl">
+<div class="max-w-[1440px] mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="reveal bg-surface-container-lowest p-unit-lg rounded-lg border border-outline-variant/20 shadow-sm hover:shadow-md transition-all">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"Nomatic transformed our pipeline in 90 days. Their AI implementation was seamless."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+<div>
+<p class="font-body-md font-bold text-primary">Alex Chen</p>
+<p class="text-label-sm text-outline">CEO, Lumina</p>
+</div>
+</div>
+</div>
+<div class="reveal bg-surface-container-lowest p-unit-lg rounded-lg border border-outline-variant/20 shadow-sm hover:shadow-md transition-all" style="transition-delay: 0.2s;">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"The technical audit saved us 6 months of redundant engineering work. Precision matters."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+<div>
+<p class="font-body-md font-bold text-primary">Sarah Miller</p>
+<p class="text-label-sm text-outline">CTO, DataStream</p>
+</div>
+</div>
+</div>
+<div class="reveal bg-surface-container-lowest p-unit-lg rounded-lg border border-outline-variant/20 shadow-sm hover:shadow-md transition-all" style="transition-delay: 0.4s;">
+<div class="flex gap-1 text-secondary mb-4">
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-on-surface-variant italic mb-4">"No pitch deck, just results. Our growth strategy session was the most productive 30 mins this year."</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant"></div>
+<div>
+<p class="font-body-md font-bold text-primary">Marcus Thorne</p>
+<p class="text-label-sm text-outline">Founder, Velocity AI</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-unit-xl bg-primary dark:bg-tertiary-container mt-unit-xl">
+<div class="grid grid-cols-12 gap-gutter px-margin-desktop max-w-[1440px] mx-auto items-start">
+<div class="col-span-12 md:col-span-4 mb-unit-lg md:mb-0">
+<div class="flex items-center gap-2 mb-6">
+<img alt="Nomatic Logo" class="h-8 w-auto invert brightness-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxnD456EfxbZrYAkerIDhgShtO5wY2tId9YcuAcMwP5ncY8coDjSO2HHaAaC-3w7C-74-jNuKV1waKL-tq4maR7P3O0oGTK_iDz_113hRn3pqK9BQtnECUGLoVuAWgHyzScC13oVC6JPHaVYRS_LrlQIdS_Wu4-ctt2Bv0zqDh-tkwltUbl02N2XR4kFmLeZmsWro2EsnawLzDosa4vE6MfQeCR4sQ0Ky7OuEBKf84IX6ZXvQkZ_A8K-HhoIoemT3Aa44"/>
+<span class="font-headline-lg text-headline-lg text-surface-bright font-bold">Nomatic</span>
+</div>
+<p class="text-on-primary-container dark:text-on-tertiary-container max-w-xs font-body-md">
+                    Engineering marketing precision through high-end AI strategy and technical excellence.
+                </p>
+</div>
+<div class="col-span-6 md:col-span-2 flex flex-col gap-4">
+<h5 class="text-surface-bright font-bold font-body-md uppercase tracking-wider text-[14px]">Product</h5>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Features</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Integrations</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Pricing</a>
+</div>
+<div class="col-span-6 md:col-span-2 flex flex-col gap-4">
+<h5 class="text-surface-bright font-bold font-body-md uppercase tracking-wider text-[14px]">Company</h5>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">About</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Careers</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Contact</a>
+</div>
+<div class="col-span-6 md:col-span-2 flex flex-col gap-4">
+<h5 class="text-surface-bright font-bold font-body-md uppercase tracking-wider text-[14px]">Legal</h5>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-on-primary-container hover:text-secondary-fixed transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+</div>
+<div class="col-span-12 mt-12 pt-8 border-t border-surface-variant/10 flex justify-between items-center">
+<p class="text-on-primary-container text-label-sm">© 2024 Nomatic AI. Engineering marketing precision.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-surface-bright opacity-60 cursor-pointer hover:opacity-100 transition-opacity">language</span>
+<span class="material-symbols-outlined text-surface-bright opacity-60 cursor-pointer hover:opacity-100 transition-opacity">public</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        function selectDate(el) {
+            // Remove active class from all days
+            document.querySelectorAll('.calendar-day-active').forEach(day => {
+                day.classList.remove('calendar-day-active', 'shadow-sm', 'font-bold');
+                day.classList.add('hover:bg-secondary-container', 'cursor-pointer', 'font-medium');
+            });
+            
+            // Add active class to clicked day
+            el.classList.add('calendar-day-active', 'shadow-sm', 'font-bold');
+            el.classList.remove('hover:bg-secondary-container', 'cursor-pointer', 'font-medium');
+
+            // Animation for time slots
+            const timeSlotContainer = document.getElementById('time-slots');
+            timeSlotContainer.classList.remove('fade-slide-up');
+            void timeSlotContainer.offsetWidth; // trigger reflow
+            timeSlotContainer.classList.add('fade-slide-up');
+        }
+
+        function selectSlot(time) {
+            document.getElementById('display-time').innerText = time;
+            document.getElementById('step-selection').classList.add('-translate-x-full');
+            document.getElementById('step-confirmation').classList.remove('translate-x-full');
+        }
+
+        function goBack() {
+            document.getElementById('step-selection').classList.remove('-translate-x-full');
+            document.getElementById('step-confirmation').classList.add('translate-x-full');
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Booking request received! We will send a confirmation email shortly.');
+        }
+
+        // Scroll Reveal logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Run once on load
+        reveal();
+    </script>
+</body></html>

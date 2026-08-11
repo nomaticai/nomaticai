@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina SaaS Case Study | Nomatic AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-draw {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 3s ease-out forwards;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .sticky-cta {
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sticky-cta.visible {
+            transform: translateX(0);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#000511",
+                        "secondary": "#216962",
+                        "on-tertiary-container": "#7d8886",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9f9",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-container": "#266d66",
+                        "surface-dim": "#dadada",
+                        "inverse-primary": "#b6c8e5",
+                        "primary-fixed-dim": "#b6c8e5",
+                        "on-tertiary-fixed": "#131e1c",
+                        "tertiary": "#000605",
+                        "tertiary-fixed-dim": "#bdc9c6",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed": "#abefe6",
+                        "primary-container": "#0c1f35",
+                        "outline-variant": "#c4c6cd",
+                        "surface-tint": "#4e5f78",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-low": "#f3f3f4",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed": "#091c32",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#a8ede3",
+                        "surface-container": "#eeeeee",
+                        "on-primary-fixed-variant": "#364860",
+                        "primary-fixed": "#d3e3ff",
+                        "tertiary-container": "#16201f",
+                        "outline": "#74777d",
+                        "on-surface-variant": "#44474d",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "on-background": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#8fd3ca",
+                        "on-primary-container": "#7687a2",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d9e5e2",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-tertiary-fixed-variant": "#3e4947",
+                        "on-surface": "#1a1c1c",
+                        "on-secondary-fixed": "#00201d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-xs": "4px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit-lg": "24px",
+                        "margin-desktop": "80px",
+                        "unit-sm": "8px",
+                        "unit-xl": "48px",
+                        "unit-md": "16px",
+                        "grid-columns": "12"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Geist"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant/10 shadow-sm" id="top-nav">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-screen-2xl mx-auto">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">Nomatic AI</span>
+<div class="hidden md:flex items-center gap-unit-xl">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="font-body-md text-body-md text-secondary font-semibold border-b-2 border-secondary pb-1" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Process</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<button class="bg-primary text-on-primary px-unit-lg py-unit-sm rounded hover:opacity-90 transition-all scale-95 active:scale-90">Let's Talk</button>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<header class="pt-unit-xl pb-unit-xl px-margin-desktop max-w-screen-2xl mx-auto reveal active" id="hero">
+<div class="max-w-4xl">
+<span class="inline-block py-1 px-3 bg-secondary-container text-on-secondary-container text-label-sm font-label-sm rounded-full mb-unit-md tracking-widest uppercase">Enterprise B2B SaaS</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mt-unit-sm mb-unit-lg">Lumina SaaS: Scaling Performance Marketing</h1>
+<div class="flex items-baseline gap-unit-md">
+<p class="font-display-lg text-display-lg text-primary">3.2x ROAS</p>
+<span class="text-secondary font-headline-lg text-headline-lg">in 90 Days</span>
+</div>
+</div>
+</header>
+<!-- Quick Stats Row -->
+<section class="py-unit-xl px-margin-desktop max-w-screen-2xl mx-auto reveal">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] border border-outline-variant/10">
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider mb-unit-sm">Efficiency</p>
+<h3 class="text-primary font-headline-lg text-headline-lg">42% Decrease</h3>
+<p class="text-on-surface-variant mt-1">in CPA</p>
+</div>
+<div class="bg-surface-container-lowest p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] border border-outline-variant/10">
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider mb-unit-sm">Growth</p>
+<h3 class="text-primary font-headline-lg text-headline-lg">+156%</h3>
+<p class="text-on-surface-variant mt-1">Lead Volume</p>
+</div>
+<div class="bg-surface-container-lowest p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] border border-outline-variant/10">
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider mb-unit-sm">Optimization</p>
+<h3 class="text-primary font-headline-lg text-headline-lg">$12.4k</h3>
+<p class="text-on-surface-variant mt-1">Monthly Savings</p>
+</div>
+<div class="bg-surface-container-lowest p-unit-lg rounded-xl shadow-[0_4px_20px_rgba(12,31,53,0.06)] border border-outline-variant/10">
+<p class="text-on-surface-variant text-label-sm font-label-sm uppercase tracking-wider mb-unit-sm">Precision</p>
+<h3 class="text-primary font-headline-lg text-headline-lg">98.2%</h3>
+<p class="text-on-surface-variant mt-1">Lead Quality Score</p>
+</div>
+</div>
+</section>
+<!-- The Challenge Section -->
+<section class="py-unit-xl px-margin-desktop max-w-screen-2xl mx-auto reveal">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-lg">The Challenge</h2>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+                        Lumina SaaS faced a critical bottleneck in their global expansion strategy. Despite significant ad spend, their customer acquisition costs (CAC) remained unsustainably high. Fragmented tracking across EMEA, APAC, and North American markets led to duplicated attribution and data silos, making it nearly impossible for the marketing team to optimize creative spend or predict lead quality before handoff to Sales.
+                    </p>
+</div>
+<div class="md:col-start-7 md:col-span-6">
+<div class="relative rounded-xl overflow-hidden shadow-2xl h-[400px]">
+<img class="w-full h-full object-cover" data-alt="A sophisticated, high-tech digital workspace with multiple ultra-wide monitors displaying complex data visualizations, heatmaps, and global market connectivity charts. The aesthetic is modern and professional, with a cool-toned lighting scheme. The atmosphere is focused and analytical, emphasizing data-driven decision making and technological precision in a premium corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJozpAzZBMtdbuvvOQ9vzkuHuVEyZGOaipxjZG6nZA_u2JtZV9q4QBzI4gpiLPZlP0AfLGONqCkctuEAYmcr1VVjME0Nb3kU0d11dUu8wmfW55JoqbBwzhOOS9z0zUfZ8D9M51w0T403xu6WgulNVKlOyX6p3EhnLm8hFCApcB96yiBgJn9Z-DLqVoOQ1Ay70Q8jA_fzUGTche2n4Lu6xx7C_lAIwyQGjE9ajTa6FyW3cPSuxhDPtwng"/>
+</div>
+</div>
+</div>
+</section>
+<!-- What We Did Section -->
+<section class="py-unit-xl bg-primary text-on-primary">
+<div class="px-margin-desktop max-w-screen-2xl mx-auto reveal">
+<h2 class="font-headline-lg text-headline-lg mb-unit-xl">What We Did</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-unit-xl">
+<div class="space-y-unit-md">
+<div class="w-12 h-12 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+</div>
+<h4 class="font-headline-lg text-body-lg font-semibold">Predictive Audience Modeling</h4>
+<p class="text-on-primary-container text-body-md opacity-80">Leveraging machine learning to identify high-intent clusters based on historical behavioral data.</p>
+</div>
+<div class="space-y-unit-md">
+<div class="w-12 h-12 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="hub">hub</span>
+</div>
+<h4 class="font-headline-lg text-body-lg font-semibold">Multi-Touch Attribution Setup</h4>
+<p class="text-on-primary-container text-body-md opacity-80">Eliminating "last-click" bias with a custom-engineered attribution engine across all global touchpoints.</p>
+</div>
+<div class="space-y-unit-md">
+<div class="w-12 h-12 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h4 class="font-headline-lg text-body-lg font-semibold">AI-Driven Creative Iteration</h4>
+<p class="text-on-primary-container text-body-md opacity-80">Automated testing of 400+ creative variants to find the winning combinations for each specific persona.</p>
+</div>
+<div class="space-y-unit-md">
+<div class="w-12 h-12 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="public">public</span>
+</div>
+<h4 class="font-headline-lg text-body-lg font-semibold">Global Account Restructuring</h4>
+<p class="text-on-primary-container text-body-md opacity-80">Unifying fragmented regional campaigns into a single, high-efficiency programmatic ecosystem.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Results Visualization Section -->
+<section class="py-unit-xl px-margin-desktop max-w-screen-2xl mx-auto reveal" id="results-chart">
+<div class="bg-surface-container-lowest p-unit-xl rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-end mb-unit-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">The Impact</h2>
+<p class="text-on-surface-variant">Lead Growth Correlation Post-Implementation (Weekly Trends)</p>
+</div>
+<div class="flex gap-unit-lg">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-outline"></span>
+<span class="text-label-sm font-label-sm">Before Nomatic</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-label-sm font-label-sm">After Nomatic</span>
+</div>
+</div>
+</div>
+<div class="relative h-[400px] w-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 400">
+<!-- Grid Lines -->
+<line stroke="#e2e2e2" stroke-width="1" x1="0" x2="1000" y1="400" y2="400"></line>
+<line stroke="#e2e2e2" stroke-dasharray="4" x1="0" x2="1000" y1="300" y2="300"></line>
+<line stroke="#e2e2e2" stroke-dasharray="4" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#e2e2e2" stroke-dasharray="4" x1="0" x2="1000" y1="100" y2="100"></line>
+<!-- Before Line (Grey) -->
+<path class="opacity-50" d="M0 350 L100 345 L200 355 L300 340 L400 350 L500 348 L600 352 L700 345 L800 350 L900 348 L1000 350" fill="none" stroke="#74777d" stroke-width="2"></path>
+<!-- After Line (Navy/Mint) -->
+<path class="animate-draw" d="M0 350 L100 340 L200 310 L300 280 L400 220 L500 180 L600 130 L700 90 L800 60 L900 45 L1000 40" fill="none" id="resultLine" stroke="#216962" stroke-linecap="round" stroke-width="4"></path>
+<!-- Markers -->
+<circle cx="1000" cy="40" fill="#216962" r="6"></circle>
+</svg>
+<div class="absolute bottom-0 left-0 w-full flex justify-between pt-unit-md text-label-sm font-label-sm text-on-surface-variant">
+<span>WEEK 1</span>
+<span>WEEK 3</span>
+<span>WEEK 6</span>
+<span>WEEK 9</span>
+<span>WEEK 12</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Client Testimonial -->
+<section class="py-unit-xl bg-[#EAF6F3] reveal">
+<div class="px-margin-desktop max-w-screen-2xl mx-auto">
+<div class="max-w-4xl mx-auto text-center py-unit-xl">
+<span class="material-symbols-outlined text-secondary text-5xl mb-unit-lg" data-icon="format_quote" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<blockquote class="font-headline-lg text-headline-lg text-primary mb-unit-xl italic leading-relaxed">
+                        "Nomatic AI didn't just manage our ads; they fundamentally re-engineered how we acquire customers. Their technical approach to attribution and audience modeling solved problems our previous three agencies couldn't even identify."
+                    </blockquote>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-unit-md border-2 border-white shadow-md">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a female marketing executive in her early 40s. She has a confident and visionary expression, wearing a stylish charcoal blazer. The background is a soft-focus modern office with natural light. The lighting is warm and professional, highlighting her features cleanly. The overall style is high-end corporate photography, consistent with a leading SaaS CMO profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnI52wfFwvgA8KBbdc4gNmMyG8KiSHJTeIz2sr8vUPinuc7blm4qvhFkad94umNJv0T2yyPw3DDFIlCtA9cZvmjJAUDRMTnutSM6xWDG2L6rQECANPaTG4rrzOHRbduaXKw5W8-APG58eQYCFnoD0Xeuje4YDYd210e80s6grjALAQSqDEVypRccrfg-0_qIqqcj9OSNibPKr3c6lc4TRWUCoaXHi8QuDKRmv9F51036hcwooNxoYaTA"/>
+</div>
+<cite class="not-italic">
+<p class="font-bold text-primary">Sarah Chen</p>
+<p class="text-on-surface-variant text-label-sm uppercase tracking-widest">CMO, Lumina SaaS</p>
+</cite>
+</div>
+</div>
+</div>
+</section>
+<!-- Related Case Studies -->
+<section class="py-unit-xl px-margin-desktop max-w-screen-2xl mx-auto reveal">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-xl">Related Success Stories</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Case 1 -->
+<a class="group block bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" href="#">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A minimalist digital dashboard with deep blue and neon green UI elements showing financial transaction flows and real-time security monitoring. The design is crisp, sleek, and high-tech, evoking a sense of financial stability and advanced software engineering. High-contrast lighting with a dark-mode palette aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADm_7WoAA_Xpk91jNZEIySItRW-TmA4cYGrCuaprETGErDKhDmdzPU3263LsvasfpKwjyZyZGKJbYSPWSvGL8wyDr01t3Iq88sKr36uoZQkPQ5uVSIPGMyOb-T9GK-Bjb_OG_3yfn7gfA5V0djK6OcrTx4Ul9x6UBbtVXvhMrs_NcDDl3YAyq-UzcewkdIC2s73gJvnjD_wC585e9tLbgLlpU4vufH6LsHGHNqMT6SXj1SYyfM2F8Sig"/>
+</div>
+<div class="p-unit-lg">
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-2">Fintech</p>
+<h4 class="font-headline-lg text-body-lg font-bold text-primary group-hover:text-secondary transition-colors">Fintech Flow: Reducing Churn by 28%</h4>
+<div class="mt-unit-lg flex items-center gap-1 text-primary font-semibold">
+<span>Read Study</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Case 2 -->
+<a class="group block bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" href="#">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A modern logistics center at twilight with autonomous delivery drones and electric freight vehicles. The scene is illuminated by soft turquoise and white LED lights. The aesthetic is clean, eco-friendly, and highly technical, showcasing efficient movement and green technology in a futuristic supply chain setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbFyIZEgpUt8Df1a-al14tz0vitr96IDpSDpZjZeonRjTkJPa1vlZ7w07PLhU7nnQjSZgC18hN6YSa3GgpdgOFYyfmcQJzbhztLAgs5BtHafEgnmtW6zeloNvOX1YUYQpf2mlj_jztYIE0H2SCtIGmP3Qrui54H7kgVPjUDZRiREi-NAMurL4XgMRYEIH84Z_bqrCBbvrQJMcapvc2pj9A_O73aRoGADwUG3Ut6yW_7_85Pak4JUHUhw"/>
+</div>
+<div class="p-unit-lg">
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-2">Supply Chain</p>
+<h4 class="font-headline-lg text-body-lg font-bold text-primary group-hover:text-secondary transition-colors">EcoLogistics: Carbon-Neutral Ops</h4>
+<div class="mt-unit-lg flex items-center gap-1 text-primary font-semibold">
+<span>Read Study</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Case 3 -->
+<a class="group block bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" href="#">
+<div class="h-48 relative">
+<img class="w-full h-full object-cover" data-alt="A futuristic medical visualization featuring a holographic human anatomy display being analyzed by AI algorithms. The environment is a clean, bright clinical space with glass surfaces and soft ambient lighting. The color palette includes pristine whites and medical blues, signifying trust, health-tech innovation, and advanced diagnostic precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhDnRQlbTwWlFeJSU63JO5ZAkawJ-dMoZKSVfRFlI2r0xFoResUQw2VziBnf12qX2lZbhaWYN3uNxwGi8LvcXqfClaTkGF5ihfdmBZ1h55Lulj-Muuy-g1Of3YpVEE8r0qYJLDCZdfhlSlVmtPt4EIWwG1I3A-3PGZlfbbwZYjAZKcVcW186CloyPALpX3nmZfCRPqwsBdDQ7lzHd-L_9D2g1gaGnNd5TRCjdMp1QzJ4vXWHUQxoKmcQ"/>
+</div>
+<div class="p-unit-lg">
+<p class="text-label-sm font-label-sm text-secondary uppercase tracking-widest mb-2">Healthcare</p>
+<h4 class="font-headline-lg text-body-lg font-bold text-primary group-hover:text-secondary transition-colors">HealthTech AI: Patient Matching</h4>
+<div class="mt-unit-lg flex items-center gap-1 text-primary font-semibold">
+<span>Read Study</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+</main>
+<!-- Sticky CTA Bar -->
+<div class="sticky-cta fixed right-8 bottom-8 z-40" id="sticky-cta">
+<div class="bg-primary px-unit-lg py-4 rounded-xl shadow-2xl flex items-center gap-unit-lg border border-white/10">
+<div class="hidden md:block">
+<p class="text-white font-bold leading-tight">Ready to scale?</p>
+<p class="text-on-primary-container text-[10px] uppercase tracking-widest">Get results like Lumina</p>
+</div>
+<button class="bg-secondary text-on-primary px-unit-lg py-3 rounded font-bold hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-all scale-100 active:scale-95 shadow-lg">
+                Get Results Like This
+            </button>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-unit-xl bg-primary dark:bg-tertiary-container border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-screen-2xl mx-auto">
+<div class="mb-unit-lg md:mb-0">
+<span class="font-headline-lg text-headline-lg text-on-primary font-bold">Nomatic AI</span>
+<p class="font-label-sm text-label-sm text-on-primary-container mt-2">© 2024 Nomatic AI. Engineering Digital Growth.</p>
+</div>
+<div class="flex gap-unit-xl">
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-on-primary transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-on-primary transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-on-primary transition-opacity" href="#">LinkedIn</a>
+<a class="font-label-sm text-label-sm text-on-primary-container hover:text-on-primary transition-opacity" href="#">Case Studies</a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Specific logic for chart drawing
+                    if (entry.target.id === 'results-chart') {
+                        const line = document.getElementById('resultLine');
+                        if (line) line.classList.add('animate-draw');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sticky CTA Visibility Logic
+        const heroSection = document.getElementById('hero');
+        const stickyCta = document.getElementById('sticky-cta');
+
+        window.addEventListener('scroll', () => {
+            const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+            if (window.scrollY > heroBottom) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Interactive micro-interactions for cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

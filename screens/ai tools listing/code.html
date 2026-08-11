@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Tools Hub | Nomatic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d3e3ff",
+                    "tertiary-container": "#16201f",
+                    "on-secondary-fixed-variant": "#00504a",
+                    "on-error-container": "#93000a",
+                    "background": "#f9f9f9",
+                    "on-secondary-container": "#266d66",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#216962",
+                    "on-surface": "#1a1c1c",
+                    "on-primary-fixed": "#091c32",
+                    "surface": "#f9f9f9",
+                    "primary": "#000511",
+                    "on-background": "#1a1c1c",
+                    "secondary-container": "#a8ede3",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#00201d",
+                    "primary-fixed-dim": "#b6c8e5",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-tertiary-container": "#7d8886",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#3e4947",
+                    "on-primary-container": "#7687a2",
+                    "surface-variant": "#e2e2e2",
+                    "tertiary-fixed": "#d9e5e2",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-surface": "#2f3131",
+                    "inverse-on-surface": "#f0f1f1",
+                    "secondary-fixed-dim": "#8fd3ca",
+                    "surface-container": "#eeeeee",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dadada",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#131e1c",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#b6c8e5",
+                    "secondary-fixed": "#abefe6",
+                    "surface-tint": "#4e5f78",
+                    "tertiary-fixed-dim": "#bdc9c6",
+                    "tertiary": "#000605",
+                    "outline": "#74777d",
+                    "on-surface-variant": "#44474d",
+                    "primary-container": "#0c1f35",
+                    "outline-variant": "#c4c6cd",
+                    "surface-container-low": "#f3f3f4",
+                    "surface-bright": "#f9f9f9",
+                    "on-primary-fixed-variant": "#364860",
+                    "alt-mint": "#EAF6F3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit-xs": "4px",
+                    "unit-md": "16px",
+                    "margin-desktop": "80px",
+                    "grid-columns": "12",
+                    "unit-sm": "8px",
+                    "unit-xl": "48px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "unit-lg": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-sm": ["Geist"],
+                    "headline-xl": ["Geist"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      
+      .stagger-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .card-hover-effect:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -10px rgba(12, 31, 53, 0.15);
+      }
+
+      .btn-wipe {
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+      
+      .btn-wipe::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(12, 31, 53, 0.05);
+        transition: left 0.3s ease;
+        z-index: -1;
+      }
+
+      .btn-wipe:hover::before {
+        left: 0;
+      }
+
+      .filter-pill.active {
+        background-color: #8fd3ca;
+        color: #0c1f35;
+      }
+
+      .shimmer {
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+      
+      details[open] summary .expand-icon {
+        transform: rotate(45deg);
+      }
+
+      .reveal-section {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+
+      .reveal-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop py-unit-md max-w-full mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Nomatic</div>
+<div class="hidden md:flex gap-unit-lg items-center">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Services</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Case Studies</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Careers</a>
+<button class="ml-unit-md bg-primary-container text-on-primary px-unit-lg py-unit-sm rounded-lg hover:opacity-90 transition-opacity scale-95 active:scale-90 transition-transform duration-200">Get Started</button>
+</div>
+<div class="md:hidden">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+</div>
+</nav>
+<main class="pt-32">
+<!-- Header Section -->
+<header class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center mb-unit-xl">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">Free AI Marketing Tools</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                The same AI systems we build for clients — free to use, no signup required for most.
+            </p>
+</header>
+<!-- Filter System -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop mb-unit-xl">
+<div class="flex flex-wrap justify-center gap-unit-sm bg-surface-container-low p-unit-xs rounded-full w-fit mx-auto border border-outline-variant/10 relative">
+<div class="absolute h-[calc(100%-8px)] rounded-full bg-secondary-fixed-dim transition-all duration-300 ease-out z-0" id="filter-indicator"></div>
+<button class="filter-pill relative z-10 px-unit-lg py-unit-sm rounded-full font-label-sm text-primary transition-colors duration-200 active" onclick="filterTools('all', this)">All</button>
+<button class="filter-pill relative z-10 px-unit-lg py-unit-sm rounded-full font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" onclick="filterTools('seo', this)">SEO</button>
+<button class="filter-pill relative z-10 px-unit-lg py-unit-sm rounded-full font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" onclick="filterTools('paid', this)">Paid Media</button>
+<button class="filter-pill relative z-10 px-unit-lg py-unit-sm rounded-full font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" onclick="filterTools('content', this)">Content &amp; Social</button>
+<button class="filter-pill relative z-10 px-unit-lg py-unit-sm rounded-full font-label-sm text-on-surface-variant hover:text-primary transition-colors duration-200" onclick="filterTools('business', this)">Business Tools</button>
+</div>
+</section>
+<!-- Tools Grid -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop mb-unit-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="tools-grid">
+<!-- Tool Card 1 -->
+<div class="tool-card seo bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="seo">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">search_insights</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">SEO</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">SEO Website Auditor</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">Instant technical audit pinpointing exactly why your site isn't ranking on page one.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Use Tool</button>
+</div>
+<!-- Tool Card 2 -->
+<div class="tool-card content bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="content">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">movie_edit</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">Content</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">Reel Script Generator</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">High-retention hooks and scripts for IG Reels and TikTok based on viral trends.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Use Tool</button>
+</div>
+<!-- Tool Card 3 -->
+<div class="tool-card paid bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="paid">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">calculate</span>
+<div class="flex flex-col items-end gap-1">
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">Paid Media</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">lock</span> Email Required</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">Google Ads Budget Calculator</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">Calculate your break-even ROAS and projected profit before spending a dollar.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Unlock Tool</button>
+</div>
+<!-- Additional Cards Hidden for Brevity in this output, but logic applies to all -->
+<div class="tool-card content bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="content">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">anchor</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">Social</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">Social Hook Generator</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">Generate 50+ curiosity-driven headlines for your next carousel or thread.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Use Tool</button>
+</div>
+<div class="tool-card seo bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="seo">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">link</span>
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">SEO</span>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">Backlink Priority Tool</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">Upload your link profile and find the highest impact 'easy wins' for ranking.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Use Tool</button>
+</div>
+<div class="tool-card business bg-surface-container-lowest border border-outline-variant/20 p-unit-lg rounded-xl card-hover-effect transition-all duration-300 stagger-in" data-category="business">
+<div class="flex justify-between items-start mb-unit-md">
+<span class="material-symbols-outlined text-primary-container text-4xl">psychology</span>
+<div class="flex flex-col items-end gap-1">
+<span class="font-label-sm text-[10px] bg-secondary-container/30 text-on-secondary-container px-2 py-1 rounded uppercase tracking-wider">Business</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">lock</span> Email Required</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-2xl text-primary mb-unit-xs">AI Persona Builder</h3>
+<p class="font-body-md text-on-surface-variant mb-unit-lg line-clamp-2">Deep-dive customer avatars with psychological triggers and pain points.</p>
+<button class="w-full py-unit-sm bg-secondary-fixed-dim text-primary-container font-label-sm rounded btn-wipe transition-colors">Unlock Tool</button>
+</div>
+</div>
+</section>
+<!-- 1. Expert Curation & 'Verified' Section -->
+<section class="reveal-section py-unit-xl bg-white border-t border-outline-variant/10">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">Expertly Vetted. Agent-Grade Performance.</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-unit-xl">
+            Unlike generic directories, every tool here is built, tested, and used daily by our internal agency teams to deliver results for high-growth brands.
+        </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="p-unit-lg flex flex-col items-center">
+<div class="w-16 h-16 bg-alt-mint rounded-full flex items-center justify-center mb-unit-md text-primary-container">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Vetted by Experts</h4>
+<p class="font-body-md text-on-surface-variant">Every prompt and output is fine-tuned to ensure agency-level quality and accuracy.</p>
+</div>
+<div class="p-unit-lg flex flex-col items-center">
+<div class="w-16 h-16 bg-alt-mint rounded-full flex items-center justify-center mb-unit-md text-primary-container">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Built for Production</h4>
+<p class="font-body-md text-on-surface-variant">Not just fun toys, but stable tools designed to be integrated into professional workflows.</p>
+</div>
+<div class="p-unit-lg flex flex-col items-center">
+<div class="w-16 h-16 bg-alt-mint rounded-full flex items-center justify-center mb-unit-md text-primary-container">
+<span class="material-symbols-outlined text-3xl">shield_lock</span>
+</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Privacy First</h4>
+<p class="font-body-md text-on-surface-variant">Your data is yours. We never train models on your inputs or sell your information.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. 'Tool to Service' Bridge Section -->
+<section class="reveal-section py-unit-xl bg-alt-mint">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-unit-xl">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-unit-sm">From Tool to Transformation.</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">Scaling your marketing requires more than just isolated tools. It requires an integrated intelligence engine.</p>
+</div>
+<div class="relative grid grid-cols-1 md:grid-cols-3 gap-unit-xl md:gap-gutter items-start">
+<!-- Connector Line (Desktop) -->
+<div class="hidden md:block absolute top-1/4 left-[10%] right-[10%] h-[2px] bg-secondary-fixed-dim/30 -z-0"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="bg-white text-primary font-bold w-12 h-12 rounded-full flex items-center justify-center shadow-sm mb-unit-md border border-secondary-fixed-dim">1</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Self-Service</h4>
+<p class="font-body-md text-on-surface-variant">Use our free tools to solve immediate gaps in your SEO, copy, or ad strategy today.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="bg-white text-primary font-bold w-12 h-12 rounded-full flex items-center justify-center shadow-sm mb-unit-md border border-secondary-fixed-dim">2</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Custom Engineering</h4>
+<p class="font-body-md text-on-surface-variant">We build proprietary AI systems and custom GPTs tailored to your unique tech stack and data.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="bg-white text-primary font-bold w-12 h-12 rounded-full flex items-center justify-center shadow-sm mb-unit-md border border-secondary-fixed-dim">3</div>
+<h4 class="font-headline-lg text-xl text-primary mb-unit-xs">Full-Stack Growth</h4>
+<p class="font-body-md text-on-surface-variant">Our team manages the entire AI-driven marketing engine for you to ensure maximum ROAS.</p>
+</div>
+</div>
+<div class="mt-unit-xl text-center">
+<button class="px-unit-xl py-unit-md bg-primary-container text-on-primary font-label-sm rounded-lg hover:opacity-90 transition-all active:scale-95 shadow-lg">
+                Schedule a Tool Deep-Dive
+            </button>
+</div>
+</div>
+</section>
+<!-- 3. Data Security & FAQ Accordion -->
+<section class="reveal-section py-unit-xl bg-white">
+<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-xl text-center">Common Questions</h2>
+<div class="space-y-unit-md">
+<details class="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10 transition-all duration-300">
+<summary class="flex justify-between items-center p-unit-lg cursor-pointer list-none">
+<span class="font-headline-lg text-lg text-primary">Are my inputs used for training?</span>
+<span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">add</span>
+</summary>
+<div class="px-unit-lg pb-unit-lg text-on-surface-variant font-body-md">
+                    No, we use enterprise-grade API tiers and private instances that ensure your data remains your own. We do not use any user-provided data to train public or private models.
+                </div>
+</details>
+<details class="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10 transition-all duration-300">
+<summary class="flex justify-between items-center p-unit-lg cursor-pointer list-none">
+<span class="font-headline-lg text-lg text-primary">Which tool should I start with?</span>
+<span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">add</span>
+</summary>
+<div class="px-unit-lg pb-unit-lg text-on-surface-variant font-body-md">
+                    We recommend starting with the tool that addresses your most immediate bottleneck. Use our filter system above to navigate by category (SEO, Paid Media, Content) to find the right starting point for your current goals.
+                </div>
+</details>
+<details class="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/10 transition-all duration-300">
+<summary class="flex justify-between items-center p-unit-lg cursor-pointer list-none">
+<span class="font-headline-lg text-lg text-primary">Can you build a custom version of these for us?</span>
+<span class="material-symbols-outlined expand-icon text-on-surface-variant transition-transform duration-300">add</span>
+</summary>
+<div class="px-unit-lg pb-unit-lg text-on-surface-variant font-body-md">
+                    Yes, that's exactly what Nomatic specializes in. We move beyond general-purpose tools to build proprietary automation engines for our clients. Book a call to discuss how we can build custom AI automation for your specific business needs.
+                </div>
+</details>
+</div>
+</div>
+</section>
+<!-- Promotion Banner -->
+<section class="mt-unit-xl max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop mb-unit-xl">
+<div class="bg-alt-mint rounded-2xl p-unit-xl flex flex-col md:flex-row items-center justify-between gap-unit-lg border border-secondary-container/20">
+<div class="md:w-1/2">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-unit-xs">Get new tools first + a free marketing audit</h2>
+<p class="font-body-md text-on-surface-variant">We release 2-3 new AI tools every month. Join our engineering waitlist to get early access and a complimentary 15-minute audit.</p>
+</div>
+<div class="w-full md:w-auto flex flex-col sm:flex-row gap-unit-sm">
+<input class="flex-grow px-unit-lg py-unit-sm rounded border border-outline-variant/20 focus:ring-2 focus:ring-secondary-fixed-dim focus:border-transparent outline-none min-w-[280px]" placeholder="Enter your business email" type="email"/>
+<button class="px-unit-xl py-unit-sm bg-secondary text-on-secondary font-label-sm rounded hover:brightness-110 transition-all active:scale-95">Subscribe</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full block bg-primary-container border-t border-outline-variant/10 text-on-primary-container">
+<div class="grid grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop py-unit-xl max-w-full mx-auto">
+<div class="col-span-12 lg:col-span-4 mb-unit-lg lg:mb-0">
+<div class="font-headline-lg text-headline-lg font-bold text-primary-fixed mb-unit-sm">Nomatic AI</div>
+<p class="font-body-md opacity-80">Precision digital marketing through technical intelligence.</p>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h4 class="font-label-sm text-secondary-fixed mb-unit-md uppercase tracking-widest">Links</h4>
+<ul class="space-y-unit-xs">
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">Services</a></li>
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">Case Studies</a></li>
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">About</a></li>
+</ul>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h4 class="font-label-sm text-secondary-fixed mb-unit-md uppercase tracking-widest">Company</h4>
+<ul class="space-y-unit-xs">
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">Careers</a></li>
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md hover:text-primary-fixed transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-4 mt-unit-lg lg:mt-0 text-left lg:text-right">
+<p class="font-body-md opacity-60">© 2024 Nomatic AI. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Filter logic with animation
+        const indicator = document.getElementById('filter-indicator');
+        const grid = document.getElementById('tools-grid');
+
+        function updateIndicator(btn) {
+            indicator.style.width = `${btn.offsetWidth}px`;
+            indicator.style.left = `${btn.offsetLeft}px`;
+        }
+
+        // Initialize indicator position and reveal observer
+        window.addEventListener('load', () => {
+            const activeBtn = document.querySelector('.filter-pill.active');
+            if(activeBtn) updateIndicator(activeBtn);
+            
+            // Stagger entrance animation for tools
+            const cards = document.querySelectorAll('.tool-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 60);
+            });
+
+            // Intersection Observer for section reveals
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-section').forEach(section => {
+                observer.observe(section);
+            });
+        });
+
+        function filterTools(category, btn) {
+            document.querySelectorAll('.filter-pill').forEach(b => {
+                b.classList.remove('active', 'text-primary');
+                b.classList.add('text-on-surface-variant');
+            });
+            btn.classList.add('active', 'text-primary');
+            btn.classList.remove('text-on-surface-variant');
+            updateIndicator(btn);
+
+            const cards = document.querySelectorAll('.tool-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.95)';
+                
+                setTimeout(() => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }, 300);
+            });
+        }
+
+        // micro-interactions for cards
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.style.transform = 'scale(1.1) rotate(5deg)';
+                    icon.style.transition = 'transform 0.3s ease';
+                }
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body></html>

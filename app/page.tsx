@@ -1,69 +1,581 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { ScrollReveal } from "@/components/primitives/ScrollReveal";
+import { CountUp } from "@/components/primitives/CountUp";
+import { Testimonials } from "@/components/home/Testimonials";
+import { SERVICES, SITE } from "@/lib/constants";
 
-export default function Home() {
+const STATS = [
+  { target: 25, suffix: "+", label: "Active Clients" },
+  { target: 4, suffix: "", label: "Countries" },
+  { target: 10, suffix: "+", label: "AI Tools Built" },
+  { target: 3.2, suffix: "x", label: "Avg ROAS", decimals: 1 },
+];
+
+const MARQUEE = [
+  "Global Brand",
+  "Tech Innovators",
+  "Enterprise Solutions",
+  "Future Corp",
+  "AI Systems",
+];
+
+const CASE_PREVIEWS = [
+  {
+    tag: "E-Commerce Brand",
+    value: 3.2,
+    decimals: 1,
+    suffix: "x",
+    unit: "ROAS in 90 days",
+    color: "text-nomatic-mint",
+    bar: "bg-nomatic-mint",
+    body: "Scaled paid media campaigns while simultaneously reducing CPA through AI-driven creative testing.",
+    slug: "ecommerce-roas",
+  },
+  {
+    tag: "SaaS Startup",
+    value: 150,
+    decimals: 0,
+    prefix: "+",
+    suffix: "%",
+    unit: "Org. Traffic",
+    color: "text-nomatic-navy",
+    bar: "bg-nomatic-navy",
+    body: "Dominated technical search intent with a programmatic SEO strategy and targeted content clusters.",
+    slug: "saas-seo-growth",
+  },
+  {
+    tag: "Enterprise B2B",
+    value: 40,
+    decimals: 0,
+    suffix: "hrs",
+    unit: "Saved/Week",
+    color: "text-nomatic-mint",
+    bar: "bg-nomatic-mint",
+    body: "Implemented a custom AI workflow automating lead qualification and CRM data entry.",
+    slug: "b2b-ai-automation",
+  },
+];
+
+const TOOL_TEASERS = [
+  {
+    icon: "movie",
+    name: "Reel Script Generator",
+    body: "Create engaging short-form video scripts optimized for TikTok and Instagram Reels in seconds.",
+    slug: "reel-script-generator",
+  },
+  {
+    icon: "calculate",
+    name: "Ads Budget Calculator",
+    body: "Forecast your return on ad spend and determine the optimal budget for your campaigns.",
+    slug: "ads-budget-calculator",
+    popular: true,
+  },
+  {
+    icon: "troubleshoot",
+    name: "SEO Website Auditor",
+    body: "Instantly analyze your website's technical SEO and get actionable recommendations.",
+    slug: "seo-website-auditor",
+  },
+];
+
+const ROADMAP = [
+  {
+    icon: "search",
+    step: "Step 01",
+    title: "Discovery",
+    body: "We deep-dive into your data, tech stack, and competitors to find untapped opportunities.",
+  },
+  {
+    icon: "architecture",
+    step: "Step 02",
+    title: "Strategy",
+    body: "A custom-tailored marketing and AI integration plan designed to hit your specific KPIs.",
+  },
+  {
+    icon: "rocket_launch",
+    step: "Step 03",
+    title: "Implementation",
+    body: "Rapid deployment of campaigns, content, and automation workflows by our cross-functional team.",
+  },
+  {
+    icon: "query_stats",
+    step: "Step 04",
+    title: "Optimization",
+    body: "Continuous testing and AI-driven refining to ensure long-term, compounding returns.",
+  },
+];
+
+const BOOK_STEPS = [
+  {
+    title: "15-min Fit Assessment",
+    body: "A quick conversation to understand your goals and see if our expertise aligns with your needs.",
+  },
+  {
+    title: "Technical Audit Overview",
+    body: "We'll provide high-level feedback on your current search presence and tech stack efficiency.",
+  },
+  {
+    title: "Custom Growth Roadmap",
+    body: "A specific breakdown of exactly how we'd scale your brand, including projected timelines and ROI.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="pt-20">
+      {/* Hero */}
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pt-24 pb-16 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-nomatic-mint-light rounded-full mix-blend-multiply blur-3xl opacity-70 animate-blob z-0 translate-x-1/3 -translate-y-1/3" />
+        <div className="max-w-4xl text-center z-10 mb-16">
+          <h1 className="font-display-lg text-4xl sm:text-6xl md:text-display-lg font-bold text-nomatic-navy mb-6 text-balance animate-fade-up">
+            Marketing Engineered for Growth. Built with AI.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p
+            className="font-body-lg text-body-lg text-nomatic-navy/80 mb-10 max-w-3xl mx-auto animate-fade-up"
+            style={{ animationDelay: "0.1s" }}
+          >
+            Full-stack agency services across SEO, paid media, content, dev, and
+            AI automation for global brands.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-up"
+            style={{ animationDelay: "0.2s" }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <Button href={SITE.bookingUrl} variant="primary" className="hover-lift">
+              Book a Strategy Call
+            </Button>
+            <Button href="/ai-tools" variant="ghost" className="hover-lift">
+              Explore Free AI Tools
+            </Button>
+          </div>
+        </div>
+
+        {/* Stats */}
+        <div className="w-full max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 z-10">
+          {STATS.map((s) => (
+            <div
+              key={s.label}
+              className="bg-white p-6 rounded-xl diffused-shadow border-t-2 border-nomatic-mint flex flex-col items-center justify-center text-center"
+            >
+              <span className="font-display-lg text-headline-xl font-bold text-nomatic-navy mb-2">
+                <CountUp
+                  target={s.target}
+                  decimals={s.decimals ?? 0}
+                  suffix={s.suffix}
+                />
+              </span>
+              <span className="font-body-md text-nomatic-navy/70 font-semibold">
+                {s.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Client logo marquee */}
+      <section
+        aria-label="Trusted by"
+        className="bg-nomatic-mint-light py-8 overflow-hidden flex border-y border-nomatic-mint/20"
+      >
+        <div className="flex animate-marquee whitespace-nowrap min-w-full">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              className="flex items-center gap-16 px-8 text-nomatic-navy/40 font-bold text-2xl uppercase tracking-widest font-geist"
+              aria-hidden={dup === 1}
+            >
+              {MARQUEE.map((m) => (
+                <span key={m} className="flex items-center gap-16">
+                  {m}
+                  <span className="w-2 h-2 rounded-full bg-nomatic-mint" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Global Strategy / Local Impact */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <ScrollReveal>
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-6">
+              Global Strategy. <br />
+              Local Impact.
+            </h2>
+            <p className="text-body-lg text-nomatic-navy/80 mb-8">
+              We partner with leadership teams across India, Canada, the USA, and
+              China to navigate the complex landscape of AI transformation. From
+              boardroom strategy to technical deployment, our consultants ensure
+              your brand stays ahead of the curve.
+            </p>
+            <div className="flex items-center gap-4">
+              <div className="flex -space-x-2">
+                <div className="w-10 h-10 rounded-full border-2 border-white bg-nomatic-mint" />
+                <div className="w-10 h-10 rounded-full border-2 border-white bg-nomatic-navy" />
+                <div className="w-10 h-10 rounded-full border-2 border-white bg-nomatic-mint-light" />
+              </div>
+              <span className="text-sm font-bold text-nomatic-navy/60 uppercase tracking-wider">
+                25+ brands across 4 countries
+              </span>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <Placeholder
+              icon="public"
+              label="Global team"
+              ratio="aspect-[4/3]"
+              className="diffused-shadow"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </ScrollReveal>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Services overview */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal className="text-center mb-16">
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
+              Everything a modern brand needs to grow
+            </h2>
+            <p className="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">
+              Integrated marketing and technology solutions designed to scale your
+              business.
+            </p>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {SERVICES.map((service, i) => (
+              <ScrollReveal key={service.slug} delay={i * 0.08}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="bg-white p-8 rounded-xl diffused-shadow hover-lift service-card flex flex-col h-full"
+                >
+                  <Icon
+                    name={service.icon}
+                    className="text-4xl text-nomatic-navy mb-6 service-icon"
+                  />
+                  <h3 className="font-headline-lg-mobile text-[22px] font-semibold text-nomatic-navy mb-3">
+                    {service.name}
+                  </h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">
+                    {service.tagline}
+                  </p>
+                  <span className="text-nomatic-mint font-semibold flex items-center gap-1 hover:text-nomatic-navy transition-colors">
+                    Learn more <Icon name="arrow_forward" className="text-sm" />
+                  </span>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Free AI Tools Hub */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal className="text-center mb-16">
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
+              Try the tools we build for our clients — free
+            </h2>
+            <p className="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">
+              Experience the power of real-world AI systems customized for
+              marketing.
+            </p>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 items-start">
+            {TOOL_TEASERS.map((tool, i) => (
+              <ScrollReveal key={tool.slug} delay={i * 0.15}>
+                <div
+                  className={`bg-white p-8 rounded-xl diffused-shadow hover-lift flex flex-col relative h-full ${
+                    tool.popular
+                      ? "border-2 border-nomatic-mint md:-translate-y-5"
+                      : ""
+                  }`}
+                >
+                  {tool.popular && (
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-nomatic-mint text-nomatic-navy px-4 py-1 rounded-full text-sm font-bold animate-pulse-slow">
+                      Most Popular
+                    </div>
+                  )}
+                  <Icon
+                    name={tool.icon}
+                    className="text-4xl text-nomatic-navy mb-6 mt-2"
+                  />
+                  <h3 className="font-headline-lg-mobile text-2xl font-semibold text-nomatic-navy mb-3">
+                    {tool.name}
+                  </h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
+                    {tool.body}
+                  </p>
+                  <Button
+                    href={`/ai-tools/${tool.slug}`}
+                    variant="primary"
+                    className="w-full"
+                  >
+                    Try it free
+                  </Button>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <div className="text-center">
+            <Link
+              href="/ai-tools"
+              className="font-body-md font-semibold text-nomatic-navy inline-flex items-center gap-1 link-underline"
+            >
+              View all tools <Icon name="arrow_forward" className="text-sm" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Case studies preview */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal className="text-center mb-16">
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
+              Results, not promises.
+            </h2>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {CASE_PREVIEWS.map((c, i) => (
+              <ScrollReveal key={c.slug} delay={i * 0.1}>
+                <div className="bg-white rounded-xl diffused-shadow hover-lift overflow-hidden flex flex-col h-full">
+                  <div className={`h-2 w-full ${c.bar}`} />
+                  <div className="p-8 flex flex-col flex-grow">
+                    <span className="text-xs font-bold text-nomatic-navy/60 uppercase tracking-wider mb-4">
+                      {c.tag}
+                    </span>
+                    <div
+                      className={`font-display-lg text-5xl font-bold ${c.color} mb-4 flex items-end gap-1`}
+                    >
+                      <CountUp
+                        target={c.value}
+                        decimals={c.decimals}
+                        prefix={c.prefix}
+                        suffix={c.suffix}
+                      />
+                      <span className="text-lg text-nomatic-navy font-semibold pb-1">
+                        {c.unit}
+                      </span>
+                    </div>
+                    <p className="font-body-md text-on-surface-variant mb-8 flex-grow">
+                      {c.body}
+                    </p>
+                    <Link
+                      href={`/case-studies/${c.slug}`}
+                      className="text-nomatic-navy font-semibold flex items-center gap-1 hover:text-nomatic-mint transition-colors mt-auto"
+                    >
+                      Read case study{" "}
+                      <Icon name="arrow_forward" className="text-sm" />
+                    </Link>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-nomatic-mint-light py-16 px-margin-mobile md:px-margin-desktop">
+        <Testimonials />
+      </section>
+
+      {/* Human/AI philosophy */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <ScrollReveal className="order-2 md:order-1" delay={0.1}>
+            <div className="relative">
+              <Placeholder
+                icon="engineering"
+                label="Senior engineers"
+                ratio="aspect-square"
+                className="diffused-shadow"
+              />
+              <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-lg border border-nomatic-mint/20 shadow-sm">
+                <p className="text-sm font-medium text-nomatic-navy">
+                  <span className="font-bold text-nomatic-mint">
+                    Human-Led. AI-Augmented.
+                  </span>{" "}
+                  Every Nomatic output is verified by senior engineers to ensure
+                  technical accuracy and strategic alignment.
+                </p>
+              </div>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal className="order-1 md:order-2" delay={0.3}>
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-8">
+              AI is the engine. <br />
+              <span className="text-nomatic-mint">Humans</span> are the driver.
+            </h2>
+            <div className="space-y-6 text-body-lg text-nomatic-navy/80">
+              <p>
+                At Nomatic AI, we believe that{" "}
+                <span className="text-nomatic-mint font-semibold">
+                  artificial intelligence
+                </span>{" "}
+                is most powerful when it amplifies human creativity rather than
+                attempting to replace it. We don&apos;t just &ldquo;hit run&rdquo;
+                on automated tools.
+              </p>
+              <p>
+                Our team of expert strategists uses AI to handle the{" "}
+                <span className="text-nomatic-mint font-semibold">
+                  computational heavy lifting
+                </span>
+                —processing millions of data points and automating repetitive
+                tasks—freeing our experts to focus on high-level strategy and
+                nuanced storytelling that drives real brand growth.
+              </p>
+              <p>
+                It&apos;s the perfect marriage of{" "}
+                <span className="text-nomatic-mint font-semibold">
+                  human empathy
+                </span>{" "}
+                and machine efficiency.
+              </p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Roadmap */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light">
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal className="text-center mb-16">
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
+              The Nomatic Roadmap
+            </h2>
+            <p className="font-body-lg text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto">
+              Our proven 4-step framework for delivering predictable, scalable
+              growth.
+            </p>
+          </ScrollReveal>
+          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="hidden md:block roadmap-line" />
+            {ROADMAP.map((r, i) => (
+              <ScrollReveal
+                key={r.step}
+                delay={i * 0.1}
+                className="relative z-10 flex flex-col items-center md:items-start text-center md:text-left"
+              >
+                <div className="w-12 h-12 rounded-full bg-white border-2 border-nomatic-mint flex items-center justify-center mb-6 shadow-sm">
+                  <Icon name={r.icon} className="text-nomatic-navy" />
+                </div>
+                <div className="font-bold text-nomatic-mint text-sm mb-2 uppercase tracking-widest">
+                  {r.step}
+                </div>
+                <h3 className="font-headline-lg-mobile text-xl font-bold text-nomatic-navy mb-3">
+                  {r.title}
+                </h3>
+                <p className="text-body-md text-on-surface-variant">{r.body}</p>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What happens when you book a call */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white">
+        <div className="max-w-4xl mx-auto">
+          <ScrollReveal className="text-center mb-16">
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
+              What happens when you book a call?
+            </h2>
+            <p className="font-body-lg text-body-lg text-nomatic-navy/80">
+              No gatekeeping, no fluff. Just a direct line to growth experts.
+            </p>
+          </ScrollReveal>
+          <div className="grid grid-cols-1 gap-4 mb-12">
+            {BOOK_STEPS.map((s, i) => (
+              <ScrollReveal key={s.title} delay={i * 0.1}>
+                <div className="flex flex-col md:flex-row items-center gap-6 p-6 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-nomatic-mint/10 flex items-center justify-center">
+                    <span className="font-bold text-nomatic-navy text-xl">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <div className="flex-grow text-center md:text-left">
+                    <h3 className="font-bold text-nomatic-navy text-lg mb-1">
+                      {s.title}
+                    </h3>
+                    <p className="text-body-md text-on-surface-variant">
+                      {s.body}
+                    </p>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal className="flex flex-col items-center" delay={0.2}>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nomatic-mint-light border border-nomatic-mint/30 mb-8">
+              <Icon name="verified_user" className="text-nomatic-mint text-sm" />
+              <span className="text-sm font-bold text-nomatic-navy">
+                No-pressure, no-sales-pitch guarantee
+              </span>
+            </div>
+            <Button
+              href={SITE.bookingUrl}
+              variant="primary"
+              size="lg"
+              className="diffused-shadow hover-lift"
+            >
+              Book Your Growth Session
+            </Button>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Architecture of Growth */}
+      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+          <ScrollReveal>
+            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-6">
+              The Architecture of Growth
+            </h2>
+            <h3 className="font-headline-lg text-2xl font-semibold text-nomatic-navy mb-4">
+              Proprietary Growth Engines
+            </h3>
+            <p className="text-body-lg text-nomatic-navy/80 mb-8">
+              We don&apos;t just use AI; we build it. Our internal R&amp;D lab
+              develops custom growth engines that process millions of data points
+              to find your next 10x opportunity.
+            </p>
+            <Button href="/services/ai-automation" variant="ghost">
+              Explore AI Automation
+            </Button>
+          </ScrollReveal>
+          <ScrollReveal delay={0.2}>
+            <Placeholder
+              icon="hub"
+              label="Growth engine"
+              ratio="aspect-[4/3]"
+              className="diffused-shadow"
+            />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Meet Our Strategists band */}
+      <section className="relative py-32 px-margin-mobile md:px-margin-desktop flex items-center justify-center overflow-hidden bg-nomatic-navy">
+        <div className="absolute inset-0 blueprint-bg opacity-20" />
+        <div className="relative z-10 max-w-4xl text-center">
+          <h2 className="font-headline-xl text-headline-xl font-bold text-white mb-6">
+            Meet Our Strategists
+          </h2>
+          <p className="font-body-lg text-xl text-white/90 mb-8">
+            Expertise at Scale. Our technical strategists bridge the gap between
+            complex AI systems and your business objectives.
+          </p>
+          <Button href="/about" variant="primary">
+            Learn About Nomatic AI
+          </Button>
+        </div>
+      </section>
+    </main>
   );
 }

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nomatic AI - Case Studies</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed": "#131e1c",
+                        "outline": "#74777d",
+                        "tertiary": "#000605",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "surface-bright": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "secondary": "#216962",
+                        "surface-container": "#eeeeee",
+                        "primary-fixed": "#d3e3ff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#3e4947",
+                        "tertiary-fixed-dim": "#bdc9c6",
+                        "surface-dim": "#dadada",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7687a2",
+                        "primary-fixed-dim": "#b6c8e5",
+                        "on-background": "#1a1c1c",
+                        "on-primary-fixed": "#091c32",
+                        "on-primary-fixed-variant": "#364860",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-fixed": "#abefe6",
+                        "secondary-container": "#a8ede3",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b6c8e5",
+                        "on-surface-variant": "#44474d",
+                        "surface": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#7d8886",
+                        "primary-container": "#0c1f35",
+                        "outline-variant": "#c4c6cd",
+                        "on-secondary-fixed-variant": "#00504a",
+                        "tertiary-fixed": "#d9e5e2",
+                        "secondary-fixed-dim": "#8fd3ca",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#266d66",
+                        "tertiary-container": "#16201f",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-tint": "#4e5f78",
+                        "primary": "#000511",
+                        "inverse-surface": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-xl": "48px",
+                        "margin-mobile": "20px",
+                        "unit-lg": "24px",
+                        "margin-desktop": "80px",
+                        "unit-sm": "8px",
+                        "unit-md": "16px",
+                        "grid-columns": "12",
+                        "unit-xs": "4px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark-glass-panel {
+            background: rgba(0, 5, 17, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .case-study-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .case-study-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(12, 31, 53, 0.08);
+        }
+        .case-study-card .hover-btn {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .case-study-card:hover .hover-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 bg-background dark:bg-primary text-on-background dark:text-on-primary font-headline-lg text-headline-lg font-body-md text-body-md shadow-[0_4px_20px_rgba(12,31,53,0.06)] bg-background dark:bg-primary shadow-sm flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto h-unit-xl">
+<div class="flex items-center gap-4 text-headline-lg font-headline-lg font-bold text-primary dark:text-primary-fixed scale-98 active:scale-95 transition-transform duration-200 cursor-pointer">
+<img alt="Nomatic AI Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb36E0IeJwFC4V14URd8VY2qmDYR-yaLCDgo6p58CBqYMxALjNUIKx1bo0vJpLM4Uyc0Ti3WKBZ52B1INJoLFE9C9dyFfDkvKHW9gy9QF_S0l6RS0yXI8QB5Ion7SFt_q2DeyAsk8FaJ-BAFajpeTM1DLV4nw71K3OyljC2qAkA8uZexsBfjHXmJJtTbqD5qXdjZ9tl5r0lh9R_8POVko9IMpSxvw8BxWDXFMBn4HAN66o9AS3gsIsBbJh3fh3d8_m7lo"/>
+<span class="hidden sm:block">Nomatic AI</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Solutions</a>
+<a class="text-secondary dark:text-secondary-fixed-dim border-b-2 border-secondary hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Case Studies</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Technology</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-200" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded scale-98 active:scale-95 transition-transform duration-200 text-label-sm font-label-sm font-semibold">Get Started</button>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="bg-surface-bright text-primary border-b border-outline-variant/20 py-32 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="col-span-1 md:col-span-8 flex flex-col gap-unit-md">
+<h1 class="font-display-lg text-display-lg text-primary">
+                        Engineered Results.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Real-world performance data from the frontiers of AI marketing. We don't just theorize; we deploy, measure, and scale.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Filter Bar -->
+<div class="sticky top-[48px] z-40 glass-panel border-b border-surface-variant/20 shadow-sm py-4 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-unit-md items-center justify-between">
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<span class="font-label-sm text-label-sm text-on-surface-variant py-2 pr-4 shrink-0">INDUSTRY</span>
+<button class="px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm whitespace-nowrap">All</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">SaaS</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">E-commerce</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">Enterprise B2B</button>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 hide-scrollbar">
+<span class="font-label-sm text-label-sm text-on-surface-variant py-2 pr-4 shrink-0">SERVICE</span>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">SEO</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">Paid Media</button>
+<button class="px-4 py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-colors font-label-sm text-label-sm whitespace-nowrap">AI Automation</button>
+</div>
+</div>
+</div>
+<!-- Featured Case Study -->
+<section class="py-20 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="relative rounded-xl overflow-hidden h-[600px] flex items-end group shadow-[0_4px_20px_rgba(12,31,53,0.06)] cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 z-10 transition-colors duration-300 group-hover:bg-primary/20"></div>
+<img alt="Lumina SaaS Case Study Background" class="absolute inset-0 w-full h-full object-cover z-0 transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLvokjjNmLtsmO7rSrZwbiXb6ZSZkO4GlB9p-z7_fnz_4irbIaP446zJIf5uTObKWCb_VKdg4JLgWq4KDf6a4Ygvbuqr2OA1LXUIHPNLbDK-DiukoSEjt9X0wTe2kAl29eD_oo3UDpsV8DAWQFZhVWYOA8t2hNBqvyHPDVW0hjA1VGFlhrZpMMyu2onOzCborm4zrjyt37fZuc9gj09Z09R4M1txJKL3WgtHaGC5Pq5GUcYcpDPjw6314DLj"/>
+<div class="relative z-20 w-full p-8 md:p-12 dark-glass-panel border-t border-white/10 flex flex-col md:flex-row justify-between items-end gap-8">
+<div class="max-w-2xl text-on-primary">
+<span class="inline-block px-3 py-1 bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm rounded-full mb-4">FEATURED STUDY • SAAS</span>
+<h2 class="font-headline-xl text-headline-xl mb-4">Lumina SaaS: +150% Organic Growth in 6 Months</h2>
+<p class="font-body-md text-body-md text-surface-variant mb-6">Implementing our proprietary AI-driven content architecture to dominate high-intent technical search queries in a saturated market.</p>
+<button class="flex items-center gap-2 text-secondary-fixed hover:text-white transition-colors font-label-sm text-label-sm uppercase tracking-wider">
+                                Read Full Study <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-6 w-full md:w-auto shrink-0 border-l border-white/20 pl-8">
+<div>
+<div class="font-display-lg text-[48px] leading-tight text-secondary-fixed mb-1">+150%</div>
+<div class="font-label-sm text-label-sm text-surface-variant uppercase tracking-wider">Organic Traffic</div>
+</div>
+<div>
+<div class="font-display-lg text-[48px] leading-tight text-secondary-fixed mb-1">-42%</div>
+<div class="font-label-sm text-label-sm text-surface-variant uppercase tracking-wider">CAC</div>
+</div>
+<div>
+<div class="font-display-lg text-[48px] leading-tight text-secondary-fixed mb-1">3.2x</div>
+<div class="font-label-sm text-label-sm text-surface-variant uppercase tracking-wider">ROI</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Secondary Grid -->
+<section class="py-12 px-margin-mobile md:px-margin-desktop bg-surface-container-low">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<div class="case-study-card bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col cursor-pointer group">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/20 z-10 transition-colors duration-300 group-hover:bg-transparent"></div>
+<img alt="D2C Growth Study" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLuklxSBrqbxAP-TiyHhvaAOHGvPPaOLwpH9qCoEx1PHu-_rCK7CklXBX-2sXoW3M9XhdNvxoNu4cMljYAwAilEGKQ3oE34Aup-iD8Y8fDnYs5EtN5h9mgMmBAkEMzf_v0ZLYwsfrUApZzuRWSiesE3nHUkg91nYi14lIsobNjNjbHK2YKb8F8rzWnehdJVx3D3QqFOM3BckNEwkEhjXexgwAsBz3EAJymdQoLsSu11ODZmOJSO3QNqkAEyp"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider text-[10px]">E-Commerce</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider text-[10px]">Paid Media</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-3">Scaling D2C Revenue with Predictive Bidding</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">How we leveraged custom machine learning models to optimize ROAS across fragmented ad networks for a rapidly scaling consumer brand.</p>
+<div class="flex items-center gap-6 pt-6 border-t border-outline-variant/30 mb-6">
+<div>
+<div class="font-headline-lg text-[24px] text-secondary mb-1">214%</div>
+<div class="font-label-sm text-[10px] text-outline uppercase tracking-wider">Revenue Growth</div>
+</div>
+<div>
+<div class="font-headline-lg text-[24px] text-secondary mb-1">5.8x</div>
+<div class="font-label-sm text-[10px] text-outline uppercase tracking-wider">ROAS</div>
+</div>
+</div>
+<button class="hover-btn w-full py-3 bg-secondary-container text-on-secondary-container rounded font-label-sm text-label-sm font-semibold flex justify-center items-center gap-2">
+                            View Full Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="case-study-card bg-surface-container-lowest rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm flex flex-col cursor-pointer group">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-primary/20 z-10 transition-colors duration-300 group-hover:bg-transparent"></div>
+<img alt="Enterprise AI Automation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLsIoY0K3DfTegvo70Ojbjd2m_eDfWaDoSKFax84IYyfk7gV7UlF3_azsnJRHl9DCr-tDsU3s7V-IJDvtkfSIWarermwIBFBsmn428sxrmQVoGGWUy8VENHqsi23Bf5h4goI4IH_VFRgxku9oYw3T6fIJwZlfXP2lrLjSqIzJOCVjArJE_4EQzJXWUITJgZ1mP7PUt9dIZxnrr2xVnLx44V7qF2c_B60_m_EYYlEvY3InTHarKFAoubR5I13"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex gap-2 mb-4">
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider text-[10px]">Enterprise B2B</span>
+<span class="px-2 py-1 bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm rounded uppercase tracking-wider text-[10px]">AI Automation</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-3">Automating Lead Enrichment for Global SaaS</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-grow">Deploying multi-agent LLM systems to qualify, enrich, and route enterprise leads, reducing SDR manual workload while increasing conversion rates.</p>
+<div class="flex items-center gap-6 pt-6 border-t border-outline-variant/30 mb-6">
+<div>
+<div class="font-headline-lg text-[24px] text-secondary mb-1">-85%</div>
+<div class="font-label-sm text-[10px] text-outline uppercase tracking-wider">Manual Processing</div>
+</div>
+<div>
+<div class="font-headline-lg text-[24px] text-secondary mb-1">+40%</div>
+<div class="font-label-sm text-[10px] text-outline uppercase tracking-wider">MQL Conversion</div>
+</div>
+</div>
+<button class="hover-btn w-full py-3 bg-secondary-container text-on-secondary-container rounded font-label-sm text-label-sm font-semibold flex justify-center items-center gap-2">
+                            View Full Study <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Stack & Methodology -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4">Technical Stack &amp; Methodology</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Our proprietary architecture leverages industry-leading AI models and robust cloud infrastructure to deliver measurable growth.</p>
+</div>
+<!-- Tools -->
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-20 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-2 font-headline-lg text-xl text-on-surface-variant font-bold"><span class="material-symbols-outlined text-4xl">code</span> Python</div>
+<div class="flex items-center gap-2 font-headline-lg text-xl text-on-surface-variant font-bold"><span class="material-symbols-outlined text-4xl">memory</span> PyTorch</div>
+<div class="flex items-center gap-2 font-headline-lg text-xl text-on-surface-variant font-bold"><span class="material-symbols-outlined text-4xl">smart_toy</span> OpenAI</div>
+<div class="flex items-center gap-2 font-headline-lg text-xl text-on-surface-variant font-bold"><span class="material-symbols-outlined text-4xl">cloud</span> Google Cloud</div>
+</div>
+<!-- 3-Step Process -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter relative">
+<div class="hidden md:block absolute top-[40px] left-[15%] right-[15%] h-px bg-outline-variant/30 z-0"></div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center font-display-lg text-[32px] mb-6 shadow-md border-4 border-surface-container-lowest">1</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-3">Data Integration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">We aggregate disparate marketing data streams into a unified vector database for context-aware model training.</p>
+</div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-20 h-20 bg-primary text-on-primary rounded-full flex items-center justify-center font-display-lg text-[32px] mb-6 shadow-md border-4 border-surface-container-lowest">2</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-3">Model Training</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Custom LLMs are fine-tuned on your historical performance data to generate highly predictive conversion patterns.</p>
+</div>
+<div class="flex flex-col items-center text-center relative z-10">
+<div class="w-20 h-20 bg-secondary text-on-secondary rounded-full flex items-center justify-center font-display-lg text-[32px] mb-6 shadow-md border-4 border-surface-container-lowest">3</div>
+<h3 class="font-headline-lg text-headline-lg text-primary mb-3">Performance Scaling</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Automated agentic workflows deploy optimized campaigns across channels, adapting in real-time to market feedback.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low border-t border-outline-variant/20">
+<div class="max-w-3xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-4">Frequently Asked Questions</h2>
+</div>
+<div class="flex flex-col gap-4">
+<!-- FAQ Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h3 class="font-headline-lg text-xl text-primary mb-2 flex justify-between items-center cursor-pointer">
+                            How quickly can we see results?
+                            <span class="material-symbols-outlined text-outline">expand_more</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                            Initial optimizations typically show measurable impact within 14-30 days of full integration. Complex predictive models require a 60-day learning period to reach peak statistical significance and automation efficiency.
+                        </p>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h3 class="font-headline-lg text-xl text-primary mb-2 flex justify-between items-center cursor-pointer">
+                            Do you work with existing tech stacks?
+                            <span class="material-symbols-outlined text-outline">expand_more</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                            Yes. Our headless architecture is designed to integrate via API with standard marketing suites (HubSpot, Salesforce, Marketo) and major advertising networks. We augment your current stack rather than forcing a rip-and-replace.
+                        </p>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/30 shadow-sm">
+<h3 class="font-headline-lg text-xl text-primary mb-2 flex justify-between items-center cursor-pointer">
+                            What kind of historical data is required?
+                            <span class="material-symbols-outlined text-outline">expand_more</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant/20">
+                            For optimal model training, we recommend a minimum of 6 months of historical campaign performance data, including conversion metrics, ad spend, and multi-touch attribution logs if available.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom CTA -->
+<section class="bg-primary text-on-primary py-24 px-margin-mobile md:px-margin-desktop relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-secondary/20 via-primary to-primary pointer-events-none"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10 flex flex-col items-center">
+<h2 class="font-display-lg text-[56px] leading-tight mb-8 text-white">Ready for these results?</h2>
+<p class="font-body-lg text-body-lg text-surface-variant mb-10 max-w-2xl">Stop guessing. Start engineering your growth with data-backed AI strategies tailored for high-performance marketing.</p>
+<button class="bg-secondary-fixed text-on-secondary-fixed px-8 py-4 rounded-lg font-label-sm text-label-sm font-bold uppercase tracking-wider hover:bg-white hover:text-primary transition-all duration-300 shadow-[0_4px_14px_rgba(171,239,230,0.39)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.23)] hover:-translate-y-1">
+                    Book a Growth Audit
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary dark:bg-surface-container-highest text-on-primary dark:text-on-surface w-full py-unit-xl px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-8 flat no shadows border-t border-white/10">
+<div class="flex items-center gap-4 text-headline-lg font-headline-lg font-bold text-on-primary opacity-80 hover:opacity-100 transition-opacity duration-200 cursor-pointer">
+<img alt="Nomatic AI Footer Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmR3jv7aaqhmcgR2DF4kTC_TIZIIZ8Tw_D8Ekl7AvUNPrdgHIK4a3MGBGA768Amgol_DmP5S1rV-pNnKMuP2NAalVIKWMaiXC_TgTpy8csPFmZF0peb4uppamM1t9jTLfnrDyvyBJ2jg3OPK6L9FDa5jiGvzTdqVYLxo27mi8IUt9q1XddE2Qc5Sbh03GTXe4Nk84f3ENFHN2Qz4N08K3HikKfk_Z4pJ3jzjITFbn8bK7JOwzUcFlAgTjOt5gO_iWKkdg"/>
+<span>Nomatic AI</span>
+</div>
+<div class="text-label-sm font-label-sm text-surface-variant/60">
+            © 2024 Nomatic AI. Technical Marketing Excellence.
+        </div>
+<div class="flex flex-wrap justify-center gap-6 font-label-sm text-label-sm">
+<a class="text-on-primary-fixed-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-on-primary-fixed-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-on-primary-fixed-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">API Documentation</a>
+<a class="text-on-primary-fixed-variant hover:text-secondary-fixed-dim transition-colors opacity-80 hover:opacity-100" href="#">Contact Sales</a>
+</div>
+</footer>
+</body></html>
