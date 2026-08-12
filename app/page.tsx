@@ -1,7 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { ScrollReveal } from "@/components/primitives/ScrollReveal";
 import { CountUp } from "@/components/primitives/CountUp";
 import { Testimonials } from "@/components/home/Testimonials";
@@ -127,9 +127,19 @@ export default function HomePage() {
   return (
     <main className="pt-20">
       {/* Hero */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pt-24 pb-16 px-margin-mobile md:px-margin-desktop bg-white overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-nomatic-mint-light rounded-full mix-blend-multiply blur-3xl opacity-70 animate-blob z-0 translate-x-1/3 -translate-y-1/3" />
-        <div className="max-w-4xl text-center z-10 mb-16">
+      <section className="relative min-h-[90vh] flex flex-col justify-center items-center pt-24 pb-16 px-margin-mobile md:px-margin-desktop overflow-hidden">
+        {/* Banner background image */}
+        <Image
+          src="/images/hero-banner.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Soft overlay to keep the navy text readable */}
+        <div className="absolute inset-0 bg-white/30" />
+        <div className="relative z-10 max-w-4xl text-center mb-16">
           <h1 className="font-display-lg text-4xl sm:text-6xl md:text-display-lg font-bold text-nomatic-navy mb-6 text-balance animate-fade-up">
             Marketing Engineered for Growth. Built with AI.
           </h1>
@@ -154,7 +164,7 @@ export default function HomePage() {
         </div>
 
         {/* Stats */}
-        <div className="w-full max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6 z-10">
+        <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
           {STATS.map((s) => (
             <div
               key={s.label}
@@ -224,12 +234,16 @@ export default function HomePage() {
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
-            <Placeholder
-              icon="public"
-              label="Global team"
-              ratio="aspect-[4/3]"
-              className="diffused-shadow"
-            />
+            <div className="rounded-xl overflow-hidden diffused-shadow">
+              <Image
+                src="/images/global-strategy.jpg"
+                alt="A global leadership team collaborating around a boardroom table with a world map and connected cities in the background"
+                width={1000}
+                height={1000}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full h-auto"
+              />
+            </div>
           </ScrollReveal>
         </div>
       </section>
@@ -390,12 +404,16 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <ScrollReveal className="order-2 md:order-1" delay={0.1}>
             <div className="relative">
-              <Placeholder
-                icon="engineering"
-                label="Senior engineers"
-                ratio="aspect-square"
-                className="diffused-shadow"
-              />
+              <div className="rounded-xl overflow-hidden diffused-shadow">
+                <Image
+                  src="/images/human-ai.jpg"
+                  alt="A Nomatic AI team reviewing an AI-powered analytics dashboard together in a modern office"
+                  width={1000}
+                  height={1000}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="w-full h-auto"
+                />
+              </div>
               <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-sm p-4 rounded-lg border border-nomatic-mint/20 shadow-sm">
                 <p className="text-sm font-medium text-nomatic-navy">
                   <span className="font-bold text-nomatic-mint">
@@ -444,8 +462,16 @@ export default function HomePage() {
       </section>
 
       {/* Roadmap */}
-      <section className="py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative py-24 px-margin-mobile md:px-margin-desktop bg-nomatic-mint-light overflow-hidden">
+        {/* Section background image */}
+        <Image
+          src="/images/roadmap-bg.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto">
           <ScrollReveal className="text-center mb-16">
             <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
               The Nomatic Roadmap
@@ -550,12 +576,16 @@ export default function HomePage() {
             </Button>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
-            <Placeholder
-              icon="hub"
-              label="Growth engine"
-              ratio="aspect-[4/3]"
-              className="diffused-shadow"
-            />
+            <div className="rounded-xl overflow-hidden diffused-shadow">
+              <Image
+                src="/images/growth-engine.jpg"
+                alt="Diagram of the Nomatic AI Growth Engine: data inputs feeding AI and ML models to produce predictive insights, growth opportunities, and automated actions"
+                width={1000}
+                height={1000}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full h-auto"
+              />
+            </div>
           </ScrollReveal>
         </div>
       </section>

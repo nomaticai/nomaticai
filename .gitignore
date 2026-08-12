@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# raw source images (optimized versions live in public/images)
+/images/
+
 # vercel
 .vercel
 
