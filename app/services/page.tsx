@@ -3,12 +3,15 @@ import Link from "next/link";
 import { SERVICES, SITE } from "@/lib/constants";
 import { Icon } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Card";
 import { ScrollReveal } from "@/components/primitives/ScrollReveal";
+
+const TOTAL_SERVICES = SERVICES.reduce((n, s) => n + s.subservices.length, 0);
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Full-stack marketing and technology under one roof: SEO, paid media, content marketing, web & app development, and AI automation.",
+    "Full-stack marketing and technology under one roof: digital marketing, web & e-commerce, app & software development, AI & automation, and cloud & infrastructure.",
   alternates: { canonical: `${SITE.url}/services` },
 };
 
@@ -35,9 +38,10 @@ export default function ServicesPage() {
             Full-stack marketing and technology, under one roof.
           </h1>
           <p className="text-body-lg text-nomatic-navy/80 max-w-2xl mx-auto mb-10">
-            We bridge the gap between creative strategy and technical execution,
-            engineering digital experiences that drive exponential growth for
-            high-performance brands.
+            {TOTAL_SERVICES} services across {SERVICES.length} disciplines — from
+            paid media and SEO to apps, custom software, AI systems and the cloud
+            underneath. One integrated team bridging creative strategy and
+            technical execution.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button href={SITE.bookingUrl} variant="primary">
@@ -110,17 +114,25 @@ export default function ServicesPage() {
                     <h3 className="font-headline-lg text-2xl font-bold text-nomatic-navy">
                       {s.name}
                     </h3>
+                    <Badge>{s.subservices.length} services</Badge>
                   </div>
                   <p className="text-body-lg text-nomatic-navy/80 mb-6">
                     {s.description}
                   </p>
-                  <ul className="grid sm:grid-cols-2 gap-3">
-                    {s.deliverables.slice(0, 4).map((d) => (
-                      <li key={d} className="flex gap-2 text-sm text-nomatic-navy/80">
-                        <Icon name="check_circle" className="text-nomatic-mint text-lg" />
-                        {d}
+                  <ul className="flex flex-wrap gap-2">
+                    {s.subservices.slice(0, 6).map((ss) => (
+                      <li
+                        key={ss.name}
+                        className="text-xs font-geist font-semibold text-nomatic-navy bg-nomatic-mint-light rounded-lg px-3 py-1"
+                      >
+                        {ss.name}
                       </li>
                     ))}
+                    {s.subservices.length > 6 && (
+                      <li className="text-xs font-geist font-semibold text-nomatic-navy/50 px-2 py-1">
+                        +{s.subservices.length - 6} more
+                      </li>
+                    )}
                   </ul>
                 </div>
                 <div className="flex flex-col items-start md:items-end justify-between h-full gap-6">

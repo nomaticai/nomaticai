@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Nomatic AI",
   description:
-    "Nomatic AI is a full-stack digital marketing and technology agency — SEO, paid media, content, web & app development, and AI automation for global brands.",
+    "Nomatic AI is a full-stack digital marketing and technology agency — digital marketing, web & e-commerce, app & software development, AI & automation, and cloud & infrastructure for global brands.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://nomatic.ai",
   email: "hello@nomatic.ai",
   bookingUrl: "/book-a-meeting",
@@ -19,11 +19,11 @@ export const NAV_LINKS: NavLink[] = [
 
 export const FOOTER_LINKS = {
   Services: [
-    { label: "SEO", href: "/services/seo" },
-    { label: "Paid Media", href: "/services/paid-media" },
-    { label: "Content", href: "/services/content-marketing" },
-    { label: "Web/App Dev", href: "/services/web-app-development" },
-    { label: "AI Automation", href: "/services/ai-automation" },
+    { label: "Digital Marketing", href: "/services/digital-marketing" },
+    { label: "Web & E-commerce", href: "/services/web-ecommerce" },
+    { label: "App & Software Dev", href: "/services/app-software" },
+    { label: "AI & Automation", href: "/services/ai-automation" },
+    { label: "Cloud & Infrastructure", href: "/services/cloud-infrastructure" },
   ],
   Tools: [
     { label: "Budget Calculator", href: "/ai-tools/ads-budget-calculator" },
@@ -44,6 +44,13 @@ export const FOOTER_LINKS = {
   ],
 };
 
+export type SubService = {
+  name: string;
+  includes: string;
+  pricing: string;
+  timeline: string;
+};
+
 export type Service = {
   slug: string;
   name: string;
@@ -51,108 +58,133 @@ export type Service = {
   tagline: string;
   description: string;
   outcomes: string[];
-  deliverables: string[];
+  /** Every individual service offered under this category. */
+  subservices: SubService[];
 };
 
 export const SERVICES: Service[] = [
   {
-    slug: "seo",
-    name: "SEO",
-    icon: "search_insights",
-    tagline: "Data-driven search strategies that capture high-intent demand.",
-    description:
-      "We combine technical SEO, programmatic content, and entity-based topical authority to move brands from page two to category leadership — engineered around the searches that actually convert.",
-    outcomes: [
-      "Higher rankings on high-intent commercial keywords",
-      "Compounding organic traffic that lowers blended CAC",
-      "Technical foundations that keep Core Web Vitals in the green",
-    ],
-    deliverables: [
-      "Technical audit & Core Web Vitals remediation",
-      "Keyword & topical authority mapping",
-      "Programmatic + editorial content clusters",
-      "Digital PR & authoritative link acquisition",
-      "Monthly reporting tied to pipeline, not vanity metrics",
-    ],
-  },
-  {
-    slug: "paid-media",
-    name: "Paid Media",
+    slug: "digital-marketing",
+    name: "Digital Marketing",
     icon: "campaign",
-    tagline: "Precision targeting across platforms to maximize ROAS.",
+    tagline: "Full-funnel marketing that reports on revenue, not impressions.",
     description:
-      "Full-funnel paid media across Google, Meta, LinkedIn, and emerging channels — with AI-driven creative testing that finds your winning angles faster and reallocates spend before the market moves.",
+      "Paid, organic and foundation work across search, social, marketplace and local — every engagement tracked against revenue from day one. From Google, Meta and Amazon Ads to SEO, content, brand and automation, we run the channels that move your pipeline.",
     outcomes: [
-      "Improved ROAS through disciplined creative testing",
-      "Lower CPA via audience & bid optimization",
-      "Scalable acquisition without diminishing returns",
+      "Revenue reported per channel, campaign by campaign",
+      "Higher ROAS from disciplined creative and audience testing",
+      "Compounding organic, social and local visibility",
     ],
-    deliverables: [
-      "Account structure & tracking foundation",
-      "Full-funnel campaign architecture",
-      "AI-assisted creative & angle testing",
-      "Bid, budget & audience optimization",
-      "Incrementality-aware performance reporting",
+    subservices: [
+      { name: "SEO Audit & Recovery", includes: "Technical audit, page-wise analysis, recovery roadmap, competitive analysis", pricing: "Project-based", timeline: "2–3 weeks" },
+      { name: "Google Ads Management", includes: "Campaign strategy, setup, daily optimization, monthly reporting", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Meta Ads (Facebook/Instagram)", includes: "Ad strategy, creative development, audience targeting, weekly optimization", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Performance Marketing", includes: "ROI-focused campaigns, conversion tracking, optimization, performance reporting", pricing: "Retainer / Performance-based", timeline: "Ongoing" },
+      { name: "Programmatic Ads", includes: "Programmatic media buying, audience targeting, real-time bidding, optimization", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Amazon Ads Management", includes: "Amazon DSP setup, Sponsored Products/Brands, optimization, performance reports", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "E-commerce Ads", includes: "Product ads, shopping campaigns, conversion optimization, sales tracking", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Social Media Organic Marketing", includes: "Content strategy, daily posts, engagement, community building, growth tracking", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Content Marketing", includes: "Blog strategy, 4–8 posts/month, keyword optimization, performance tracking", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "LinkedIn B2B Strategy", includes: "Content calendar, paid campaigns, lead management, monthly reports", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Local SEO & GMB", includes: "GMB setup/optimization, local citations, review management, local content", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "YouTube Channel Optimization", includes: "Channel setup, video strategy, playlist optimization, YouTube Ads management", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "SMS & WhatsApp Marketing", includes: "Campaign templates, automation setup, performance tracking", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Community Management", includes: "Daily posts, engagement, moderation, monthly reporting", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Influencer Marketing", includes: "Influencer strategy, outreach, campaign management, performance tracking", pricing: "Project-based / Retainer", timeline: "Varies" },
+      { name: "Brand Positioning & Messaging", includes: "Brand guidelines, messaging framework, positioning statement", pricing: "Project-based", timeline: "3–4 weeks" },
+      { name: "Marketing Automation", includes: "Workflow setup, integration, documentation, training", pricing: "Project-based", timeline: "2–3 weeks" },
+      { name: "Webinar Strategy & Execution", includes: "Planning, promotion, landing page, live hosting, follow-up automation", pricing: "Project-based", timeline: "2–4 weeks" },
     ],
   },
   {
-    slug: "content-marketing",
-    name: "Content Marketing",
-    icon: "edit_document",
-    tagline: "Compelling narratives that engage and convert your audience.",
+    slug: "web-ecommerce",
+    name: "Web & E-commerce",
+    icon: "shopping_cart",
+    tagline: "Fast, conversion-focused websites and stores built to scale.",
     description:
-      "Strategy-led content that earns trust and drives pipeline — editorial, social, video scripts, and thought leadership produced at velocity by senior strategists augmented with AI.",
+      "Custom sites, Shopify stores, landing pages and progressive web apps engineered for performance and SEO — plus redesigns, migrations and speed optimization to keep them fast long after launch.",
     outcomes: [
-      "Brand authority that shortens sales cycles",
-      "Consistent, on-brand publishing at scale",
-      "Content that ranks and converts, not just fills a calendar",
+      "Fast, mobile-first experiences that convert",
+      "Stores and sites your team can actually run",
+      "SEO preserved through redesigns and migrations",
     ],
-    deliverables: [
-      "Content strategy & editorial calendar",
-      "SEO-aligned long-form & pillar content",
-      "Short-form & social scripts",
-      "Thought-leadership ghostwriting",
-      "Performance & engagement analytics",
+    subservices: [
+      { name: "Custom Website Development", includes: "Fully functional responsive website, domain setup, hosting, source code", pricing: "Project-based", timeline: "4–8 weeks" },
+      { name: "Shopify Store Development", includes: "Live store, customized theme, product database, apps integration, training", pricing: "Project-based", timeline: "2–4 weeks" },
+      { name: "Landing Page Creation", includes: "Optimized landing page, mobile responsive, conversion tracking", pricing: "Project-based", timeline: "1–2 weeks" },
+      { name: "Website Redesign", includes: "Redesigned website, improved performance, SEO preservation", pricing: "Project-based", timeline: "3–6 weeks" },
+      { name: "Progressive Web App (PWA)", includes: "PWA with offline capabilities, push notifications, installable app", pricing: "Project-based", timeline: "4–6 weeks" },
+      { name: "Website Performance Optimization", includes: "Optimized website, CDN setup, performance report, monitoring", pricing: "Project-based", timeline: "2–3 weeks" },
+      { name: "Website Migration & Infrastructure", includes: "Migrated website, zero-downtime deployment, SSL, DNS setup", pricing: "Project-based", timeline: "1–2 weeks" },
     ],
   },
   {
-    slug: "web-app-development",
-    name: "Web & App Development",
+    slug: "app-software",
+    name: "App & Software Development",
     icon: "code_blocks",
-    tagline: "High-performance digital experiences built for scale.",
+    tagline: "Native apps, web platforms and custom software, shipped in phases.",
     description:
-      "Fast, accessible, conversion-focused websites and applications built on modern stacks (Next.js, Supabase, edge infrastructure) — engineered to load instantly and rank well out of the box.",
+      "iOS, Android and cross-platform apps, SaaS platforms, custom software and the APIs and databases underneath — delivered in numbered phases, each with its own scope and sign-off, and maintained under AMC after launch.",
     outcomes: [
-      "Sub-2.5s LCP experiences that convert",
-      "Scalable architecture your team can maintain",
-      "SEO-ready builds with structured data baked in",
+      "Production apps live on the App Store and Play Store",
+      "Scalable architecture with documentation and AMC",
+      "Legacy systems modernized with zero downtime",
     ],
-    deliverables: [
-      "Design system & component library",
-      "Next.js / headless builds",
-      "Supabase / API & database engineering",
-      "Core Web Vitals performance tuning",
-      "CMS & analytics integration",
+    subservices: [
+      { name: "iOS App Development", includes: "Published iOS app, source code, documentation, App Store listing", pricing: "Project-based", timeline: "6–12 weeks" },
+      { name: "Android App Development", includes: "Published Android app, source code, documentation, Play Store listing", pricing: "Project-based", timeline: "6–12 weeks" },
+      { name: "Cross-Platform App Development", includes: "iOS + Android apps, source code, documentation, store listings", pricing: "Project-based", timeline: "8–12 weeks" },
+      { name: "Web App Development", includes: "Deployed web app, source code, documentation, hosting setup", pricing: "Project-based", timeline: "4–8 weeks" },
+      { name: "Custom Software Development", includes: "Deployed software, source code, documentation, training, 6-month AMC", pricing: "Project-based", timeline: "8–16 weeks" },
+      { name: "SaaS Platform Development", includes: "Deployed SaaS, admin panel, user documentation, API documentation", pricing: "Project-based", timeline: "12–20 weeks" },
+      { name: "API Development & Integration", includes: "Documented API, integration testing, deployment, API documentation", pricing: "Project-based", timeline: "2–4 weeks" },
+      { name: "Database Design & Optimization", includes: "Optimized database, documentation, backup procedures, monitoring", pricing: "Project-based / Retainer", timeline: "2–4 weeks" },
+      { name: "Legacy System Modernization", includes: "Modernized system, data migration, zero-downtime deployment", pricing: "Project-based", timeline: "8–16 weeks" },
+      { name: "Software Maintenance & AMC", includes: "Regular updates, security patches, 24/7 support, detailed reporting", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Third-party API Integration", includes: "Integrated APIs, error handling, documentation, testing", pricing: "Project-based", timeline: "1–2 weeks" },
+      { name: "Custom Integration Development", includes: "Integration layer, data transformation, testing, documentation", pricing: "Project-based", timeline: "2–4 weeks" },
     ],
   },
   {
     slug: "ai-automation",
-    name: "AI Automation",
+    name: "AI & Automation",
     icon: "smart_toy",
-    tagline: "Streamlined workflows and intelligent customer interactions.",
+    tagline: "Custom AI agents and automations that remove manual work.",
     description:
-      "We design and ship custom AI systems — lead qualification, content engines, support agents, and internal automations — that remove manual work and compound your team's output.",
+      "Multi-agent AI systems, chatbots, ML models, NLP and robotic process automation — plus AI-powered content engines and marketing automation that compound your team's output instead of replacing its judgment.",
     outcomes: [
-      "Dozens of hours saved per week on manual work",
-      "Faster response and qualification for inbound leads",
-      "Proprietary AI systems that competitors can't buy off the shelf",
+      "Hours saved every week on repetitive work",
+      "Proprietary AI systems competitors can't buy off the shelf",
+      "Faster response and qualification for inbound",
     ],
-    deliverables: [
-      "Automation opportunity audit",
-      "Custom AI agents & workflows (Claude API)",
-      "CRM & tooling integrations",
-      "Content & reporting automation",
-      "Ongoing monitoring & optimization",
+    subservices: [
+      { name: "AI Agent Creation", includes: "Trained AI agent, integration setup, monitoring dashboard, documentation", pricing: "Project-based", timeline: "3–6 weeks" },
+      { name: "Chatbot Development", includes: "Deployed chatbot, conversation flows, knowledge base, analytics", pricing: "Project-based", timeline: "2–4 weeks" },
+      { name: "Marketing Automation Workflows", includes: "Automated workflows, process documentation, training, monitoring", pricing: "Project-based / Retainer", timeline: "2–3 weeks" },
+      { name: "Machine Learning Model Development", includes: "Trained model, API endpoint, documentation, performance metrics", pricing: "Project-based", timeline: "4–8 weeks" },
+      { name: "AI-Powered Content Generation", includes: "Content assets, image/video library, content calendar, prompt library", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Natural Language Processing (NLP)", includes: "NLP model, API, documentation, integration support", pricing: "Project-based", timeline: "4–8 weeks" },
+      { name: "Process Automation (RPA)", includes: "Automated bots, documentation, monitoring, training", pricing: "Project-based / Retainer", timeline: "4–8 weeks" },
+    ],
+  },
+  {
+    slug: "cloud-infrastructure",
+    name: "Cloud & Infrastructure",
+    icon: "cloud",
+    tagline: "AWS, DevOps and the reliable infrastructure underneath.",
+    description:
+      "AWS setup, optimization and migration, CI/CD pipelines and disaster recovery — the cloud foundation your platforms and apps run on, monitored, cost-optimized and handled under AMC after launch.",
+    outcomes: [
+      "Reliable, cost-optimized cloud infrastructure",
+      "Automated CI/CD and faster, safer releases",
+      "Tested backups and disaster recovery",
+    ],
+    subservices: [
+      { name: "AWS Setup & Configuration", includes: "Configured AWS infrastructure, documentation, monitoring setup", pricing: "Project-based", timeline: "2–4 weeks" },
+      { name: "AWS Optimization & Management", includes: "Optimized infrastructure, cost reduction report, ongoing management", pricing: "Monthly Retainer", timeline: "Ongoing" },
+      { name: "Cloud Migration Services", includes: "Migrated infrastructure, zero-downtime deployment, documentation", pricing: "Project-based", timeline: "4–8 weeks" },
+      { name: "DevOps Setup & CI/CD Pipeline", includes: "Automated CI/CD pipeline, deployment documentation, team training", pricing: "Project-based / Retainer", timeline: "2–4 weeks" },
+      { name: "Disaster Recovery & Backup", includes: "Backup setup, disaster recovery plan, tested procedures", pricing: "Project-based / Retainer", timeline: "2–4 weeks" },
     ],
   },
 ];

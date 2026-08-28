@@ -40,6 +40,12 @@ export type CaseStudy = {
   quote_role: string | null;
   published: boolean;
   created_at: string;
+  // Optional portfolio fields (present on seed content; nullable in Supabase).
+  category?: "Marketing" | "Technical";
+  country?: string;
+  url?: string | null;
+  scope_of_work?: string[];
+  results_narrative?: string;
 };
 
 export type BlogPost = {

@@ -67,16 +67,16 @@ const TOOL_MEGA: Mega = {
 const CASE_MEGA: Mega = {
   cols: 1,
   items: [
-    { icon: "storefront", title: "E-Commerce Brand", desc: "3.2x ROAS in 90 days", href: "/case-studies/ecommerce-roas" },
-    { icon: "rocket_launch", title: "SaaS Startup", desc: "+150% organic traffic", href: "/case-studies/saas-seo-growth" },
-    { icon: "corporate_fare", title: "Enterprise B2B", desc: "40 hrs saved / week", href: "/case-studies/b2b-ai-automation" },
+    { icon: "diamond", title: "Pure Gold Jeweller", desc: "₹2.8 Cr online sales · 5.8X ROAS", href: "/case-studies/pure-gold-jeweller" },
+    { icon: "plumbing", title: "Anytime Plumbing 365", desc: "7.1X ROAS · #1 Local Pack", href: "/case-studies/anytime-plumbing-365" },
+    { icon: "smart_toy", title: "Syncloop AI", desc: "240 enterprise leads generated", href: "/case-studies/syncloop-ai" },
   ],
   featured: {
-    badge: "+150% Growth",
-    title: "Latest success story",
-    desc: "How we scaled a SaaS leader's organic pipeline with programmatic SEO.",
+    badge: "$215K / 90 days",
+    title: "DryState LLC",
+    desc: "$215K in restoration revenue and +92% emergency callouts in 90 days.",
     cta: "Read the story",
-    href: "/case-studies/saas-seo-growth",
+    href: "/case-studies/drystate-llc",
   },
 };
 

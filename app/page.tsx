@@ -24,38 +24,37 @@ const MARQUEE = [
 
 const CASE_PREVIEWS = [
   {
-    tag: "E-Commerce Brand",
-    value: 3.2,
+    tag: "Luxury Jewelry · India",
+    value: 5.8,
     decimals: 1,
-    suffix: "x",
-    unit: "ROAS in 90 days",
+    suffix: "X",
+    unit: "Google Shopping ROAS",
     color: "text-nomatic-mint",
     bar: "bg-nomatic-mint",
-    body: "Scaled paid media campaigns while simultaneously reducing CPA through AI-driven creative testing.",
-    slug: "ecommerce-roas",
+    body: "₹2.8 Cr in online jewelry sales, +340% during wedding season, and Instagram grown to 45K followers.",
+    slug: "pure-gold-jeweller",
   },
   {
-    tag: "SaaS Startup",
-    value: 150,
-    decimals: 0,
-    prefix: "+",
-    suffix: "%",
-    unit: "Org. Traffic",
+    tag: "Emergency Plumbing · USA",
+    value: 7.1,
+    decimals: 1,
+    suffix: "X",
+    unit: "ROAS on $18K spend",
     color: "text-nomatic-navy",
     bar: "bg-nomatic-navy",
-    body: "Dominated technical search intent with a programmatic SEO strategy and targeted content clusters.",
-    slug: "saas-seo-growth",
+    body: "$128K revenue, #1 Google Local Pack in 4 DFW cities, and a 67% call-to-booking rate.",
+    slug: "anytime-plumbing-365",
   },
   {
-    tag: "Enterprise B2B",
-    value: 40,
+    tag: "Fintech AI · USA",
+    value: 240,
     decimals: 0,
-    suffix: "hrs",
-    unit: "Saved/Week",
+    suffix: "",
+    unit: "Qualified enterprise leads",
     color: "text-nomatic-mint",
     bar: "bg-nomatic-mint",
-    body: "Implemented a custom AI workflow automating lead qualification and CRM data entry.",
-    slug: "b2b-ai-automation",
+    body: "Brand, site and AWS built from scratch for a multi-agent AI platform, plus 12 Series B–D discovery calls.",
+    slug: "syncloop-ai",
   },
 ];
 
@@ -369,7 +368,6 @@ export default function HomePage() {
                       <CountUp
                         target={c.value}
                         decimals={c.decimals}
-                        prefix={c.prefix}
                         suffix={c.suffix}
                       />
                       <span className="text-lg text-nomatic-navy font-semibold pb-1">

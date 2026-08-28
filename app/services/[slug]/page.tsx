@@ -34,33 +34,31 @@ export async function generateMetadata({
 }
 
 const METRICS: Record<string, { value: number; suffix: string; label: string }> = {
-  seo: { value: 150, suffix: "%", label: "Avg. organic traffic growth" },
-  "paid-media": { value: 3.2, suffix: "x", label: "Avg. return on ad spend" },
-  "content-marketing": { value: 4, suffix: "x", label: "Content output velocity" },
-  "web-app-development": { value: 2.1, suffix: "s", label: "Avg. LCP on our builds" },
-  "ai-automation": { value: 40, suffix: "hrs", label: "Saved per week, per team" },
+  "digital-marketing": { value: 5.8, suffix: "x", label: "Best Google Shopping ROAS delivered" },
+  "app-software": { value: 8, suffix: "", label: "Production builds shipped" },
+  "ai-automation": { value: 240, suffix: "+", label: "Qualified leads for one AI platform" },
 };
 
 const FAQS: Record<string, { q: string; a: string }[]> = {
-  seo: [
-    { q: "How long until we see results?", a: "Technical fixes can move rankings within weeks; content-driven authority typically compounds over 3–6 months." },
-    { q: "Do you guarantee rankings?", a: "No credible SEO does. We commit to a process and report against traffic and pipeline, not vanity positions." },
-  ],
-  "paid-media": [
-    { q: "What ad spend do you work with?", a: "We work with brands from a few thousand to seven figures per month, structuring for efficient scale at any level." },
+  "digital-marketing": [
+    { q: "How do you report on performance?", a: "Against revenue, per channel, campaign by campaign. Tracking — call tracking, GA4 and store analytics — is set up before spend starts, not added later." },
     { q: "Who owns the ad accounts?", a: "You do, always. Full transparency into every dollar and data layer." },
   ],
-  "content-marketing": [
-    { q: "Is the content AI-generated?", a: "AI accelerates research and drafting; every piece is directed and edited by senior human strategists." },
-    { q: "Can you match our brand voice?", a: "Yes — we build a documented brand voice guide first, then produce against it." },
+  "web-ecommerce": [
+    { q: "What do you build on?", a: "Modern, SEO-friendly stacks — React, Next.js, Shopify and Tailwind on Vercel — tuned for Core Web Vitals." },
+    { q: "Will my SEO survive a redesign or migration?", a: "Yes. SEO preservation and zero-downtime deployment are part of every redesign and migration scope." },
   ],
-  "web-app-development": [
-    { q: "What stack do you build on?", a: "Modern, SEO-friendly stacks — typically Next.js, Supabase, and edge hosting — tuned for Core Web Vitals." },
-    { q: "Do you handle ongoing maintenance?", a: "Yes, we offer retainers for iteration, monitoring, and performance." },
+  "app-software": [
+    { q: "How do you scope a build?", a: "In numbered phases, each with its own scope and sign-off, so you see working software early and control spend." },
+    { q: "What happens after launch?", a: "Maintenance is handled under an annual maintenance contract (AMC) — updates, security patches and support — not left to you." },
   ],
   "ai-automation": [
     { q: "Is my data safe?", a: "We design with least-privilege access and never train external models on your private data." },
-    { q: "What can you automate?", a: "Lead qualification, content pipelines, reporting, support triage, and bespoke internal workflows." },
+    { q: "What can you automate?", a: "Multi-agent systems, chatbots, lead qualification, content pipelines, reporting and bespoke internal workflows." },
+  ],
+  "cloud-infrastructure": [
+    { q: "Can you reduce our cloud costs?", a: "Yes — optimization engagements include a cost-reduction report and ongoing management to keep spend efficient." },
+    { q: "Do you handle zero-downtime migrations?", a: "Every migration is planned for zero-downtime cutover with tested backups and a documented rollback path." },
   ],
 };
 
@@ -141,23 +139,42 @@ export default async function ServiceDetail({
         </div>
       </section>
 
-      {/* Deliverables */}
+      {/* All services in this category */}
       <section className="bg-white px-margin-mobile md:px-margin-desktop py-24">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <ScrollReveal className="mb-14">
-            <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy mb-4">
-              What&apos;s included
-            </h2>
-            <p className="text-body-lg text-nomatic-navy/70">
-              A senior, cross-functional team delivering end to end.
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <h2 className="font-headline-xl text-headline-xl font-bold text-nomatic-navy">
+                Services we offer
+              </h2>
+              <Badge>{s.subservices.length} services</Badge>
+            </div>
+            <p className="text-body-lg text-nomatic-navy/70 mt-4">
+              Every capability under {s.name}, with what&apos;s included, how it&apos;s
+              priced, and a typical timeline.
             </p>
           </ScrollReveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {s.deliverables.map((d, i) => (
-              <ScrollReveal key={d} delay={i * 0.05}>
-                <div className="flex items-center gap-3 p-5 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
-                  <Icon name="check_circle" filled className="text-nomatic-mint text-2xl" />
-                  <span className="font-medium text-nomatic-navy">{d}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {s.subservices.map((ss, i) => (
+              <ScrollReveal key={ss.name} delay={Math.min(i, 6) * 0.04}>
+                <div className="h-full flex flex-col p-6 rounded-xl border border-nomatic-mint/20 bg-background hover-lift">
+                  <div className="flex items-start gap-3 mb-3">
+                    <Icon name="check_circle" filled className="text-nomatic-mint text-2xl shrink-0" />
+                    <h3 className="font-headline-lg-mobile text-lg font-semibold text-nomatic-navy">
+                      {ss.name}
+                    </h3>
+                  </div>
+                  <p className="text-body-md text-on-surface-variant mb-5 flex-grow">
+                    {ss.includes}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-auto">
+                    <span className="inline-flex items-center gap-1 text-xs font-geist font-semibold text-nomatic-navy bg-nomatic-mint-light rounded-lg px-2.5 py-1">
+                      <Icon name="payments" className="text-sm" /> {ss.pricing}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-geist font-semibold text-nomatic-navy bg-nomatic-mint-light rounded-lg px-2.5 py-1">
+                      <Icon name="schedule" className="text-sm" /> {ss.timeline}
+                    </span>
+                  </div>
                 </div>
               </ScrollReveal>
             ))}
